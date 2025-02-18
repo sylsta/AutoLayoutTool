@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="it">
+<context>
+    <name>AutoLayoutTool</name>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="175"/>
+        <source>&amp;AutoLayoutTool</source>
+        <translation>&amp;AutoLayoutTool</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="135"/>
+        <source>Create a new layout based on current extent </source>
+        <translation>Crea un nuovo layout basato sull'estensione corrente</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="138"/>
+        <source>AutoLayoutTool configuration</source>
+        <translation type="obsolete">Configurazione di AutoLayoutTool</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="301"/>
+        <source>Delete layout...</source>
+        <translation>Elimina layout...</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="301"/>
+        <source>There&apos;s already a layout named &apos;%s&apos;
+Do you want to delete it?</source>
+        <translation>Esiste già un layout chiamato '%s'.
+Vuoi eliminarlo?</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="311"/>
+        <source>Previous layout named &apos;%s&apos; removed... </source>
+        <translation>Layout precedente chiamato '%s' rimosso... </translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="374"/>
+        <source>Calculating scale</source>
+        <translation>Calcolo della scala</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="444"/>
+        <source>Adding legend</source>
+        <translation>Aggiunta della legenda</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="309"/>
+        <source>Legend</source>
+        <translation type="obsolete">Legenda</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="536"/>
+        <source>Adding scale bar</source>
+        <translation>Aggiunta della barra della scala</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="570"/>
+        <source>Adding north arrow</source>
+        <translation>Aggiunta della freccia nord</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="234"/>
+        <source>AutoLayoutTool starts</source>
+        <translation>Avvio di AutoLayoutTool</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="439"/>
+        <source>Automatic layout</source>
+        <translation type="obsolete">Layout automatico</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="146"/>
+        <source>AutoLayoutTool custom configuration</source>
+        <translation>Configurazione personalizzata di AutoLayoutTool</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="156"/>
+        <source>AutoLayoutTool visual help</source>
+        <translation>Guida visiva di AutoLayoutTool</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="240"/>
+        <source>No loaded data - aborting</source>
+        <translation>Nessun dato caricato - interruzione</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool.py" line="250"/>
+        <source>Cancelled by user</source>
+        <translation type="obsolete">Annullato dall'utente</translation>
+    </message>
+</context>
+<context>
+    <name>AutoLayoutToolDialogConfig</name>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.py" line="52"/>
+        <source>Top left corner</source>
+        <translation>Angolo superiore sinistro</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.py" line="52"/>
+        <source>Top right corner</source>
+        <translation>Angolo superiore destro</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.py" line="53"/>
+        <source>Bottom left corner</source>
+        <translation>Angolo inferiore sinistro</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.py" line="53"/>
+        <source>Bottom right corner</source>
+        <translation>Angolo inferiore destro</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.py" line="53"/>
+        <source>None</source>
+        <translation>Nessuno</translation>
+    </message>
+</context>
+<context>
+    <name>AutoLayoutToolDialogVisualHelp</name>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_visual_help.py" line="47"/>
+        <source>AutoLayoutTool visual help</source>
+        <translation>Guida visiva di AutoLayoutTool</translation>
+    </message>
+</context>
+<context>
+    <name>createLayoutDialogBase</name>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="15"/>
+        <source>AutoLayoutTool configuration</source>
+        <translation>Configurazione di AutoLayoutTool</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="265"/>
+        <source>Select placement</source>
+        <translation>Seleziona posizione</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="100"/>
+        <source>North arrow</source>
+        <translation>Freccia nord</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="116"/>
+        <source>Scale bar</source>
+        <translation>Barra della scala</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="132"/>
+        <source>Legend</source>
+        <translation>Legenda</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="148"/>
+        <source>Margin (mm)</source>
+        <translation>Margine (mm)</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="194"/>
+        <source>Restore default values</source>
+        <translation>Ripristina valori predefiniti</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="210"/>
+        <source>Legend title</source>
+        <translation>Titolo della legenda</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="223"/>
+        <source>Layout name</source>
+        <translation>Nome del layout</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="236"/>
+        <source>Save values</source>
+        <translation>Salva valori</translation>
+    </message>
+    <message>
+        <location filename="../AutoLayoutTool_dialog_config.ui" line="252"/>
+        <source>Layout size</source>
+        <translation>Dimensione del layout</translation>
+    </message>
+</context>
+</TS>
