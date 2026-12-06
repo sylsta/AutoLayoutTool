@@ -48,3 +48,8 @@ plugin al lavoro.
 
 **Plugin → AutoLayoutTool → Guida online di AutoLayoutTool** apre questa documentazione nel browser
 web, nella lingua di QGIS se disponibile, altrimenti in inglese.
+
+## Guida online
+
+**Plugin → AutoLayoutTool → Guida online di AutoLayoutTool** apre questa documentazione nel browser
+web, nella lingua di QGIS se disponibile, altrimenti in inglese.
