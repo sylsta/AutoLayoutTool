@@ -14,6 +14,7 @@ Added:
 - New "QGIS default" page format, used by default (A4 was forced before)
 - The default legend title and layout name follow the QGIS language ("Légende", "Mise en page automatique" in French…); custom texts are kept as typed
 - Menu entry "AutoLayoutTool online help": opens the online documentation in the language of QGIS (English if not translated)
+- `CITATION.cff` (citation metadata, DOI 10.13140/RG.2.2.25576.55047/1) and a "How to cite" section in the README and the documentation
 
 Fixed:
 
@@ -27,6 +28,7 @@ Changed:
 
 - Code reorganised as a Python package (`AutoLayoutTool/`: `core`, `gui`, `toolbelt`, `resources`), with unit tests; icons are read from files (no more compiled Qt resources)
 - Greek translation files renamed from `gr` to `el`, the language code used by QGIS
+- Licence declared as GPL-3.0-or-later everywhere (the source headers said GPL v2 or later; the `LICENSE` file was already the GPL v3)
 
 ## 2.5 - 2026-10-30
 

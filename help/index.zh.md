@@ -32,3 +32,16 @@ hide:
 - 图例包含可见图层及其分组，比例尺使用合适的单位（m、km、ft、mi），并添加指北针。
 - 各元素所在的地图角、图例标题、页边距、布局名称和页面大小均可在[设置](usage/settings.md)中调整。
 - 支持 QGIS 3 和 QGIS 4；界面提供中文、英文、法文、西班牙文、意大利文、葡萄牙文、俄文、希腊文和阿拉伯文。
+
+## 如何引用
+
+如果您在工作中使用了 AutoLayoutTool，请按以下格式引用：
+
+> Théry, S. *AutoLayoutTool: one-click print layout creator for QGIS* [QGIS plugin]. CNRS, UMR 5281
+> ART-Dev. <https://doi.org/10.13140/RG.2.2.25576.55047/1>
+
+请注明所用版本。[CITATION.cff](https://github.com/sylsta/AutoLayoutTool/blob/main/CITATION.cff) 文件包含完整的引用元数据；在 GitHub 上，*Cite this repository*
+按钮可给出 APA 和 BibTeX 格式的引用。
+
+作者：Sylvain Théry ([ORCID](https://orcid.org/0000-0001-5511-7343), [HAL](https://cv.hal.science/sylvain-thery),
+[Google Scholar](https://scholar.google.fr/citations?user=n4aZu84AAAAJ)).

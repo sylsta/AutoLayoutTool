@@ -1,0 +1,36 @@
+# Citation metadata (https://citation-file-format.github.io/)
+# At each release, update "version" and "date-released" (see PUBLISH.md):
+# tests/unit/test_citation.py checks them against metadata.txt and CHANGELOG.md.
+cff-version: 1.2.0
+message: "If you use AutoLayoutTool, please cite it using these metadata."
+type: software
+title: "AutoLayoutTool: one-click print layout creator for QGIS"
+abstract: >-
+  AutoLayoutTool is a QGIS plugin that creates a print layout in one click:
+  a map of the current extent, of a rectangle drawn on the map or of the
+  extent of chosen layers, with a legend, a scale bar and a north arrow.
+  The map fills the page inside the margins and the page orientation
+  follows the shape of the area.
+authors:
+  - family-names: "Théry"
+    given-names: "Sylvain"
+    email: "sylvain.thery@cnrs.fr"
+    affiliation: "CNRS, UMR 5281 ART-Dev"
+    orcid: "https://orcid.org/0000-0001-5511-7343"
+    website: "https://cv.hal.science/sylvain-thery"
+version: "2.5"
+date-released: "2026-10-30"
+doi: "10.13140/RG.2.2.25576.55047/1"
+license: GPL-3.0-or-later
+repository-code: "https://gitlab.huma-num.fr/sthery/AutoLayoutTool"
+repository: "https://github.com/sylsta/AutoLayoutTool"
+repository-artifact: "https://plugins.qgis.org/plugins/AutoLayoutTool/"
+url: "https://autolayouttool.readthedocs.io/"
+keywords:
+  - QGIS
+  - QGIS plugin
+  - print layout
+  - cartography
+  - map layout
+  - automation
+  - GIS

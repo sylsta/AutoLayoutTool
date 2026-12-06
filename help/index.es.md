@@ -38,3 +38,16 @@ Véase [Crear una composición](usage/create.md) y [Extensión de capas](usage/l
   página ajustables en la [configuración](usage/settings.md).
 - QGIS 3 y QGIS 4, interfaz en árabe, chino, español, francés, griego, inglés, italiano, portugués y
   ruso.
+
+## Cómo citar
+
+Si utiliza AutoLayoutTool en su trabajo, cítelo así:
+
+> Théry, S. *AutoLayoutTool: one-click print layout creator for QGIS* [QGIS plugin]. CNRS, UMR 5281
+> ART-Dev. <https://doi.org/10.13140/RG.2.2.25576.55047/1>
+
+Añada la versión utilizada. El archivo [CITATION.cff](https://github.com/sylsta/AutoLayoutTool/blob/main/CITATION.cff) contiene todos los metadatos de
+citación; en GitHub, el botón *Cite this repository* da la referencia en APA y BibTeX.
+
+Autor: Sylvain Théry ([ORCID](https://orcid.org/0000-0001-5511-7343), [HAL](https://cv.hal.science/sylvain-thery),
+[Google Scholar](https://scholar.google.fr/citations?user=n4aZu84AAAAJ)).

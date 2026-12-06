@@ -38,3 +38,16 @@ hide:
   ρυθμίζονται στις [Ρυθμίσεις](usage/settings.md).
 - QGIS 3 και QGIS 4· διεπαφή στα αγγλικά, αραβικά, γαλλικά, ελληνικά, ισπανικά, ιταλικά, κινεζικά,
   πορτογαλικά και ρωσικά.
+
+## Πώς να το αναφέρετε
+
+Αν χρησιμοποιείτε το AutoLayoutTool στην εργασία σας, παρακαλούμε αναφέρετέ το ως εξής:
+
+> Théry, S. *AutoLayoutTool: one-click print layout creator for QGIS* [QGIS plugin]. CNRS, UMR 5281
+> ART-Dev. <https://doi.org/10.13140/RG.2.2.25576.55047/1>
+
+Προσθέστε την έκδοση που χρησιμοποιήσατε. Το αρχείο [CITATION.cff](https://github.com/sylsta/AutoLayoutTool/blob/main/CITATION.cff) περιέχει όλα τα
+μεταδεδομένα αναφοράς· στο GitHub, το κουμπί *Cite this repository* δίνει την αναφορά σε APA και BibTeX.
+
+Συγγραφέας: Sylvain Théry ([ORCID](https://orcid.org/0000-0001-5511-7343), [HAL](https://cv.hal.science/sylvain-thery),
+[Google Scholar](https://scholar.google.fr/citations?user=n4aZu84AAAAJ)).

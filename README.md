@@ -18,6 +18,19 @@ Cette extension permet de créer en un clic une mise en page basée sur l'étend
 
 Translators: 闫兴成 yansuyang@hotmail.com (zh), Mohamed Saadi mosaadi7641@gmail.com (ar),  Sandrine Fréguin-Gresh (es), Ludivine Eloy (pt). Thanks guys !
 
+## How to cite
+
+If you use AutoLayoutTool in your work, please cite it:
+
+> Théry, S. *AutoLayoutTool: one-click print layout creator for QGIS* [QGIS plugin]. CNRS, UMR 5281
+> ART-Dev. <https://doi.org/10.13140/RG.2.2.25576.55047/1>
+
+Add the version you used. The [CITATION.cff](CITATION.cff) file holds the full citation metadata; on
+GitHub, the *Cite this repository* button gives the reference in APA and BibTeX.
+
+Author: Sylvain Théry ([ORCID](https://orcid.org/0000-0001-5511-7343), [HAL](https://cv.hal.science/sylvain-thery),
+[Google Scholar](https://scholar.google.fr/citations?user=n4aZu84AAAAJ)).
+
 ## Development
 
 The plugin itself is the `AutoLayoutTool/` folder (this folder is what ends up in the zip):

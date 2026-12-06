@@ -137,6 +137,9 @@ Sur GitHub, dans `sylsta/AutoLayoutTool` :
 3. Dans `AutoLayoutTool/metadata.txt`, mettre `version=X.Y.Z` (trois nombres : le workflow GitHub ne
    réagit qu'aux tags `X.Y.Z`).
 
+   Dans `CITATION.cff`, mettre la même version et la date de la section du CHANGELOG :
+   `version: "X.Y.Z"` et `date-released: "AAAA-MM-JJ"` (`make test` vérifie les deux).
+
 4. Recopier le CHANGELOG dans `metadata.txt` (avec les dates) :
 
    ```
