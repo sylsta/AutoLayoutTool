@@ -1,48 +1,85 @@
-Change Log
-==========
-* __2.6__ ():
-  * create a layout from the extent of layers chosen in a dialo
+# CHANGELOG
 
-* __2.5__ (2026-10-30):
-  * Fix scale bar units
+The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/) since version 2.6.0 (versions before are numbered `X.Y`).
 
-* __2.4__ (2026-10-30):
-  * major improvement and bug fixes
+Before tagging a release, rename the `## Unreleased` section into `## X.Y.Z - YYYY-MM-DD`, then run `make changelog`: it copies this file, with the dates, into the `changelog` of `metadata.txt`. Inside a section, write `Added:`, `Changed:`, `Fixed:`… lines, not `###` headings.
 
-* __2.3__ (2026-03-22):
-    * Metadata update for QGIS 4.x
+<!-- the documentation (help/changelog.*.md) includes this file between the two markers -->
+<!-- --8<-- [start:changelog] -->
+## Unreleased
 
-* __2.2__ (2026-01-20):
-    * Incrementing the print layout number in its title
+Added:
 
-* __2.1__ (2025-12-17):
-  * creates layout by rectangle drawing
-  * bug fix concerning layout size calculation
+- Create a layout from the extent of layers chosen in a dialog (layer tree with groups, buffer in % on each side, remembered). Visible layers are pre-checked, except online services and tiles (basemaps); checked hidden layers frame the map without being shown
+- New "QGIS default" page format, used by default (A4 was forced before)
 
-* __2.0__ (2025-02-19):
-  * fix custom positioning issue (margin, north arrow, scale)
-  * update translations
+Fixed:
 
-* __1.3__ (2025-02-17):
-  * implement Qt6 compatibility
-  * bux fixes 
+- Margins could be smaller than requested on landscape pages: the map now fits in the page minus the margins
+- The map could collapse to an empty frame ("invalid scale" in the scale bar)
+- The legend is anchored by its corner on the map corner, whatever its final size
+- An existing layout with the same name is no longer deleted when the margin is too large for the page
+- The toolbar position is saved between sessions (Qt warning "QMainWindow::saveState(): 'objectName' not set")
 
-* __1.2__ (2024-11-29):
-  * add config window for custom params
-  * add visual help menu entry
-  * still positionning bugs with custom locations :/
-  
-* __1.1__ (2021-11-30):
-  * fix positioning issue (margin, north arrow, scale)
+Changed:
 
-* __1.0__ (2021-11-29):
-  * public release
+- Code reorganised as a Python package (`AutoLayoutTool/`: `core`, `gui`, `toolbelt`, `resources`), with unit tests; icons are read from files (no more compiled Qt resources)
+- Greek translation files renamed from `gr` to `el`, the language code used by QGIS
 
-* __0.3__ (2021-11-22):
-  * internationalization : add French language
+## 2.5 - 2026-10-30
 
-* __0.2__ (2021-11-21):
-  * refactor class and file names
+- Fix scale bar units
 
-* __0.1__ (2021-11-20):
-  * initial release
+## 2.4 - 2026-10-30
+
+- Major improvement and bug fixes
+
+## 2.3 - 2026-03-22
+
+- Metadata update for QGIS 4.x
+
+## 2.2 - 2026-01-20
+
+- Incrementing the print layout number in its title
+
+## 2.1 - 2025-12-17
+
+- Creates layout by rectangle drawing
+- Bug fix concerning layout size calculation
+
+## 2.0 - 2025-02-19
+
+- Fix custom positioning issue (margin, north arrow, scale)
+- Update translations
+
+## 1.3 - 2025-02-17
+
+- Implement Qt6 compatibility
+- Bug fixes
+
+## 1.2 - 2024-11-29
+
+- Add config window for custom params
+- Add visual help menu entry
+- Still positioning bugs with custom locations
+
+## 1.1 - 2021-11-30
+
+- Fix positioning issue (margin, north arrow, scale)
+
+## 1.0 - 2021-11-29
+
+- Public release
+
+## 0.3 - 2021-11-22
+
+- Internationalization: add French language
+
+## 0.2 - 2021-11-21
+
+- Refactor class and file names
+
+## 0.1 - 2021-11-20
+
+- Initial release
+<!-- --8<-- [end:changelog] -->

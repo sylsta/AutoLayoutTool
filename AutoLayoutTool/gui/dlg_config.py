@@ -29,12 +29,12 @@ from qgis.PyQt import QtWidgets
 
 from qgis.core import QgsApplication, QgsPrintLayout, QgsProject
 
-from . import settings
-from .compat import MATCH_FIXED_STRING
+from ..toolbelt import preferences as settings
+from ..toolbelt.qgis_compat import MATCH_FIXED_STRING
 
 # This loads your .ui file so that PyQt can populate your plugin with the elements from Qt Designer
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
-    os.path.dirname(__file__), 'AutoLayoutTool_dialog_config.ui'))
+    os.path.dirname(__file__), 'dlg_config.ui'))
 
 
 class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):

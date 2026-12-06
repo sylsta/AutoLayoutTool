@@ -1,30 +1,58 @@
-PLUGINNAME = $(shell basename $(PWD))
-VERSION = $(shell sed -n 's/version=//p' metadata.txt)
-ZIPFILE = $(HOME)/$(PLUGINNAME).$(VERSION).zip
-.PHONY: help pylint pep8 zip
+# AutoLayoutTool — development tasks
+# Run `make help` to list them.
+
+PLUGIN_DIR = AutoLayoutTool
+VERSION = $(shell sed -n 's/^version=//p' $(PLUGIN_DIR)/metadata.txt)
+ZIPFILE = $(CURDIR)/$(PLUGIN_DIR).$(VERSION).zip
+I18N_DIR = $(PLUGIN_DIR)/resources/i18n
+# Folder where the zip is unzipped by `make deploy` (a QGIS plugins folder)
+DEPLOY_DIR ?= ../plugin_qgis
+
+.PHONY: help install-dev test test-qgis changelog i18n-update i18n-compile zip package deploy clean
 
 help:
 	@echo "Please use \`make <target>' where <target> is one of"
-	@echo "  pep8        check Python code with pep8"
-	@echo "  pylint      check Python code with pylint"
-	@cho  "  flake       check Python code with flake8"
-	@echo "  zip         build zip package"
+	@echo "  install-dev   install development tools"
+	@echo "  test          run unit tests (no QGIS needed)"
+	@echo "  test-qgis     run tests that need QGIS (from a QGIS Python environment)"
+	@echo "  changelog     write the changelog of metadata.txt from CHANGELOG.md (with dates)"
+	@echo "  i18n-update   update .ts translation files from the sources (pylupdate5)"
+	@echo "  i18n-compile  compile .ts files into .qm files (lrelease)"
+	@echo "  zip           build $(ZIPFILE) from the working tree"
+	@echo "  package       build the release zip with qgis-plugin-ci (from git HEAD)"
+	@echo "  deploy        build the zip and unzip it into DEPLOY_DIR ($(DEPLOY_DIR))"
 
+install-dev:
+	python3 -m pip install -U -r requirements/development.txt
 
-pep8:
-	@pep8 --config=pep8 *.py
+test:
+	python3 -m pytest tests/unit
 
+test-qgis:
+	python3 -m pytest tests/qgis
 
-pylint:
-	@pylint --disable=C0103,C0415,E0401,R0903,W0201 *.py
+changelog:
+	python3 scripts/update_metadata_changelog.py
 
+i18n-update:
+	python3 scripts/generate_translation_profile.py
+	cd $(I18N_DIR) && pylupdate5 -noobsolete -verbose plugin_translation.pro
 
-flake:
-	@flake8 *py
+i18n-compile:
+	cd $(I18N_DIR) && for f in *.ts; do lrelease $$f; done
 
+zip: clean
+	rm -f $(ZIPFILE)
+	zip -9r $(ZIPFILE) $(PLUGIN_DIR) -x "*__pycache__/*" "*.pyc" "*plugin_translation.pro" "*config/custom.ini"
 
-zip:
-	rm -f ${ZIPFILE}
-	cd ..; zip -9r $(ZIPFILE) $(PLUGINNAME) -x "*.git/*" "*.idea/*" "*.gitignore" "*pyc" "*__pycache__/*" "*doc/*" "*config/custom.ini" "*resources.qrc" "*Makefile" "*symbology-style.db" "*user-history.db" "*i18n/*.sh" "*stats/*" "*i18n/*.sh" "*.zip"
-	mv ${ZIPFILE} .
-	@echo "Successfully zipped to" $(ZIPFILE)
+package:
+	qgis-plugin-ci package $(VERSION) --allow-uncommitted-changes
+
+deploy: zip
+	mkdir -p $(DEPLOY_DIR)
+	rm -rf $(DEPLOY_DIR)/$(PLUGIN_DIR)
+	cd $(DEPLOY_DIR) && unzip -o $(ZIPFILE)
+
+clean:
+	find . -name "__pycache__" -type d -prune -exec rm -rf {} +
+	rm -rf junit coverage.xml .coverage .pytest_cache site

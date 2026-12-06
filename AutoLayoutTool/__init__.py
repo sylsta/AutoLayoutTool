@@ -32,5 +32,5 @@ def classFactory(iface):  # pylint: disable=invalid-name
     :type iface: QgsInterface
     """
     #
-    from .AutoLayoutTool import AutoLayoutTool
+    from .plugin_main import AutoLayoutTool
     return AutoLayoutTool(iface)

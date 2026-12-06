@@ -29,8 +29,10 @@ from configparser import ConfigParser
 
 from qgis.core import QgsSettings
 
-PLUGIN_DIR = os.path.dirname(__file__)
-DEFAULT_INI = os.path.join(PLUGIN_DIR, 'config', 'default.ini')
+# Root folder of the plugin (this module is in toolbelt/)
+PLUGIN_DIR = os.path.dirname(os.path.dirname(__file__))
+DEFAULT_INI = os.path.join(PLUGIN_DIR, 'resources', 'default.ini')
+# custom values of versions <= 2.3, written in the plugin folder
 LEGACY_CUSTOM_INI = os.path.join(PLUGIN_DIR, 'config', 'custom.ini')
 
 SETTINGS_ROOT = 'AutoLayoutTool'

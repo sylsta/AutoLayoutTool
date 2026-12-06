@@ -1,6 +1,24 @@
 .idea/
-/config/custom.ini
-/symbology-style.db
-/user-history.db
 /.venv/
 *.zip
+*.patch
+
+# QGIS profile files that may land in the repository
+/symbology-style.db
+/user-history.db
+
+# custom values of versions <= 2.3 (written in the plugin folder)
+/AutoLayoutTool/config/custom.ini
+
+# development and tests
+/AutoLayoutTool/resources/i18n/plugin_translation.pro
+/junit/
+/coverage.xml
+/.coverage
+/.pytest_cache/
+/.ruff_cache/
+__pycache__/
+*.pyc
+
+# documentation build
+/site/

@@ -25,7 +25,7 @@ from qgis.core import QgsPointXY, QgsCoordinateReferenceSystem, QgsCoordinateTra
 from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtCore import pyqtSignal
 
-from .compat import POLYGON_GEOMETRY
+from ..toolbelt.qgis_compat import POLYGON_GEOMETRY
 
 
 class RectangleAreaTool(QgsMapTool):

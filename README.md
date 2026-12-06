@@ -5,7 +5,7 @@ Available in the [official Qgis plug-in repository](https://plugins.qgis.org/plu
 
 Partially translated into français, english, español, português, русский, العربية , 中文 (see below for credits - work in progress).
 
-See 'help menu' or look at [this animated gif](https://github.com/sylsta/AutoLayoutTool/blob/main/help/AutoLayoutTool_visual_demo.gif) for visual help :)
+See 'help menu' or look at [this animated gif](https://github.com/sylsta/AutoLayoutTool/blob/main/AutoLayoutTool/resources/help/AutoLayoutTool_visual_demo.gif) for visual help :)
 
 This plugin creates in one click a map layout based on the extent of a QGIS project main window. It also adds a legend, a scale bar and a north arrow to the layout. The size of the map is calculated to occupy the maximum space on the page and the orientation of the page is determined by the extent of the map.
 
@@ -15,3 +15,20 @@ Cette extension permet de créer en un clic une mise en page basée sur l'étend
 
 
 Translators: 闫兴成 yansuyang@hotmail.com (zh), Mohamed Saadi mosaadi7641@gmail.com (ar),  Sandrine Fréguin-Gresh (es), Ludivine Eloy (pt). Thanks guys !
+
+## Development
+
+The plugin itself is the `AutoLayoutTool/` folder (this folder is what ends up in the zip):
+
+```text
+AutoLayoutTool/      the QGIS plugin: plugin_main.py, core/ (layout logic), gui/ (dialogs, map tool),
+                     toolbelt/ (settings, Qt/QGIS compatibility), resources/ (icons, translations, help)
+tests/unit/          tests that do not need QGIS        tests/qgis/   tests that need QGIS
+scripts/             translations, changelog of metadata.txt, upload to plugins.qgis.org
+```
+
+```bash
+make install-dev   # development tools
+make test          # unit tests (no QGIS needed)
+make deploy DEPLOY_DIR=~/.local/share/QGIS/QGIS3/profiles/default/python/plugins
+```

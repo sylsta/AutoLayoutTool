@@ -7,7 +7,7 @@ version=2.5
 author=Sylvain Théry - CNRS - UMR 5281 ART-Dev
 email=sylvain.thery@cnrs.fr
 
-about=See help menu or <a href='https://github.com/sylsta/AutoLayoutTool/blob/main/help/AutoLayoutTool_visual_demo.gif'>  this animated gif </a>for visual help :)
+about=See help menu or <a href='https://github.com/sylsta/AutoLayoutTool/blob/main/AutoLayoutTool/resources/help/AutoLayoutTool_visual_demo.gif'>  this animated gif </a>for visual help :)
 
     This plugin creates in one click a map layout based on the extent of a QGIS project main window. It also adds a legend, a scale bar and a north arrow to the layout. The size of the map is calculated to occupy the maximum space on the page and the orientation of the page is determined by the extent of the map.
 
@@ -25,47 +25,40 @@ tracker=https://github.com/sylsta/AutoLayoutTool/issues
 repository=https://github.com/sylsta/AutoLayoutTool
 homepage=https://github.com/sylsta/AutoLayoutTool
 category=Plugins
-icon=./images/layout.png
+icon=resources/images/layout.png
 experimental=False
 deprecated=False
 server=False
 
 changelog=
-    2.5 (2026-10-30):
+    2.5 (2026-10-30)
         - Fix scale bar units
-
-    2.4 (2026-10-30):
-        - major improvement and bug fixes
-
-    2.3 (2026-03-22):
+    2.4 (2026-10-30)
+        - Major improvement and bug fixes
+    2.3 (2026-03-22)
         - Metadata update for QGIS 4.x
-
-    2.2 (2026-01-20):
+    2.2 (2026-01-20)
         - Incrementing the print layout number in its title
-
-    2.1 (2025-12-17:
-        - creates layout by rectangle drawing
-        - bug fix concerning layout size calculation
-
-    2.0 (2025-02-19):
-        - public release
-        - fix custom positioning issue (margin, north arrow, scale)
-        - update translations
-
+    2.1 (2025-12-17)
+        - Creates layout by rectangle drawing
+        - Bug fix concerning layout size calculation
+    2.0 (2025-02-19)
+        - Fix custom positioning issue (margin, north arrow, scale)
+        - Update translations
     1.3 (2025-02-17)
-        - implement Qt6 compatibility
-        - bug fixes
-
-    1.2 (2024-11-30)
-        - add config window for custom params
-        - add visual help menu entry
-        - still positionning bugs with custom locations for map elements :/
-
-    1.1 (2021-11-29)
-        - fix positioning issue (margin, north arrow, scale)
-
+        - Implement Qt6 compatibility
+        - Bug fixes
+    1.2 (2024-11-29)
+        - Add config window for custom params
+        - Add visual help menu entry
+        - Still positioning bugs with custom locations
+    1.1 (2021-11-30)
+        - Fix positioning issue (margin, north arrow, scale)
     1.0 (2021-11-29)
-        - public release
-
-    0.1 (2021-11-20):
-        - initial release
+        - Public release
+    0.3 (2021-11-22)
+        - Internationalization: add French language
+    0.2 (2021-11-21)
+        - Refactor class and file names
+    0.1 (2021-11-20)
+        - Initial release
