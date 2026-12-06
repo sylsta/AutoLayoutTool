@@ -46,3 +46,4 @@ AutoLayoutTool → Визуальная помощь AutoLayoutTool** или ++c
 
 **Модули → AutoLayoutTool → Онлайн-справка AutoLayoutTool** открывает эту документацию в браузере на
 языке QGIS, если он доступен, иначе на английском.
+Тот же пункт есть в меню QGIS **Справка → Модули → AutoLayoutTool**.

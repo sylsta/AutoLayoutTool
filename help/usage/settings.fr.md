@@ -48,3 +48,4 @@ animation de l'extension au travail.
 
 **Extensions → AutoLayoutTool → Aide en ligne d'AutoLayoutTool** ouvre cette documentation dans le
 navigateur web, dans la langue de QGIS si elle est disponible, en anglais sinon.
+La même entrée se trouve dans le menu de QGIS **Aide → Extensions → AutoLayoutTool**.

@@ -307,6 +307,16 @@ class AutoLayoutTool:
         self.online_help_action.setWhatsThis(text)
         self.actions.append(self.online_help_action)
 
+        # Same documentation in the QGIS menu Help > Plugins (QgisInterface.pluginHelpMenu(), QGIS >= 3.10)
+        self.help_menu_action = None
+        if hasattr(self.iface, "pluginHelpMenu"):
+            self.help_menu_action = QAction(
+                QgsApplication.getThemeIcon("mActionHelpContents.svg"), __title__, self.iface.mainWindow()
+            )
+            self.help_menu_action.triggered.connect(self.online_help)
+            self.help_menu_action.setStatusTip(text)
+            self.iface.pluginHelpMenu().addAction(self.help_menu_action)
+
         # Load toolbar visibility preferences
         self.load_toolbar_visibility_preferences()
 
@@ -333,6 +343,12 @@ class AutoLayoutTool:
             self.iface.pluginMenu().removeAction(self.menu_obj.menuAction())
             self.menu_obj.deleteLater()
             self.menu_obj = None
+
+        # Remove the entry of the QGIS menu Help > Plugins
+        if getattr(self, "help_menu_action", None):
+            self.iface.pluginHelpMenu().removeAction(self.help_menu_action)
+            self.help_menu_action.deleteLater()
+            self.help_menu_action = None
 
         # Remove toolbar
         if hasattr(self, "toolbar") and self.toolbar:
