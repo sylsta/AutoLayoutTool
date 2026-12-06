@@ -40,3 +40,4 @@
 
 **插件 → AutoLayoutTool → AutoLayoutTool在线帮助** 在网页浏览器中打开本文档：如有 QGIS 当前语言的版本则使用该
 语言，否则使用英文。
+QGIS 菜单 **帮助 → 插件 → AutoLayoutTool** 中也有相同的菜单项。

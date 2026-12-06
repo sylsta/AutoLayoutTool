@@ -49,3 +49,4 @@ animación del complemento en funcionamiento.
 
 **Complementos → AutoLayoutTool → Ayuda en línea de AutoLayoutTool** abre esta documentación en el
 navegador web, en el idioma de QGIS si está disponible y, si no, en inglés.
+La misma entrada está en el menú de QGIS **Ayuda → Complementos → AutoLayoutTool**.
