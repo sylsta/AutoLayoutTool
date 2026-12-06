@@ -48,3 +48,8 @@ complemento em funcionamento.
 
 **Complementos → AutoLayoutTool → Ajuda online do AutoLayoutTool** abre esta documentação no navegador
 web, no idioma do QGIS quando disponível e, caso contrário, em inglês.
+
+## Ajuda online
+
+**Complementos → AutoLayoutTool → Ajuda online do AutoLayoutTool** abre esta documentação no navegador
+web, no idioma do QGIS quando disponível e, caso contrário, em inglês.

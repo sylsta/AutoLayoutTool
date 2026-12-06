@@ -46,3 +46,8 @@ the plugin at work.
 
 **Plugins → AutoLayoutTool → AutoLayoutTool online help** opens this documentation in the web browser,
 in the language of QGIS when it is available, in English otherwise.
+
+## Online help
+
+**Plugins → AutoLayoutTool → AutoLayoutTool online help** opens this documentation in the web browser,
+in the language of QGIS when it is available, in English otherwise.
