@@ -1,0 +1,42 @@
+# Impostazioni
+
+Apri le impostazioni con il pulsante **impostazioni** ![](../assets/button_config.png){ width=20 } della
+barra degli strumenti, **Plugin → AutoLayoutTool → Configurazione personalizzata di AutoLayoutTool**,
+oppure ++ctrl+"*"++.
+
+## Opzioni del layout
+
+| Impostazione | Predefinito | Ruolo |
+|---|---|---|
+| Freccia nord | Angolo superiore sinistro | Angolo della mappa dove si trova la freccia nord, oppure *Nessuno* |
+| Barra della scala | Angolo superiore destro | Angolo della barra della scala, oppure *Nessuno* |
+| Legenda | Angolo inferiore sinistro | Angolo della legenda, oppure *Nessuno* |
+| Titolo della legenda | Legend | Titolo mostrato in cima alla legenda |
+| Margine (mm) | 10 | Spazio minimo tra la mappa e il bordo della pagina (da 0 a 200 mm) |
+| Nome del layout | Automatic Layout | Nome dei layout creati |
+| Dimensione del layout | Predefinito di QGIS | Formato della pagina (A4, A3, Letter…); *Predefinito di QGIS* usa il formato che QGIS assegna ai nuovi layout, indicato tra parentesi |
+
+Due elementi non possono condividere un angolo: scegliere un angolo già usato imposta l'altro elemento
+su *Nessuno*.
+
+Quando il margine non lascia spazio alla mappa nel formato scelto, non viene creato nessun layout e un
+messaggio lo indica.
+
+## Opzioni dell'interfaccia
+
+**Mostra l'icona di configurazione nella barra degli strumenti** e **Mostra l'icona di aiuto nella barra
+degli strumenti** nascondono o mostrano questi due pulsanti. Le voci del menu restano disponibili.
+
+## Salvare le impostazioni
+
+- **OK** applica le impostazioni fino alla chiusura di QGIS.
+- **Salva valori** le conserva per le sessioni successive. Sono salvate nel tuo profilo QGIS: gli
+  aggiornamenti del plugin le conservano.
+- **Ripristina valori predefiniti** rimette i valori predefiniti nella finestra; i valori salvati
+  vengono eliminati facendo clic su **OK**, e conservati se fai clic su **Annulla**.
+
+## Guida visiva
+
+Il pulsante **aiuto** ![](../assets/button_help.png){ width=20 } della barra degli strumenti, **Plugin →
+AutoLayoutTool → Guida visiva di AutoLayoutTool** oppure ++ctrl+shift+f4++ mostra un'animazione del
+plugin al lavoro.
