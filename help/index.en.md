@@ -1,0 +1,38 @@
+---
+hide:
+  - navigation
+---
+
+# AutoLayoutTool
+
+![AutoLayoutTool logo](assets/AutoLayoutTool_logo.png){ align=right width=96 }
+
+**AutoLayoutTool** is a QGIS plugin that creates a print layout in one click: a map of the area you
+choose, with a legend, a scale bar and a north arrow. The size of the map is computed to fill the page
+within the margins, and the orientation of the page (portrait or landscape) follows the shape of the
+area.
+
+[Get started](quickstart.md){ .md-button .md-button--primary }
+[Install](install.md){ .md-button }
+
+![AutoLayoutTool in action](https://raw.githubusercontent.com/sylsta/AutoLayoutTool/main/AutoLayoutTool/resources/help/AutoLayoutTool_visual_demo.gif)
+
+## Three ways to choose the area
+
+| Mode | Area of the map |
+|---|---|
+| Current extent | What the QGIS map shows |
+| Rectangle | A rectangle you draw on the map |
+| Layers extent | The extent of the layers you check in a list, with a buffer around them |
+
+See [Creating a layout](usage/create.md) and [Layers extent](usage/layers.md).
+
+## Main features
+
+- Page orientation chosen from the shape of the area; page size from the settings or the QGIS default.
+- Map as large as possible inside the margins, centred on the page.
+- Legend with the visible layers and groups, scale bar in a suitable unit (m, km, ft, mi), north arrow.
+- Placement of each element in a corner of the map, legend title, margin, layout name and page size
+  set in the [settings](usage/settings.md).
+- QGIS 3 and QGIS 4, interface in English, Arabic, Chinese, French, Greek, Italian, Portuguese, Russian
+  and Spanish.

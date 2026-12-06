@@ -1,0 +1,221 @@
+# AutoLayoutTool documentation — MkDocs + Material + static-i18n, published on Read the Docs.
+# Build:   python3 -m mkdocs build --strict   (or: make docs)
+# Preview: python3 -m mkdocs serve            (or: make docs-serve)
+# "python3 -m" is needed: it puts the repository root on the Python path, for help/add_date.py.
+
+site_name: "AutoLayoutTool – QGIS plugin documentation"
+site_description: "One-click print layout creator for QGIS: map, legend, scale bar and north arrow"
+site_author: "Sylvain Théry – CNRS, UMR 5281 ART-Dev"
+site_url: https://autolayouttool.readthedocs.io/
+repo_url: https://gitlab.huma-num.fr/sthery/AutoLayoutTool
+repo_name: AutoLayoutTool
+edit_uri: -/edit/main/help/
+docs_dir: help
+copyright: Copyright © 2021-2026 Sylvain Théry – GNU GPL v3
+
+theme:
+  name: material
+  logo: assets/AutoLayoutTool_logo.png
+  favicon: assets/AutoLayoutTool_logo.png
+  icon:
+    repo: fontawesome/brands/gitlab
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - content.action.edit
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - Installation: install.md
+  - Quick start: quickstart.md
+  - User guide:
+      - Creating a layout: usage/create.md
+      - Layers extent: usage/layers.md
+      - Settings: usage/settings.md
+  - Troubleshooting: troubleshooting.md
+  - Changelog: changelog.md
+  - Contributing: contributing.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/gitlab
+      link: https://gitlab.huma-num.fr/sthery/AutoLayoutTool
+      name: Source code (GitLab Huma-Num)
+    - icon: fontawesome/brands/github
+      link: https://github.com/sylsta/AutoLayoutTool
+      name: GitHub mirror and issue tracker
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.keys
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - help.add_date
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      # pages not translated yet are shown in English
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: fr
+          name: Français
+          build: true
+          site_name: "AutoLayoutTool – documentation de l'extension QGIS"
+          nav_translations:
+            Home: Accueil
+            Installation: Installation
+            Quick start: Prise en main
+            User guide: Guide d'utilisation
+            Creating a layout: Créer une mise en page
+            Layers extent: Emprise de couches
+            Settings: Réglages
+            Troubleshooting: Dépannage
+            Changelog: Historique des versions
+            Contributing: Contribuer
+        - locale: es
+          name: Español
+          build: true
+          site_name: "AutoLayoutTool – documentación del complemento de QGIS"
+          nav_translations:
+            Home: Inicio
+            Installation: Instalación
+            Quick start: Primeros pasos
+            User guide: Guía de uso
+            Creating a layout: Crear una composición
+            Layers extent: Extensión de capas
+            Settings: Configuración
+            Troubleshooting: Solución de problemas
+            Changelog: Historial de versiones
+            Contributing: Contribuir
+        - locale: it
+          name: Italiano
+          build: true
+          site_name: "AutoLayoutTool – documentazione del plugin QGIS"
+          nav_translations:
+            Home: Home
+            Installation: Installazione
+            Quick start: Guida rapida
+            User guide: Guida all'uso
+            Creating a layout: Creare un layout
+            Layers extent: Estensione dei layer
+            Settings: Impostazioni
+            Troubleshooting: Risoluzione dei problemi
+            Changelog: Cronologia delle versioni
+            Contributing: Contribuire
+        - locale: pt
+          name: Português
+          build: true
+          site_name: "AutoLayoutTool – documentação do plugin QGIS"
+          nav_translations:
+            Home: Início
+            Installation: Instalação
+            Quick start: Primeiros passos
+            User guide: Guia de utilização
+            Creating a layout: Criar um layout
+            Layers extent: Extensão das camadas
+            Settings: Definições
+            Troubleshooting: Resolução de problemas
+            Changelog: Histórico de versões
+            Contributing: Contribuir
+        - locale: ar
+          name: العربية
+          build: true
+          site_name: "AutoLayoutTool – توثيق إضافة QGIS"
+          nav_translations:
+            Home: الرئيسية
+            Installation: التثبيت
+            Quick start: البدء السريع
+            User guide: دليل الاستخدام
+            Creating a layout: إنشاء تخطيط
+            Layers extent: امتداد الطبقات
+            Settings: الإعدادات
+            Troubleshooting: حل المشكلات
+            Changelog: سجل الإصدارات
+            Contributing: المساهمة
+        - locale: el
+          name: Ελληνικά
+          build: true
+          site_name: "AutoLayoutTool – τεκμηρίωση του πρόσθετου QGIS"
+          nav_translations:
+            Home: Αρχική
+            Installation: Εγκατάσταση
+            Quick start: Γρήγορη εκκίνηση
+            User guide: Οδηγός χρήσης
+            Creating a layout: Δημιουργία διάταξης
+            Layers extent: Έκταση επιπέδων
+            Settings: Ρυθμίσεις
+            Troubleshooting: Αντιμετώπιση προβλημάτων
+            Changelog: Ιστορικό εκδόσεων
+            Contributing: Συνεισφορά
+        - locale: ru
+          name: Русский
+          build: true
+          site_name: "AutoLayoutTool – документация модуля QGIS"
+          nav_translations:
+            Home: Главная
+            Installation: Установка
+            Quick start: Быстрый старт
+            User guide: Руководство пользователя
+            Creating a layout: Создание макета
+            Layers extent: Охват слоёв
+            Settings: Настройки
+            Troubleshooting: Устранение неполадок
+            Changelog: История версий
+            Contributing: Участие в разработке
+        - locale: zh
+          name: 中文
+          build: true
+          site_name: "AutoLayoutTool – QGIS 插件文档"
+          nav_translations:
+            Home: 首页
+            Installation: 安装
+            Quick start: 快速入门
+            User guide: 使用指南
+            Creating a layout: 创建布局
+            Layers extent: 图层范围
+            Settings: 设置
+            Troubleshooting: 故障排除
+            Changelog: 版本历史
+            Contributing: 参与贡献

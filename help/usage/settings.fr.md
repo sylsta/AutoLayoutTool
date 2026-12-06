@@ -1,0 +1,42 @@
+# Réglages
+
+Ouvrir les réglages avec le bouton **réglages** ![](../assets/button_config.png){ width=20 } de la barre
+d'outils, **Extensions → AutoLayoutTool → Configuration personnalisée de AutoLayoutTool**, ou
+++ctrl+"*"++.
+
+## Options de mise en page
+
+| Réglage | Par défaut | Rôle |
+|---|---|---|
+| Flèche nord | Coin supérieur gauche | Coin de la carte où placer la flèche du nord, ou *Aucune* |
+| Échelle | Coin supérieur droit | Coin de la barre d'échelle, ou *Aucune* |
+| Légende | Coin inférieur gauche | Coin de la légende, ou *Aucune* |
+| Titre de la légende | Légende | Titre affiché en haut de la légende |
+| Marge (mm) | 10 | Espace minimal entre la carte et le bord de la page (0 à 200 mm) |
+| Nom de la mise en page | Automatic Layout | Nom des mises en page créées |
+| Taille de la mise en page | QGIS default | Format de page (A4, A3, Letter…) ; *QGIS default* utilise le format que QGIS donne aux nouvelles mises en page, indiqué entre parenthèses |
+
+Deux éléments ne peuvent pas partager un coin : choisir un coin déjà utilisé met l'autre élément sur
+*Aucune*.
+
+Quand la marge ne laisse pas de place à la carte sur le format choisi, aucune mise en page n'est créée
+et un message l'indique.
+
+## Options de l'interface
+
+**Show configuration icon in toolbar** et **Show help icon in toolbar** masquent ou affichent ces deux
+boutons. Les entrées du menu restent disponibles.
+
+## Enregistrer les réglages
+
+- **OK** applique les réglages jusqu'à la fermeture de QGIS.
+- **Enregistrer les valeurs** les garde pour les sessions suivantes. Ils sont stockés dans votre profil
+  QGIS : les mises à jour de l'extension les conservent.
+- **Restaurer les valeurs par défaut** remet les valeurs par défaut dans la fenêtre ; les valeurs
+  enregistrées sont supprimées au clic sur **OK**, et conservées si l'on clique sur **Annuler**.
+
+## Aide visuelle
+
+Le bouton **aide** ![](../assets/button_help.png){ width=20 } de la barre d'outils, **Extensions → AutoLayoutTool → Aide
+visuelle de AutoLayoutTool** ou ++ctrl+shift+f4++ montre une
+animation de l'extension au travail.
