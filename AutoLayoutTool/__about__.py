@@ -57,7 +57,7 @@ __copyright__: str = f"2021 - {date.today().year}, {__author__}"
 __email__: str = __plugin_md__.get("general").get("email")
 __icon_path__: Path = DIR_PLUGIN_ROOT.resolve() / __plugin_md__.get("general").get("icon")
 __keywords__: list = [t.strip() for t in __plugin_md__.get("general").get("tags").split(",") if t.strip()]
-__license__: str = "GPLv2+"
+__license__: str = "GPL-3.0-or-later"
 __summary__: str = __plugin_md__.get("general").get("description")
 
 __title__: str = __plugin_md__.get("general").get("name")

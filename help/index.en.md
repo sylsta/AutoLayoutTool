@@ -36,3 +36,16 @@ See [Creating a layout](usage/create.md) and [Layers extent](usage/layers.md).
   set in the [settings](usage/settings.md).
 - QGIS 3 and QGIS 4, interface in English, Arabic, Chinese, French, Greek, Italian, Portuguese, Russian
   and Spanish.
+
+## How to cite
+
+If you use AutoLayoutTool in your work, please cite it:
+
+> Théry, S. *AutoLayoutTool: one-click print layout creator for QGIS* [QGIS plugin]. CNRS, UMR 5281
+> ART-Dev. <https://doi.org/10.13140/RG.2.2.25576.55047/1>
+
+Add the version you used. The [CITATION.cff](https://github.com/sylsta/AutoLayoutTool/blob/main/CITATION.cff) file holds the full citation metadata; on
+GitHub, the *Cite this repository* button gives the reference in APA and BibTeX.
+
+Author: Sylvain Théry ([ORCID](https://orcid.org/0000-0001-5511-7343), [HAL](https://cv.hal.science/sylvain-thery),
+[Google Scholar](https://scholar.google.fr/citations?user=n4aZu84AAAAJ)).

@@ -35,3 +35,16 @@ hide:
   [الإعدادات](usage/settings.md).
 - QGIS 3 وQGIS 4، وواجهة بالإسبانية والإنجليزية والإيطالية والبرتغالية والروسية والصينية والعربية
   والفرنسية واليونانية.
+
+## كيفية الاستشهاد
+
+إذا استخدمت AutoLayoutTool في عملك، يُرجى الاستشهاد به هكذا:
+
+> Théry, S. *AutoLayoutTool: one-click print layout creator for QGIS* [QGIS plugin]. CNRS, UMR 5281
+> ART-Dev. <https://doi.org/10.13140/RG.2.2.25576.55047/1>
+
+أضف رقم النسخة المستخدمة. يحتوي ملف [CITATION.cff](https://github.com/sylsta/AutoLayoutTool/blob/main/CITATION.cff) على كل بيانات الاستشهاد؛ وفي GitHub
+يعطي زر *Cite this repository* المرجع بصيغتي APA وBibTeX.
+
+المؤلف: Sylvain Théry ([ORCID](https://orcid.org/0000-0001-5511-7343), [HAL](https://cv.hal.science/sylvain-thery),
+[Google Scholar](https://scholar.google.fr/citations?user=n4aZu84AAAAJ)).
