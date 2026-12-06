@@ -25,10 +25,11 @@
 from qgis.PyQt import QtWidgets
 from qgis.PyQt.QtCore import QByteArray
 from qgis.PyQt.QtGui import QMovie
-from qgis.PyQt.QtWidgets import QWidget, QVBoxLayout, QLabel, QDialogButtonBox
+from qgis.PyQt.QtWidgets import QDialogButtonBox, QLabel, QVBoxLayout, QWidget
 
 from ..__about__ import DIR_PLUGIN_ROOT
-from ..toolbelt.qgis_compat import SIZE_POLICY_EXPANDING, ALIGN_CENTER, BUTTONBOX_CLOSE, MOVIE_CACHE_ALL
+from ..toolbelt.qgis_compat import ALIGN_CENTER, BUTTONBOX_CLOSE, MOVIE_CACHE_ALL, SIZE_POLICY_EXPANDING
+
 # This loads your .ui file so that PyQt can populate your plugin with the elements from Qt Designer
 # FORM_CLASS, _ = uic.loadUiType(os.path.join(
 #     os.path.dirname(__file__), 'AutoLayoutTool_visual_help.ui'))
@@ -40,8 +41,9 @@ class AutoLayoutToolDialogVisualHelp(QtWidgets.QDialog):
         QWidget.__init__(self, parent)
 
         # Load the file into a QMovie
-        self.movie = QMovie(str(DIR_PLUGIN_ROOT / "resources" / "help" / "AutoLayoutTool_visual_demo.gif"),
-                            QByteArray(), self)
+        self.movie = QMovie(
+            str(DIR_PLUGIN_ROOT / "resources" / "help" / "AutoLayoutTool_visual_demo.gif"), QByteArray(), self
+        )
         size = self.movie.scaledSize()
         self.setGeometry(200, 200, size.width(), size.height())
         self.setWindowTitle(self.tr("AutoLayoutTool visual help"))

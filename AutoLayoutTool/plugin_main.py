@@ -41,10 +41,10 @@ Icon from   https://www.freepik.com/free-icon/layout_14181101.htm
 
 import traceback
 
-from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication
+from qgis.core import Qgis, QgsMessageLog, QgsPrintLayout, QgsProject, QgsRectangle
+from qgis.PyQt.QtCore import QCoreApplication, QSettings, QTranslator
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QMessageBox
-from qgis.core import QgsProject, QgsPrintLayout, QgsRectangle, QgsMessageLog, Qgis
 
 from .__about__ import DIR_PLUGIN_ROOT, __title__, __version__
 from .core import geometry, layout_builder
@@ -54,7 +54,7 @@ from .gui.dlg_layers import AutoLayoutToolDialogLayers
 from .gui.dlg_visual_help import AutoLayoutToolDialogVisualHelp
 from .gui.rectangle_area_tool import RectangleAreaTool
 from .toolbelt import preferences as settings
-from .toolbelt.qgis_compat import APPLICATION_MODAL, MSGBOX_ROLE_DESTRUCTIVE, MSGBOX_ROLE_ACCEPT, MSGBOX_CANCEL
+from .toolbelt.qgis_compat import APPLICATION_MODAL, MSGBOX_CANCEL, MSGBOX_ROLE_ACCEPT, MSGBOX_ROLE_DESTRUCTIVE
 
 DIR_RESOURCES = DIR_PLUGIN_ROOT / "resources"
 
@@ -79,7 +79,7 @@ class AutoLayoutTool:
         self.plugin_name = __title__
         QgsMessageLog.logMessage(f"{__title__} {__version__} loaded", self.plugin_name, level=Qgis.Info)
         # initialize locale
-        user_locale = QSettings().value('locale/userLocale')
+        user_locale = QSettings().value("locale/userLocale")
         if user_locale:
             locale_code = user_locale[0:2]
             locale_path = DIR_RESOURCES / "i18n" / f"AutoLayoutTool_{locale_code}.qm"
@@ -90,7 +90,7 @@ class AutoLayoutTool:
 
         # Declare instance attributes
         self.actions = []
-        self.menu = self.tr(u'&AutoLayoutTool')
+        self.menu = self.tr("&AutoLayoutTool")
 
         # Check if plugin was started the first time in current QGIS session
         # Must be set in initGui() to survive plugin reloads
@@ -100,8 +100,9 @@ class AutoLayoutTool:
         if self.debug:
             try:
                 import pydevd_pycharm
+
                 # pydevd_pycharm.settrace('localhost', port=53100, stdoutToServer=True, stderrToServer=True)
-                pydevd_pycharm.settrace('localhost', port=53100, suspend=False)
+                pydevd_pycharm.settrace("localhost", port=53100, suspend=False)
                 # pydevd_pycharm.settrace('localhost', port=53100, stdoutToServer=True, stderrToServer=True,
                 #                         suspend=True)
             except Exception:
@@ -118,7 +119,7 @@ class AutoLayoutTool:
         :rtype: QString
         """
         # noinspection PyTypeChecker,PyArgumentList,PyCallByClass
-        return QCoreApplication.translate('AutoLayoutTool', message)
+        return QCoreApplication.translate("AutoLayoutTool", message)
 
     @staticmethod
     def plugin_icon(file_name):
@@ -146,17 +147,18 @@ class AutoLayoutTool:
         QgsMessageLog.logMessage(message, self.plugin_name, level=level)
 
     def add_action(
-            self,
-            icon_path,
-            text,
-            callback,
-            enabled_flag=True,
-            add_to_menu=True,
-            add_to_toolbar=True,
-            status_tip=None,
-            whats_this=None,
-            parent=None,
-            checkable=True):
+        self,
+        icon_path,
+        text,
+        callback,
+        enabled_flag=True,
+        add_to_menu=True,
+        add_to_toolbar=True,
+        status_tip=None,
+        whats_this=None,
+        parent=None,
+        checkable=True,
+    ):
         """Add a toolbar icon to the toolbar.
 
         :param icon_path: Path to the icon for this action.
@@ -212,9 +214,7 @@ class AutoLayoutTool:
             self.toolbar.addAction(action)
 
         if add_to_menu:
-            self.iface.addPluginToMenu(
-                self.menu,
-                action)
+            self.iface.addPluginToMenu(self.menu, action)
 
         self.actions.append(action)
 
@@ -230,12 +230,12 @@ class AutoLayoutTool:
 
         # Create menu with icon using pluginMenu().addMenu()
         # This method allows having an icon on the menu name itself
-        menu_icon = self.plugin_icon('layout.png')
-        self.menu_obj = self.iface.pluginMenu().addMenu(menu_icon, self.tr(u'&AutoLayoutTool'))
+        menu_icon = self.plugin_icon("layout.png")
+        self.menu_obj = self.iface.pluginMenu().addMenu(menu_icon, self.tr("&AutoLayoutTool"))
 
         # 'Run' entry menu
-        text = self.tr(u'Create a new layout based on current extent ')
-        action = QAction(self.plugin_icon('layout.png'), text, self.iface.mainWindow())
+        text = self.tr("Create a new layout based on current extent ")
+        action = QAction(self.plugin_icon("layout.png"), text, self.iface.mainWindow())
         self.iface.registerMainWindowAction(action, "Ctrl+!")
         # Add to created menu
         self.menu_obj.addAction(action)
@@ -249,19 +249,20 @@ class AutoLayoutTool:
         icon_path = str(DIR_RESOURCES / "images" / "rectangle.png")
         self.rectangleAction = self.add_action(
             icon_path,
-            text=self.tr(u'Create a new layout based on the drawing of a rectangle'),
+            text=self.tr("Create a new layout based on the drawing of a rectangle"),
             callback=self.runRectangle,
             parent=self.iface.mainWindow(),
             add_to_menu=False,
-            checkable=True)
+            checkable=True,
+        )
 
         self.rectangleAreaTool = RectangleAreaTool(self.iface.mapCanvas(), self.rectangleAction)
 
         self.rectangleAreaTool.rectangleCreated.connect(self.run_from_rectangle)
 
         # 'Layers extent' entry: menu + toolbar (between rectangle and config icons)
-        text = self.tr(u'Create a new layout based on the extent of selected layers...')
-        self.layers_action = QAction(self.plugin_icon('layers_extent.png'), text, self.iface.mainWindow())
+        text = self.tr("Create a new layout based on the extent of selected layers...")
+        self.layers_action = QAction(self.plugin_icon("layers_extent.png"), text, self.iface.mainWindow())
         self.menu_obj.addAction(self.layers_action)
         self.toolbar.addAction(self.layers_action)
         self.layers_action.triggered.connect(self.run_from_layers)
@@ -271,7 +272,7 @@ class AutoLayoutTool:
 
         # 'Config' entry menu
         text = self.tr("AutoLayoutTool custom configuration")
-        self.config_action = QAction(self.plugin_icon('config.png'), text, self.iface.mainWindow())
+        self.config_action = QAction(self.plugin_icon("config.png"), text, self.iface.mainWindow())
         self.iface.registerMainWindowAction(self.config_action, "Ctrl+*")
         # Add to created menu
         self.menu_obj.addAction(self.config_action)
@@ -282,7 +283,7 @@ class AutoLayoutTool:
 
         # Visual help entry menu
         text = self.tr("AutoLayoutTool visual help")
-        self.help_action = QAction(self.plugin_icon('help.png'), text, self.iface.mainWindow())
+        self.help_action = QAction(self.plugin_icon("help.png"), text, self.iface.mainWindow())
         self.iface.registerMainWindowAction(self.help_action, "Ctrl+Shift+F4")
         # Add to created menu
         self.menu_obj.addAction(self.help_action)
@@ -297,12 +298,12 @@ class AutoLayoutTool:
 
         # Default value for page size in no custom config file exist (in that case, will be overwritten later
         self.params_from_dialog = False
-        self.page_size = ''
+        self.page_size = ""
 
     def unload(self):
         """Removes the plugin menu item and toolbar from QGIS GUI."""
         # Release the rectangle map tool and its rubber band
-        if hasattr(self, 'rectangleAreaTool') and self.rectangleAreaTool:
+        if hasattr(self, "rectangleAreaTool") and self.rectangleAreaTool:
             canvas = self.iface.mapCanvas()
             if canvas.mapTool() == self.rectangleAreaTool:
                 canvas.unsetMapTool(self.rectangleAreaTool)
@@ -314,13 +315,13 @@ class AutoLayoutTool:
             self.iface.unregisterMainWindowAction(action)
 
         # Remove menu created with pluginMenu().addMenu()
-        if hasattr(self, 'menu_obj') and self.menu_obj:
+        if hasattr(self, "menu_obj") and self.menu_obj:
             self.iface.pluginMenu().removeAction(self.menu_obj.menuAction())
             self.menu_obj.deleteLater()
             self.menu_obj = None
 
         # Remove toolbar
-        if hasattr(self, 'toolbar') and self.toolbar:
+        if hasattr(self, "toolbar") and self.toolbar:
             self.toolbar.deleteLater()
             self.toolbar = None
 
@@ -365,8 +366,7 @@ class AutoLayoutTool:
             self.page_size = dlg_config.page_size_name()
             # Apply visibility immediately according to checkboxes
             self.apply_toolbar_visibility(
-                dlg_config.cb_show_config_icon.isChecked(),
-                dlg_config.cb_show_help_icon.isChecked()
+                dlg_config.cb_show_config_icon.isChecked(), dlg_config.cb_show_help_icon.isChecked()
             )
         else:
             self.params_from_dialog = False
@@ -382,12 +382,10 @@ class AutoLayoutTool:
         self.draw_layout_from_extent(extent)
 
     def run_from_rectangle(self, startX, startY, endX, endY):
-        """
-
-        """
+        """ """
         extent = QgsRectangle(startX, startY, endX, endY)
         if extent.width() == 0 or extent.height() == 0:
-            self.notify(self.tr(u'Click and drag on the map to draw a rectangle'), Qgis.Warning)
+            self.notify(self.tr("Click and drag on the map to draw a rectangle"), Qgis.Warning)
             return
         self.draw_layout_from_extent(extent)
 
@@ -400,21 +398,21 @@ class AutoLayoutTool:
         project = QgsProject.instance()
         all_layers = list(project.mapLayers().values())
         if not all_layers:
-            self.notify(self.tr(u'There is no layer in the project'), Qgis.Warning)
+            self.notify(self.tr("There is no layer in the project"), Qgis.Warning)
             return
-        if not any(layer_has_extent(l) for l in all_layers):
-            self.notify(self.tr(u'There is no layer with a spatial extent in the project'), Qgis.Warning)
+        if not any(layer_has_extent(layer) for layer in all_layers):
+            self.notify(self.tr("There is no layer with a spatial extent in the project"), Qgis.Warning)
             return
         dlg = AutoLayoutToolDialogLayers(self.iface.mainWindow())
         if not dlg.exec():
             return
         layers = [project.mapLayer(layer_id) for layer_id in dlg.selected_layer_ids()]
-        layers = [l for l in layers if l is not None]
+        layers = [layer for layer in layers if layer is not None]
         extent, not_reprojected = layers_extent(layers, dlg.buffer_percent())
         for layer_name in not_reprojected:
-            self.notify(self.tr(u"Layer '%s' could not be reprojected - ignored") % layer_name, Qgis.Warning)
+            self.notify(self.tr("Layer '%s' could not be reprojected - ignored") % layer_name, Qgis.Warning)
         if extent is None:
-            self.notify(self.tr(u'Could not compute an extent for the selected layers'), Qgis.Warning)
+            self.notify(self.tr("Could not compute an extent for the selected layers"), Qgis.Warning)
             return
         self.draw_layout_from_extent(extent)
 
@@ -427,7 +425,7 @@ class AutoLayoutTool:
             self._draw_layout_from_extent(extent)
         except Exception as e:
             # Unexpected error: tell the user instead of failing silently in the python console
-            self.notify(self.tr(u'Layout creation failed: %s') % e, Qgis.Critical, duration=0)
+            self.notify(self.tr("Layout creation failed: %s") % e, Qgis.Critical, duration=0)
             self.log(traceback.format_exc(), Qgis.Critical)
 
     def _draw_layout_from_extent(self, extent):
@@ -436,9 +434,9 @@ class AutoLayoutTool:
         """
         if not self.params_from_dialog:
             self.param_from_file()
-        self.log(self.tr(u'AutoLayoutTool starts'))
+        self.log(self.tr("AutoLayoutTool starts"))
         if extent.width() == 0 or extent.height() == 0:
-            self.notify(self.tr(u'No loaded data - aborting'), Qgis.Warning)
+            self.notify(self.tr("No loaded data - aborting"), Qgis.Warning)
             return
         # Create layout (not added to the project yet)
         project = QgsProject.instance()
@@ -446,43 +444,54 @@ class AutoLayoutTool:
         layout = QgsPrintLayout(project)
         layout.initializeDefaults()
         # Page size and best orientation (landscape if the extent is wider than high)
-        self.log('Creating layout')
+        self.log("Creating layout")
         landscape = geometry.is_landscape(extent.width(), extent.height())
         page_width, page_height, known_page_size = layout_builder.set_page_orientation(
-            layout, landscape, self.page_size)
+            layout, landscape, self.page_size
+        )
         if not known_page_size:
-            self.notify(self.tr(u"Unknown page size '%s' - using QGIS default page size") % self.page_size,
-                        Qgis.Warning)
+            self.notify(self.tr("Unknown page size '%s' - using QGIS default page size") % self.page_size, Qgis.Warning)
         # Map size: largest size with the extent proportions fitting in the page minus the margins.
         # Checked before asking about an existing layout, so that nothing is deleted if we have to abort.
         map_size = geometry.fit_map_size(extent.width(), extent.height(), page_width, page_height, self.margin)
         if map_size is None:
-            self.notify(self.tr(u'Margin (%s mm) is too large for the page size - aborting') % self.margin,
-                        Qgis.Warning, duration=10)
+            self.notify(
+                self.tr("Margin (%s mm) is too large for the page size - aborting") % self.margin,
+                Qgis.Warning,
+                duration=10,
+            )
             return
         # Layout name: ask what to do if a layout with the same name exists (may delete it)
         layout_name = self.resolve_layout_name(manager, self.layout_name)
         if layout_name is None:
             # User cancelled the operation
-            self.log(self.tr(u'Cancelled by user'))
+            self.log(self.tr("Cancelled by user"))
             return
         layout.setName(layout_name)
         # Add map
-        self.log('Adding map')
+        self.log("Adding map")
         my_map, map_x, map_y, map_width, map_height = layout_builder.add_map(
-            layout, extent, page_width, page_height, map_size[0], map_size[1])
+            layout, extent, page_width, page_height, map_size[0], map_size[1]
+        )
         if self.legend_placement != geometry.NO_PLACEMENT:
-            self.log(self.tr(u"Adding legend"))
-            layout_builder.add_legend(layout, map_x, map_y, map_width, map_height, self.legend_title,
-                                      self.legend_placement)
+            self.log(self.tr("Adding legend"))
+            layout_builder.add_legend(
+                layout, map_x, map_y, map_width, map_height, self.legend_title, self.legend_placement
+            )
         if self.scalebar_placement != geometry.NO_PLACEMENT:
-            self.log(self.tr(u'Adding scale bar'))
-            layout_builder.add_scalebar(layout, my_map, map_x, map_y, map_width, map_height,
-                                        self.scalebar_placement)
+            self.log(self.tr("Adding scale bar"))
+            layout_builder.add_scalebar(layout, my_map, map_x, map_y, map_width, map_height, self.scalebar_placement)
         if self.north_placement != geometry.NO_PLACEMENT:
-            self.log(self.tr(u"Adding north arrow"))
-            layout_builder.add_north_arrow(layout, DIR_RESOURCES / "images" / "north-arrow.svg",
-                                           map_x, map_y, map_width, map_height, self.north_placement)
+            self.log(self.tr("Adding north arrow"))
+            layout_builder.add_north_arrow(
+                layout,
+                DIR_RESOURCES / "images" / "north-arrow.svg",
+                map_x,
+                map_y,
+                map_width,
+                map_height,
+                self.north_placement,
+            )
         # Finally add layout to the project via its manager
         manager.addLayout(layout)
         self.iface.openLayoutDesigner(layout)
@@ -505,11 +514,11 @@ class AutoLayoutTool:
         next_name = self.get_unique_layout_name(manager, layout_name)
 
         msg_box = QMessageBox(self.iface.mainWindow())
-        msg_box.setWindowTitle(self.tr(u'Layout already exists...'))
-        msg_box.setText(self.tr(u"There's already a layout named '%s'") % layout_name)
-        msg_box.setInformativeText(self.tr(u"What would you like to do?"))
-        delete_btn = msg_box.addButton(self.tr(u"Delete existing"), MSGBOX_ROLE_DESTRUCTIVE)
-        new_btn = msg_box.addButton(self.tr(u"Create '%s'") % next_name, MSGBOX_ROLE_ACCEPT)
+        msg_box.setWindowTitle(self.tr("Layout already exists..."))
+        msg_box.setText(self.tr("There's already a layout named '%s'") % layout_name)
+        msg_box.setInformativeText(self.tr("What would you like to do?"))
+        delete_btn = msg_box.addButton(self.tr("Delete existing"), MSGBOX_ROLE_DESTRUCTIVE)
+        new_btn = msg_box.addButton(self.tr("Create '%s'") % next_name, MSGBOX_ROLE_ACCEPT)
         cancel_btn = msg_box.addButton(MSGBOX_CANCEL)
         msg_box.setDefaultButton(cancel_btn)
         msg_box.exec()
@@ -517,10 +526,10 @@ class AutoLayoutTool:
         clicked = msg_box.clickedButton()
         if clicked == delete_btn:
             manager.removeLayout(existing)
-            self.log(self.tr(u"Previous layout named '%s' removed... ") % layout_name)
+            self.log(self.tr("Previous layout named '%s' removed... ") % layout_name)
             return layout_name
         if clicked == new_btn:
-            self.log(self.tr(u"Creating new layout '%s'") % next_name)
+            self.log(self.tr("Creating new layout '%s'") % next_name)
             return next_name
         # Cancel was clicked or dialog was closed
         return None
@@ -567,8 +576,10 @@ class AutoLayoutTool:
         Load toolbar icons visibility preferences (QGIS profile settings or defaults)
         """
         ui_values = settings.load()["UI_OPTIONS"]
-        self.apply_toolbar_visibility(settings.to_bool(ui_values.get("cb_show_config_icon"), True),
-                                      settings.to_bool(ui_values.get("cb_show_help_icon"), True))
+        self.apply_toolbar_visibility(
+            settings.to_bool(ui_values.get("cb_show_config_icon"), True),
+            settings.to_bool(ui_values.get("cb_show_help_icon"), True),
+        )
 
     def param_from_file(self):
         """

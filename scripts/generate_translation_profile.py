@@ -27,11 +27,7 @@ def _relative(path: Path) -> str:
 
 def generate() -> Path:
     """Write plugin_translation.pro and return its path."""
-    sources = sorted(
-        p
-        for p in DIR_PLUGIN.rglob("*.py")
-        if p.name not in ("__init__.py", "__about__.py")
-    )
+    sources = sorted(p for p in DIR_PLUGIN.rglob("*.py") if p.name not in ("__init__.py", "__about__.py"))
     forms = sorted(DIR_PLUGIN.rglob("*.ui"))
 
     lines = [

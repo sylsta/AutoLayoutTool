@@ -20,16 +20,16 @@
  *                                                                         *
  ***************************************************************************/
 """
+
+from qgis.core import QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsPointXY, QgsProject
 from qgis.gui import QgsMapTool, QgsRubberBand
-from qgis.core import QgsPointXY, QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsProject
-from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtCore import pyqtSignal
+from qgis.PyQt.QtGui import QColor
 
 from ..toolbelt.qgis_compat import POLYGON_GEOMETRY
 
 
 class RectangleAreaTool(QgsMapTool):
-
     rectangleCreated = pyqtSignal(float, float, float, float)
 
     def __init__(self, canvas, action):
@@ -81,7 +81,7 @@ class RectangleAreaTool(QgsMapTool):
         self.rubberBand.addPoint(point1, False)
         self.rubberBand.addPoint(point2, False)
         self.rubberBand.addPoint(point3, False)
-        self.rubberBand.addPoint(point4, True)    # true to update canvas
+        self.rubberBand.addPoint(point4, True)  # true to update canvas
         self.rubberBand.show()
 
     def transformCoordinates(self):

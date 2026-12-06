@@ -35,7 +35,9 @@ class FakeQgsSettings:
 
     def childGroups(self):  # noqa: N802 (Qt API)
         base = self._key("")
-        return sorted({k[len(base) :].split("/")[0] for k in self.store if k.startswith(base) and "/" in k[len(base) :]})
+        return sorted(
+            {k[len(base) :].split("/")[0] for k in self.store if k.startswith(base) and "/" in k[len(base) :]}
+        )
 
     def childKeys(self):  # noqa: N802 (Qt API)
         base = self._key("")

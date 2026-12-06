@@ -176,9 +176,7 @@ def add_scalebar(layout, my_map, map_x, map_y, map_width, map_height, placement)
     scalebar.update()
     layout.addLayoutItem(scalebar)
     size = scalebar.rect().size()
-    position = geometry.scalebar_position(
-        placement, map_x, map_y, map_width, map_height, size.width(), size.height()
-    )
+    position = geometry.scalebar_position(placement, map_x, map_y, map_width, map_height, size.width(), size.height())
     if position is not None:
         scalebar.attemptMove(QgsLayoutPoint(position[0], position[1], LAYOUT_MM))
     return scalebar

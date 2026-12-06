@@ -25,11 +25,11 @@
  ***************************************************************************/
 """
 
-from qgis.PyQt.QtCore import Qt
-from qgis.PyQt.QtGui import QMovie
-from qgis.PyQt.QtWidgets import QMessageBox, QDialogButtonBox, QSizePolicy
 from qgis import core as qgis_core  # old classes accessed through the module: they may not exist in QGIS 4
 from qgis.core import Qgis, QgsLayoutItem
+from qgis.PyQt.QtCore import Qt
+from qgis.PyQt.QtGui import QMovie
+from qgis.PyQt.QtWidgets import QDialogButtonBox, QMessageBox, QSizePolicy
 
 
 def _first(*getters):
@@ -42,7 +42,7 @@ def _first(*getters):
             return getter()
         except AttributeError:
             continue
-    raise AttributeError('No compatible value found')
+    raise AttributeError("No compatible value found")
 
 
 # --- Qt (PyQt6 scoped enums first, then PyQt5)

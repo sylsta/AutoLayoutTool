@@ -8,11 +8,12 @@ I18N_DIR = $(PLUGIN_DIR)/resources/i18n
 # Folder where the zip is unzipped by `make deploy` (a QGIS plugins folder)
 DEPLOY_DIR ?= ../plugin_qgis
 
-.PHONY: help install-dev test test-qgis changelog i18n-update i18n-compile zip package deploy clean
+.PHONY: help install-dev lint test test-qgis changelog i18n-update i18n-compile zip package deploy clean
 
 help:
 	@echo "Please use \`make <target>' where <target> is one of"
-	@echo "  install-dev   install development tools"
+	@echo "  install-dev   install development tools and git hooks"
+	@echo "  lint          run pre-commit hooks (ruff, formatting...) on every file"
 	@echo "  test          run unit tests (no QGIS needed)"
 	@echo "  test-qgis     run tests that need QGIS (from a QGIS Python environment)"
 	@echo "  changelog     write the changelog of metadata.txt from CHANGELOG.md (with dates)"
@@ -24,6 +25,10 @@ help:
 
 install-dev:
 	python3 -m pip install -U -r requirements/development.txt
+	pre-commit install
+
+lint:
+	pre-commit run -a
 
 test:
 	python3 -m pytest tests/unit

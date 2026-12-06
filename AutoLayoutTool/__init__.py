@@ -33,4 +33,5 @@ def classFactory(iface):  # pylint: disable=invalid-name
     """
     #
     from .plugin_main import AutoLayoutTool
+
     return AutoLayoutTool(iface)
