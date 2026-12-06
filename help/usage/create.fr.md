@@ -7,7 +7,7 @@ en page est la même quel que soit le mode : seule la zone de la carte change.
 |---|---|---|---|
 | ![Emprise courante](../assets/button_layout.png){ width=24 } | Emprise courante | Création d'une mise en page basée sur l'extension courante du projet | ++ctrl+exclam++ |
 | ![Rectangle](../assets/button_rectangle.png){ width=24 } | Rectangle | *(barre d'outils seulement)* | |
-| ![Emprise de couches](../assets/button_layers_extent.png){ width=24 } | Emprise de couches | Create a new layout based on the extent of selected layers… | |
+| ![Emprise de couches](../assets/button_layers_extent.png){ width=24 } | Emprise de couches | Création d'une mise en page basée sur l'emprise des couches sélectionnées… | |
 
 ## Emprise courante
 

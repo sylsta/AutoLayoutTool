@@ -69,10 +69,21 @@ référence, en gardant tout l'historique ; GitHub devient le miroir.
    garde la décision d'origine. Le job `sync_with_github` affiche l'empreinte de la clé
    (`SHA256:…`), la même que celle de la clé de déploiement sur GitHub.
 
-4. **Read the Docs** : importer le projet GitLab (*Import a Project → Import manually*, URL
-   `https://gitlab.huma-num.fr/sthery/AutoLayoutTool.git`, nom `autolayouttool`), puis ajouter dans
-   GitLab (*Settings → Webhooks*) le webhook proposé par Read the Docs, pour reconstruire la
-   documentation à chaque push.
+4. **Read the Docs**, branché sur le **miroir GitHub** (Read the Docs ne sait pas se connecter au GitLab
+   de Huma-Num ; le miroir est à jour quelques secondes après chaque push sur `main`) :
+
+   - [readthedocs.org](https://readthedocs.org) → *Add project* → `sylsta/AutoLayoutTool` ; adresse
+     du projet : `autolayouttool` (celle de `__about__.py` et de `mkdocs.yml`) ;
+   - ne pas modifier `.readthedocs.yaml` : il décrit une construction **MkDocs** (le modèle proposé par
+     Read the Docs est pour Sphinx, et échoue) ;
+   - si Read the Docs ne peut pas créer le webhook (« Unable to attach webhook ») : dans le projet,
+     *Paramètres → Intégrations → Ajouter une intégration → GitHub incoming webhook* ; puis sur
+     GitHub, *Settings → Webhooks → Add webhook* : l'URL et le secret donnés par Read the Docs,
+     *Content type* `application/json`, événement *Pushes* (un webhook est un réglage du dépôt, pas
+     un commit : la recopie depuis GitLab n'y touche pas) ;
+   - désactiver la version `stable` jusqu'à la première version publiée avec la documentation
+     (*Versions → stable → Configurer → Active*) : elle est construite depuis le dernier tag, et les
+     anciens tags n'ont pas de documentation.
 
 5. À partir de là, **ne plus jamais pousser sur GitHub** : à chaque push sur `main`, le job
    `sync_with_github` y remplace les branches par celles de GitLab. Les issues restent sur GitHub.

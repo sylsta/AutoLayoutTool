@@ -4,14 +4,14 @@ Ce mode cadre la carte sur certaines couches du projet, par exemple votre zone d
 qu'affiche la carte de QGIS.
 
 Cliquer sur le bouton **emprise de couches** ![](../assets/button_layers_extent.png){ width=20 } de la
-barre d'outils, ou sur **Extensions → AutoLayoutTool → Create a new layout based on the extent of
-selected layers…**. Une fenêtre liste les couches du projet, dans leurs groupes.
+barre d'outils, ou sur **Extensions → AutoLayoutTool → Création d'une mise en page basée sur
+l'emprise des couches sélectionnées…**. Une fenêtre liste les couches du projet, dans leurs groupes.
 
 ## Choisir les couches
 
 - Cocher les couches dont l'emprise doit être couverte par la carte. Cocher un groupe coche toutes ses
   couches.
-- **Check all** et **Uncheck all** cochent ou décochent toutes les couches d'un coup.
+- **Tout cocher** et **Tout décocher** cochent ou décochent toutes les couches d'un coup.
 - Les couches visibles sont cochées à l'ouverture de la fenêtre, **sauf les services en ligne et les
   tuiles** (WMS, WMTS, tuiles XYZ comme OpenStreetMap, services ArcGIS, WCS, WFS, OGC API Features,
   tuiles vectorielles) : un fond de carte couvre souvent le monde entier et donnerait une carte du
@@ -28,7 +28,7 @@ Le bouton **OK** est disponible dès qu'au moins une couche est cochée.
 
 ## Zone tampon
 
-**Buffer (% on each side)** ajoute de l'espace autour des couches : 5 % (la valeur par défaut) ajoute
+**Zone tampon (% de chaque côté)** ajoute de l'espace autour des couches : 5 % (la valeur par défaut) ajoute
 5 % de la largeur à gauche et à droite, et 5 % de la hauteur en haut et en bas, pour que les entités ne
 touchent pas le cadre de la carte. La valeur va de 0 à 50 % ; la dernière valeur utilisée est
 mémorisée.
