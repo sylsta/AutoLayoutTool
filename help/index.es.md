@@ -1,0 +1,40 @@
+---
+hide:
+  - navigation
+---
+
+# AutoLayoutTool
+
+![Logotipo de AutoLayoutTool](assets/AutoLayoutTool_logo.png){ align=right width=96 }
+
+**AutoLayoutTool** es un complemento de QGIS que crea una composición de impresión con un clic: un mapa
+de la zona elegida, con una leyenda, una barra de escala y una flecha norte. El tamaño del mapa se
+calcula para ocupar la página dentro de los márgenes, y la orientación de la página (vertical u
+horizontal) sigue la forma de la zona.
+
+[Primeros pasos](quickstart.md){ .md-button .md-button--primary }
+[Instalación](install.md){ .md-button }
+
+![AutoLayoutTool en acción](https://raw.githubusercontent.com/sylsta/AutoLayoutTool/main/AutoLayoutTool/resources/help/AutoLayoutTool_visual_demo.gif)
+
+## Tres formas de elegir la zona
+
+| Modo | Zona del mapa |
+|---|---|
+| Extensión actual | Lo que muestra el mapa de QGIS |
+| Rectángulo | Un rectángulo dibujado en el mapa |
+| Extensión de capas | La extensión de las capas marcadas en una lista, con un espacio alrededor |
+
+Véase [Crear una composición](usage/create.md) y [Extensión de capas](usage/layers.md).
+
+## Funciones principales
+
+- Orientación de la página elegida según la forma de la zona; tamaño de página tomado de la
+  configuración o del tamaño predeterminado de QGIS.
+- Mapa lo más grande posible dentro de los márgenes, centrado en la página.
+- Leyenda con las capas y grupos visibles, barra de escala en una unidad adecuada (m, km, ft, mi),
+  flecha norte.
+- Esquina del mapa de cada elemento, título de la leyenda, margen, nombre de la composición y tamaño de
+  página ajustables en la [configuración](usage/settings.md).
+- QGIS 3 y QGIS 4, interfaz en árabe, chino, español, francés, griego, inglés, italiano, portugués y
+  ruso.

@@ -11,7 +11,7 @@ d'outils, **Extensions → AutoLayoutTool → Configuration personnalisée de Au
 | Flèche nord | Coin supérieur gauche | Coin de la carte où placer la flèche du nord, ou *Aucune* |
 | Échelle | Coin supérieur droit | Coin de la barre d'échelle, ou *Aucune* |
 | Légende | Coin inférieur gauche | Coin de la légende, ou *Aucune* |
-| Titre de la légende | Légende | Titre affiché en haut de la légende |
+| Titre de la légende | Legend | Titre affiché en haut de la légende |
 | Marge (mm) | 10 | Espace minimal entre la carte et le bord de la page (0 à 200 mm) |
 | Nom de la mise en page | Automatic Layout | Nom des mises en page créées |
 | Taille de la mise en page | Format par défaut de QGIS | Format de page (A4, A3, Letter…) ; *Format par défaut de QGIS* utilise le format que QGIS donne aux nouvelles mises en page, indiqué entre parenthèses |
