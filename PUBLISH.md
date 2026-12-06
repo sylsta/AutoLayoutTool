@@ -55,8 +55,19 @@ référence, en gardant tout l'historique ; GitHub devient le miroir.
    - GitHub, `sylsta/AutoLayoutTool` → *Settings → Deploy keys → Add deploy key* : coller le
      contenu de `autolayouttool_mirror.pub`, cocher **Allow write access** ;
    - GitLab → *Settings → CI/CD → Variables* : variable `GITHUB_SSH_KEY`, contenu de
-     `autolayouttool_mirror` (la clé privée, dernière ligne vide comprise), cochée *Protected* ;
+     `autolayouttool_mirror` (la clé privée entière, lignes `BEGIN` et `END` comprises ; la copier
+     avec `xclip -selection clipboard < autolayouttool_mirror` plutôt que depuis le terminal).
+     *Type* : **Variable** ; *Visibility* : **Visible** (GitLab ne sait pas masquer une valeur de
+     plusieurs lignes) ; **Protect variable** coché ; *Expand variable reference* décoché ;
+   - GitLab → *Settings → Repository → Protected branches* : protéger `main` (*Allowed to merge* et
+     *Allowed to push and merge* : *Maintainers*, *Allowed to force push* désactivé). Sans cela, la
+     variable protégée n'est pas transmise et le job échoue (« GITHUB_SSH_KEY is empty ») ;
    - supprimer ensuite les deux fichiers de la clé.
+
+   Pour tester : *Build → Pipelines → Run pipeline* sur `main`. Un nouveau pipeline, pas *Retry* :
+   GitLab décide à la création d'un pipeline s'il reçoit les variables protégées, et un job relancé
+   garde la décision d'origine. Le job `sync_with_github` affiche l'empreinte de la clé
+   (`SHA256:…`), la même que celle de la clé de déploiement sur GitHub.
 
 4. **Read the Docs** : importer le projet GitLab (*Import a Project → Import manually*, URL
    `https://gitlab.huma-num.fr/sthery/AutoLayoutTool.git`, nom `autolayouttool`), puis ajouter dans
