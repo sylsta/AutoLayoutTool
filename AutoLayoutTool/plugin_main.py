@@ -46,7 +46,7 @@ from qgis.PyQt.QtCore import QCoreApplication, QSettings, QTranslator, QUrl
 from qgis.PyQt.QtGui import QDesktopServices, QIcon
 from qgis.PyQt.QtWidgets import QAction, QMessageBox
 
-from .__about__ import DIR_PLUGIN_ROOT, __title__, __uri_documentation__, __version__
+from .__about__ import DIR_PLUGIN_ROOT, __icon_path__, __title__, __uri_documentation__, __version__
 from .core import geometry, layout_builder
 from .core.layers import layer_has_extent, layers_extent
 from .gui.dlg_config import AutoLayoutToolDialogConfig
@@ -310,9 +310,8 @@ class AutoLayoutTool:
         # Same documentation in the QGIS menu Help > Plugins (QgisInterface.pluginHelpMenu(), QGIS >= 3.10)
         self.help_menu_action = None
         if hasattr(self.iface, "pluginHelpMenu"):
-            self.help_menu_action = QAction(
-                QgsApplication.getThemeIcon("mActionHelpContents.svg"), __title__, self.iface.mainWindow()
-            )
+            # plugin icon (metadata.txt), like the other entries of this menu
+            self.help_menu_action = QAction(QIcon(str(__icon_path__)), __title__, self.iface.mainWindow())
             self.help_menu_action.triggered.connect(self.online_help)
             self.help_menu_action.setStatusTip(text)
             self.iface.pluginHelpMenu().addAction(self.help_menu_action)
