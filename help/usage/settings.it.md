@@ -43,3 +43,8 @@ degli strumenti** nascondono o mostrano questi due pulsanti. Le voci del menu re
 Il pulsante **aiuto** ![](../assets/button_help.png){ width=20 } della barra degli strumenti, **Plugin →
 AutoLayoutTool → Guida visiva di AutoLayoutTool** oppure ++ctrl+shift+f4++ mostra un'animazione del
 plugin al lavoro.
+
+## Guida online
+
+**Plugin → AutoLayoutTool → Guida online di AutoLayoutTool** apre questa documentazione nel browser
+web, nella lingua di QGIS se disponibile, altrimenti in inglese.

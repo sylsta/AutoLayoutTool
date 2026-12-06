@@ -13,6 +13,7 @@ Added:
 - Create a layout from the extent of layers chosen in a dialog (layer tree with groups, buffer in % on each side, remembered). Visible layers are pre-checked, except online services and tiles (basemaps); checked hidden layers frame the map without being shown
 - New "QGIS default" page format, used by default (A4 was forced before)
 - The default legend title and layout name follow the QGIS language ("Légende", "Mise en page automatique" in French…); custom texts are kept as typed
+- Menu entry "AutoLayoutTool online help": opens the online documentation in the language of QGIS (English if not translated)
 
 Fixed:
 

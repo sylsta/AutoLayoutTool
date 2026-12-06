@@ -43,3 +43,8 @@ ferramentas** ocultam ou mostram estes dois botões. As entradas do menu continu
 O botão **ajuda** ![](../assets/button_help.png){ width=20 } da barra de ferramentas, **Complementos →
 AutoLayoutTool → Ajuda visual do AutoLayoutTool** ou ++ctrl+shift+f4++ mostra uma animação do
 complemento em funcionamento.
+
+## Ajuda online
+
+**Complementos → AutoLayoutTool → Ajuda online do AutoLayoutTool** abre esta documentação no navegador
+web, no idioma do QGIS quando disponível e, caso contrário, em inglês.

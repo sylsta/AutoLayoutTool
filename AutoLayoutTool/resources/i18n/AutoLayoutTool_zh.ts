@@ -148,6 +148,11 @@
         <source>Automatic Layout</source>
         <translation>自动布局</translation>
     </message>
+    <message>
+        <location filename="../../plugin_main.py" line="300"/>
+        <source>AutoLayoutTool online help</source>
+        <translation>AutoLayoutTool在线帮助</translation>
+    </message>
 </context>
 <context>
     <name>AutoLayoutToolDialogConfig</name>

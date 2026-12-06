@@ -41,3 +41,8 @@ The menu entries stay available.
 The **help** button ![](../assets/button_help.png){ width=20 } of the toolbar, **Plugins → AutoLayoutTool → AutoLayoutTool
 visual help** or ++ctrl+shift+f4++ shows an animation of
 the plugin at work.
+
+## Online help
+
+**Plugins → AutoLayoutTool → AutoLayoutTool online help** opens this documentation in the web browser,
+in the language of QGIS when it is available, in English otherwise.
