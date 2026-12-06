@@ -14,8 +14,8 @@
 区域宽大于高时页面为横向，否则为纵向。
 
 !!! tip "已存在同名布局"
-    布局默认名为 *Automatic Layout*。如果已存在同名布局，AutoLayoutTool 会询问是删除它，还是创建
-    *Automatic Layout (1)*。
+    布局默认名为 *自动布局*。如果已存在同名布局，AutoLayoutTool 会询问是删除它，还是创建
+    *自动布局 (1)*。
 
 要用其他方式确定地图范围，可以绘制矩形或使用图层范围：参见[创建布局](usage/create.md)。要移动元素，或
 更改页边距、页面大小或名称，参见[设置](usage/settings.md)。

@@ -176,10 +176,10 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         self.cbb_north.setCurrentIndex(int(file_values["cbb_north_value"]))
         self.cbb_scalebar.setCurrentIndex(int(file_values["cbb_scalebar_value"]))
         self.cbb_legend.setCurrentIndex(int(file_values["cbb_legend_value_value"]))
-        # tr() translates default values ('Legend', 'Automatic Layout'); custom text is returned unchanged
-        self.le_legend_title.setText(self.tr(file_values["le_legend_title_value"]))
+        # default legend title and layout name are already in the QGIS language
+        self.le_legend_title.setText(file_values["le_legend_title_value"])
         self.sb_margin_value.setValue(int(file_values["sb_margin_value_value"]))
-        self.le_layout_name.setText(self.tr(file_values["le_layout_name_value"]))
+        self.le_layout_name.setText(file_values["le_layout_name_value"])
         self.set_page_format(file_values.get("cbb_page_format_value", ""))
 
         # Checkbox states from UI_OPTIONS section

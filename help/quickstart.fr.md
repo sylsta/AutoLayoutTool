@@ -16,8 +16,8 @@ La mise en page contient :
 La page est en paysage quand la zone est plus large que haute, en portrait sinon.
 
 !!! tip "Une mise en page du même nom existe déjà"
-    La mise en page s'appelle *Automatic Layout* par défaut. Si une mise en page de ce nom existe déjà,
-    AutoLayoutTool demande s'il faut la supprimer ou créer *Automatic Layout (1)*.
+    La mise en page s'appelle *Mise en page automatique* par défaut. Si une mise en page de ce nom existe déjà,
+    AutoLayoutTool demande s'il faut la supprimer ou créer *Mise en page automatique (1)*.
 
 Pour cadrer la carte autrement, dessiner un rectangle ou utiliser l'emprise de couches : voir
 [Créer une mise en page](usage/create.md). Pour déplacer les éléments, changer la marge, le format de

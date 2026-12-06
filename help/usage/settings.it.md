@@ -11,10 +11,13 @@ oppure ++ctrl+"*"++.
 | Freccia nord | Angolo superiore sinistro | Angolo della mappa dove si trova la freccia nord, oppure *Nessuno* |
 | Barra della scala | Angolo superiore destro | Angolo della barra della scala, oppure *Nessuno* |
 | Legenda | Angolo inferiore sinistro | Angolo della legenda, oppure *Nessuno* |
-| Titolo della legenda | Legend | Titolo mostrato in cima alla legenda |
+| Titolo della legenda | Legenda | Titolo mostrato in cima alla legenda |
 | Margine (mm) | 10 | Spazio minimo tra la mappa e il bordo della pagina (da 0 a 200 mm) |
-| Nome del layout | Automatic Layout | Nome dei layout creati |
+| Nome del layout | Layout automatico | Nome dei layout creati |
 | Dimensione del layout | Predefinito di QGIS | Formato della pagina (A4, A3, Letter…); *Predefinito di QGIS* usa il formato che QGIS assegna ai nuovi layout, indicato tra parentesi |
+
+Il titolo della legenda e il nome del layout predefiniti sono mostrati nella lingua di QGIS. Una
+volta modificati, vengono mantenuti così come sono stati scritti.
 
 Due elementi non possono condividere un angolo: scegliere un angolo già usato imposta l'altro elemento
 su *Nessuno*.

@@ -57,15 +57,26 @@ class FakeQgsSettings:
         pass
 
 
+class FakeQCoreApplication:
+    """Translations of a French QGIS."""
+
+    translations = {"Legend": "Légende", "Automatic Layout": "Mise en page automatique"}
+
+    @classmethod
+    def translate(cls, context, text):
+        return cls.translations.get(text, text) if context == "AutoLayoutTool" else text
+
+
 class TestPreferences(unittest.TestCase):
     def setUp(self):
         FakeQgsSettings.store = {}
-        self._saved_modules = {name: sys.modules.get(name) for name in ("qgis", "qgis.core")}
-        qgis = types.ModuleType("qgis")
-        qgis_core = types.ModuleType("qgis.core")
+        fake_names = ("qgis", "qgis.core", "qgis.PyQt", "qgis.PyQt.QtCore")
+        self._saved_modules = {name: sys.modules.get(name) for name in fake_names}
+        qgis, qgis_core, qgis_pyqt, qgis_qtcore = (types.ModuleType(name) for name in fake_names)
         qgis_core.QgsSettings = FakeQgsSettings
-        qgis.core = qgis_core
-        sys.modules.update({"qgis": qgis, "qgis.core": qgis_core})
+        qgis_qtcore.QCoreApplication = FakeQCoreApplication
+        qgis.core, qgis.PyQt, qgis_pyqt.QtCore = qgis_core, qgis_pyqt, qgis_qtcore
+        sys.modules.update(dict(zip(fake_names, (qgis, qgis_core, qgis_pyqt, qgis_qtcore))))
         # a copy of the plugin, so that the legacy custom.ini can be created and removed safely
         self.tmp = Path(tempfile.mkdtemp())
         shutil.copytree(ROOT / "AutoLayoutTool", self.tmp / "AutoLayoutTool")
@@ -117,6 +128,29 @@ class TestPreferences(unittest.TestCase):
         self.legacy.write_text("[ITEMS_PLACEMENT]\ncbb_north_value = 3\n", encoding="utf-8")
         self.prefs.load()
         self.assertFalse(self.prefs.has_custom())
+
+    def test_default_texts_follow_qgis_language(self):
+        items = self.prefs.load()["ITEMS_PLACEMENT"]
+        self.assertEqual(items["le_legend_title_value"], "Légende")
+        self.assertEqual(items["le_layout_name_value"], "Mise en page automatique")
+        # saving the dialog unchanged stores the English texts: they still follow the language
+        self.prefs.save({"ITEMS_PLACEMENT": dict(items, sb_margin_value_value=15)})
+        self.assertEqual(FakeQgsSettings.store["AutoLayoutTool/ITEMS_PLACEMENT/le_legend_title_value"], "Legend")
+        self.assertEqual(
+            FakeQgsSettings.store["AutoLayoutTool/ITEMS_PLACEMENT/le_layout_name_value"], "Automatic Layout"
+        )
+        self.assertEqual(self.prefs.load()["ITEMS_PLACEMENT"]["le_legend_title_value"], "Légende")
+        self.assertEqual(
+            self.prefs.load(use_custom=False)["ITEMS_PLACEMENT"]["le_layout_name_value"], "Mise en page automatique"
+        )
+
+    def test_custom_texts_are_kept(self):
+        self.prefs.save(
+            {"ITEMS_PLACEMENT": {"le_legend_title_value": "Occupation du sol", "le_layout_name_value": "Carte"}}
+        )
+        items = self.prefs.load()["ITEMS_PLACEMENT"]
+        self.assertEqual(items["le_legend_title_value"], "Occupation du sol")
+        self.assertEqual(items["le_layout_name_value"], "Carte")
 
     def test_to_bool(self):
         for value in (True, "true", "True", "1", "yes", "on"):

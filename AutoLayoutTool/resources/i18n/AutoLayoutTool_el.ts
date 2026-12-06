@@ -138,6 +138,16 @@
         <source>There is no layer in the project</source>
         <translation>Δεν υπάρχει κανένα επίπεδο στο έργο</translation>
     </message>
+    <message>
+        <location filename="../../toolbelt/preferences.py" line="53"/>
+        <source>Legend</source>
+        <translation>Υπόμνημα</translation>
+    </message>
+    <message>
+        <location filename="../../toolbelt/preferences.py" line="54"/>
+        <source>Automatic Layout</source>
+        <translation>Αυτόματη διάταξη</translation>
+    </message>
 </context>
 <context>
     <name>AutoLayoutToolDialogConfig</name>

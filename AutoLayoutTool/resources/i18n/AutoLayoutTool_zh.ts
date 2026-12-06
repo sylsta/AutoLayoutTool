@@ -138,6 +138,16 @@
         <source>There is no layer in the project</source>
         <translation>项目中没有图层</translation>
     </message>
+    <message>
+        <location filename="../../toolbelt/preferences.py" line="53"/>
+        <source>Legend</source>
+        <translation>图例</translation>
+    </message>
+    <message>
+        <location filename="../../toolbelt/preferences.py" line="54"/>
+        <source>Automatic Layout</source>
+        <translation>自动布局</translation>
+    </message>
 </context>
 <context>
     <name>AutoLayoutToolDialogConfig</name>

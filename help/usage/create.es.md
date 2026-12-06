@@ -48,7 +48,7 @@ Cada elemento puede colocarse en otra esquina del mapa, u omitirse: véase [Conf
 
 ## Nombre de la composición
 
-La composición recibe el nombre elegido en la configuración (*Automatic Layout* por defecto). Si ya
+La composición recibe el nombre elegido en la configuración (*Composición automática* por defecto). Si ya
 existe una composición o un informe con ese nombre, AutoLayoutTool pregunta qué hacer:
 
 - **Eliminar existente**: la composición anterior se sustituye;

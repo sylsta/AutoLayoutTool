@@ -47,7 +47,7 @@ Cada elemento pode ser colocado em outro canto do mapa, ou omitido: veja [Defini
 
 ## Nome do layout
 
-O layout recebe o nome escolhido nas configurações (*Automatic Layout* por padrão). Se já existir um
+O layout recebe o nome escolhido nas configurações (*Layout automático* por padrão). Se já existir um
 layout ou um relatório com esse nome, o AutoLayoutTool pergunta o que fazer:
 
 - **Excluir existente**: o layout anterior é substituído;

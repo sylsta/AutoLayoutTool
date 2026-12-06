@@ -590,8 +590,8 @@ class AutoLayoutTool:
         self.north_placement = int(file_values["cbb_north_value"])
         self.scalebar_placement = int(file_values["cbb_scalebar_value"])
         self.legend_placement = int(file_values["cbb_legend_value_value"])
-        self.legend_title = self.tr(file_values["le_legend_title_value"])
+        self.legend_title = file_values["le_legend_title_value"]
         self.margin = int(file_values["sb_margin_value_value"])
-        self.layout_name = self.tr(file_values["le_layout_name_value"])
+        self.layout_name = file_values["le_layout_name_value"]
         # page size registry name; empty string means QGIS default page size
         self.page_size = file_values.get("cbb_page_format_value", "")

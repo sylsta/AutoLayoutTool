@@ -17,8 +17,8 @@ Il layout contiene:
 La pagina è orizzontale quando la zona è più larga che alta, verticale altrimenti.
 
 !!! tip "Esiste già un layout con lo stesso nome"
-    Il layout si chiama *Automatic Layout* per impostazione predefinita. Se esiste già un layout con
-    questo nome, AutoLayoutTool chiede se eliminarlo o creare *Automatic Layout (1)*.
+    Il layout si chiama *Layout automatico* per impostazione predefinita. Se esiste già un layout con
+    questo nome, AutoLayoutTool chiede se eliminarlo o creare *Layout automatico (1)*.
 
 Per inquadrare la mappa in un altro modo, disegna un rettangolo o usa l'estensione dei layer: vedi
 [Creare un layout](usage/create.md). Per spostare gli elementi o cambiare il margine, il formato della

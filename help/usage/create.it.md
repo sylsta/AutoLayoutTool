@@ -50,7 +50,7 @@ Ogni elemento può essere posizionato in un altro angolo della mappa, oppure ome
 
 ## Nome del layout
 
-Il layout riceve il nome scelto nelle impostazioni (*Automatic Layout* per impostazione predefinita).
+Il layout riceve il nome scelto nelle impostazioni (*Layout automatico* per impostazione predefinita).
 Se esiste già un layout o un report con questo nome, AutoLayoutTool chiede cosa fare:
 
 - **Elimina esistente**: il layout precedente viene sostituito;
