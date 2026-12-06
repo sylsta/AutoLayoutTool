@@ -23,41 +23,12 @@ from qgis.PyQt.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel, QTre
                                  QSpinBox, QDialogButtonBox, QPushButton)
 from qgis.core import QgsProject, QgsLayerTree, QgsSettings, QgsApplication
 
-from .compat import (CHECKED, UNCHECKED, ITEM_USER_CHECKABLE, ITEM_AUTO_TRISTATE, ITEM_ENABLED, USER_ROLE,
-                     BUTTONBOX_OK as BTN_OK, BUTTONBOX_CANCEL as BTN_CANCEL)
+from ..core.layers import is_online_or_tiles, layer_has_extent
+from ..toolbelt.qgis_compat import (CHECKED, UNCHECKED, ITEM_USER_CHECKABLE, ITEM_AUTO_TRISTATE, ITEM_ENABLED,
+                                    USER_ROLE, BUTTONBOX_OK as BTN_OK, BUTTONBOX_CANCEL as BTN_CANCEL)
 
 BUFFER_SETTINGS_KEY = 'AutoLayoutTool/LAYERS_DIALOG/buffer_percent'
 DEFAULT_BUFFER_PERCENT = 5
-
-
-def layer_has_extent(layer):
-    """
-    :return: True if the layer can be used to compute an extent
-    """
-    return (layer is not None and layer.isValid() and layer.isSpatial()
-            and not layer.extent().isNull())
-
-
-# Data providers of online services and tiles (WMS / WMTS / XYZ tiles all use the 'wms' provider)
-ONLINE_PROVIDERS = {'wms', 'arcgismapserver', 'arcgisfeatureserver', 'wcs', 'wfs', 'oapif',
-                    'xyzvectortiles', 'arcgisvectortileservice', 'mbtilesvectortiles', 'vtpkvectortiles'}
-
-
-def is_online_or_tiles(layer):
-    """
-    :return: True for online services and tiled layers (basemaps), which usually cover a much larger area
-             than the data and should not drive the layout extent by default
-    """
-    try:
-        if layer.providerType() in ONLINE_PROVIDERS:
-            return True
-    except AttributeError:
-        pass
-    try:
-        from qgis.core import QgsVectorTileLayer  # QGIS >= 3.14
-        return isinstance(layer, QgsVectorTileLayer)
-    except ImportError:
-        return False
 
 
 def layer_icon(layer):

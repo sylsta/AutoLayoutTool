@@ -39,34 +39,24 @@ Icon from   https://www.freepik.com/free-icon/layout_14181101.htm
  ***************************************************************************/
 """
 
-import os.path
 import traceback
-from configparser import ConfigParser
 
-from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication, QFile
-from qgis.PyQt.QtGui import QIcon, QColor
+from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication
+from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QMessageBox
-from qgis.core import QgsProject, QgsPrintLayout, QgsLayoutItemMap, QgsLayoutItemLegend, QgsLayoutPoint, \
-    QgsLayoutItemScaleBar, QgsUnitTypes, QgsLayoutItemPicture, QgsLayoutSize, QgsApplication, QgsLayoutItemPage, \
-    QgsRectangle, QgsMessageLog, Qgis, QgsLayerTree, QgsCoordinateTransform, QgsCsException
+from qgis.core import QgsProject, QgsPrintLayout, QgsRectangle, QgsMessageLog, Qgis
 
-# Initialize Qt resources from file resources.py
-from . import resources
-# Import the code for the dialog
-from .AutoLayoutTool_dialog_config import AutoLayoutToolDialogConfig
-from .AutoLayoutTool_dialog_visual_help import AutoLayoutToolDialogVisualHelp
-from .AutoLayoutTool_dialog_layers import AutoLayoutToolDialogLayers, layer_has_extent
-from .rectangleAreaTool import RectangleAreaTool
-from . import settings
+from .__about__ import DIR_PLUGIN_ROOT, __title__, __version__
+from .core import geometry, layout_builder
+from .core.layers import layer_has_extent, layers_extent
+from .gui.dlg_config import AutoLayoutToolDialogConfig
+from .gui.dlg_layers import AutoLayoutToolDialogLayers
+from .gui.dlg_visual_help import AutoLayoutToolDialogVisualHelp
+from .gui.rectangle_area_tool import RectangleAreaTool
+from .toolbelt import preferences as settings
+from .toolbelt.qgis_compat import APPLICATION_MODAL, MSGBOX_ROLE_DESTRUCTIVE, MSGBOX_ROLE_ACCEPT, MSGBOX_CANCEL
 
-from .compat import (LAYOUT_MM, DISTANCE_M, APPLICATION_MODAL, MSGBOX_ROLE_DESTRUCTIVE, MSGBOX_ROLE_ACCEPT,
-                     MSGBOX_CANCEL, REF_UPPER_LEFT, REF_UPPER_RIGHT, REF_LOWER_LEFT, REF_LOWER_RIGHT)
-
-# Half size (in metres) of the extent used when the selected layers have a zero-size extent (e.g. a single point)
-MIN_HALF_EXTENT_M = 500
-
-# Translation files whose name does not match the QGIS locale code
-LOCALE_FILE_ALIASES = {'el': 'gr'}  # Greek
+DIR_RESOURCES = DIR_PLUGIN_ROOT / "resources"
 
 
 class AutoLayoutTool:
@@ -85,26 +75,17 @@ class AutoLayoutTool:
         # Save reference to the QGIS interface
         self.iface = iface
         # initialize plugin directory
-        self.plugin_dir = os.path.dirname(__file__)
-        # print version number
-        config = ConfigParser()
-        config.read(f'{self.plugin_dir}/metadata.txt')
-        self.plugin_name = config.get('general', 'name')
-        QgsMessageLog.logMessage(f"{config.get('general', 'name')} {config.get('general', 'version')} loaded",
-                                 self.plugin_name, level=Qgis.Info)
+        self.plugin_dir = str(DIR_PLUGIN_ROOT)
+        self.plugin_name = __title__
+        QgsMessageLog.logMessage(f"{__title__} {__version__} loaded", self.plugin_name, level=Qgis.Info)
         # initialize locale
         user_locale = QSettings().value('locale/userLocale')
         if user_locale:
             locale_code = user_locale[0:2]
-            locale_code = LOCALE_FILE_ALIASES.get(locale_code, locale_code)
-            locale_path = os.path.join(
-                self.plugin_dir,
-                'i18n',
-                f'AutoLayoutTool_{locale_code}.qm')
-
-            if os.path.exists(locale_path):
+            locale_path = DIR_RESOURCES / "i18n" / f"AutoLayoutTool_{locale_code}.qm"
+            if locale_path.exists():
                 self.translator = QTranslator()
-                self.translator.load(locale_path)
+                self.translator.load(str(locale_path))
                 QCoreApplication.installTranslator(self.translator)
 
         # Declare instance attributes
@@ -139,16 +120,14 @@ class AutoLayoutTool:
         # noinspection PyTypeChecker,PyArgumentList,PyCallByClass
         return QCoreApplication.translate('AutoLayoutTool', message)
 
-    def plugin_icon(self, file_name):
+    @staticmethod
+    def plugin_icon(file_name):
         """
-        Icon from the compiled Qt resources if present, else from the images/ folder
+        Icon of the resources/images/ folder
         :param file_name: str, e.g. 'layers_extent.png'
         :rtype: QIcon
         """
-        resource_path = f':/plugins/AutoLayoutTool/images/{file_name}'
-        if QFile.exists(resource_path):
-            return QIcon(resource_path)
-        return QIcon(os.path.join(self.plugin_dir, 'images', file_name))
+        return QIcon(str(DIR_RESOURCES / "images" / file_name))
 
     def notify(self, message, level=Qgis.Info, duration=5):
         """
@@ -180,8 +159,7 @@ class AutoLayoutTool:
             checkable=True):
         """Add a toolbar icon to the toolbar.
 
-        :param icon_path: Path to the icon for this action. Can be a resource
-            path (e.g. ':/plugins/foo/bar.png') or a normal file system path.
+        :param icon_path: Path to the icon for this action.
         :type icon_path: str
 
         :param text: Text that should be shown in menu items for this action.
@@ -252,12 +230,12 @@ class AutoLayoutTool:
 
         # Create menu with icon using pluginMenu().addMenu()
         # This method allows having an icon on the menu name itself
-        menu_icon = QIcon(':/plugins/AutoLayoutTool/images/layout.png')
+        menu_icon = self.plugin_icon('layout.png')
         self.menu_obj = self.iface.pluginMenu().addMenu(menu_icon, self.tr(u'&AutoLayoutTool'))
 
         # 'Run' entry menu
         text = self.tr(u'Create a new layout based on current extent ')
-        action = QAction(QIcon(':/plugins/AutoLayoutTool/images/layout.png'), text, self.iface.mainWindow())
+        action = QAction(self.plugin_icon('layout.png'), text, self.iface.mainWindow())
         self.iface.registerMainWindowAction(action, "Ctrl+!")
         # Add to created menu
         self.menu_obj.addAction(action)
@@ -268,7 +246,7 @@ class AutoLayoutTool:
         self.toolbar.addAction(action)
 
         # old fashion due to reuse of code
-        icon_path = ':/plugins/AutoLayoutTool/images/rectangle.png'
+        icon_path = str(DIR_RESOURCES / "images" / "rectangle.png")
         self.rectangleAction = self.add_action(
             icon_path,
             text=self.tr(u'Create a new layout based on the drawing of a rectangle'),
@@ -293,7 +271,7 @@ class AutoLayoutTool:
 
         # 'Config' entry menu
         text = self.tr("AutoLayoutTool custom configuration")
-        self.config_action = QAction(QIcon(':/plugins/AutoLayoutTool/images/config.png'), text, self.iface.mainWindow())
+        self.config_action = QAction(self.plugin_icon('config.png'), text, self.iface.mainWindow())
         self.iface.registerMainWindowAction(self.config_action, "Ctrl+*")
         # Add to created menu
         self.menu_obj.addAction(self.config_action)
@@ -304,7 +282,7 @@ class AutoLayoutTool:
 
         # Visual help entry menu
         text = self.tr("AutoLayoutTool visual help")
-        self.help_action = QAction(QIcon(':/plugins/AutoLayoutTool/images/help.png'), text, self.iface.mainWindow())
+        self.help_action = QAction(self.plugin_icon('help.png'), text, self.iface.mainWindow())
         self.iface.registerMainWindowAction(self.help_action, "Ctrl+Shift+F4")
         # Add to created menu
         self.menu_obj.addAction(self.help_action)
@@ -432,60 +410,13 @@ class AutoLayoutTool:
             return
         layers = [project.mapLayer(layer_id) for layer_id in dlg.selected_layer_ids()]
         layers = [l for l in layers if l is not None]
-        extent = self.layers_extent(layers, dlg.buffer_percent())
+        extent, not_reprojected = layers_extent(layers, dlg.buffer_percent())
+        for layer_name in not_reprojected:
+            self.notify(self.tr(u"Layer '%s' could not be reprojected - ignored") % layer_name, Qgis.Warning)
         if extent is None:
             self.notify(self.tr(u'Could not compute an extent for the selected layers'), Qgis.Warning)
             return
         self.draw_layout_from_extent(extent)
-
-    def layers_extent(self, layers, buffer_percent):
-        """
-        Combined extent of the layers, in the project CRS, enlarged by buffer_percent on each side
-        :param layers: list of QgsMapLayer
-        :param buffer_percent: float, % of width / height added on each side
-        :return: QgsRectangle or None
-        """
-        project = QgsProject.instance()
-        dest_crs = project.crs()
-        if not dest_crs.isValid():
-            dest_crs = layers[0].crs()
-        extent = None
-        for layer in layers:
-            if not layer_has_extent(layer):
-                continue
-            layer_extent = layer.extent()
-            if layer.crs().isValid() and layer.crs() != dest_crs:
-                try:
-                    transform = QgsCoordinateTransform(layer.crs(), dest_crs, project)
-                    layer_extent = transform.transformBoundingBox(layer_extent)
-                except QgsCsException:
-                    self.notify(self.tr(u"Layer '%s' could not be reprojected - ignored") % layer.name(),
-                                Qgis.Warning)
-                    continue
-            if layer_extent.isNull() or not layer_extent.isFinite():
-                continue
-            if extent is None:
-                extent = QgsRectangle(layer_extent)
-            else:
-                extent.combineExtentWith(layer_extent)
-        if extent is None:
-            return None
-
-        width, height = extent.width(), extent.height()
-        if width == 0 and height == 0:
-            # Single point: use a fixed size around it
-            half = MIN_HALF_EXTENT_M * QgsUnitTypes.fromUnitToUnitFactor(DISTANCE_M, dest_crs.mapUnits())
-            half_width = half_height = half
-        else:
-            # Aligned points: give the null dimension the size of the other one
-            half_width = (width or height) / 2
-            half_height = (height or width) / 2
-        # Buffer on each side
-        half_width *= 1 + 2 * buffer_percent / 100
-        half_height *= 1 + 2 * buffer_percent / 100
-        center = extent.center()
-        return QgsRectangle(center.x() - half_width, center.y() - half_height,
-                            center.x() + half_width, center.y() + half_height)
 
     def draw_layout_from_extent(self, extent):
         """
@@ -506,9 +437,7 @@ class AutoLayoutTool:
         if not self.params_from_dialog:
             self.param_from_file()
         self.log(self.tr(u'AutoLayoutTool starts'))
-        map_width = extent.xMaximum() - extent.xMinimum()
-        map_height = extent.yMaximum() - extent.yMinimum()
-        if (map_height == 0) or (map_width == 0):
+        if extent.width() == 0 or extent.height() == 0:
             self.notify(self.tr(u'No loaded data - aborting'), Qgis.Warning)
             return
         # Create layout (not added to the project yet)
@@ -516,16 +445,21 @@ class AutoLayoutTool:
         manager = project.layoutManager()
         layout = QgsPrintLayout(project)
         layout.initializeDefaults()
-        # Determine and set best layout orientation
-        landscape, layout_height, layout_width = self.compute_layout_orientation(extent, layout)
+        # Page size and best orientation (landscape if the extent is wider than high)
+        self.log('Creating layout')
+        landscape = geometry.is_landscape(extent.width(), extent.height())
+        page_width, page_height, known_page_size = layout_builder.set_page_orientation(
+            layout, landscape, self.page_size)
+        if not known_page_size:
+            self.notify(self.tr(u"Unknown page size '%s' - using QGIS default page size") % self.page_size,
+                        Qgis.Warning)
         # Map size: largest size with the extent proportions fitting in the page minus the margins.
         # Checked before asking about an existing layout, so that nothing is deleted if we have to abort.
-        map_size = self.fit_map_size(extent.width(), extent.height(), layout_width, layout_height, self.margin)
+        map_size = geometry.fit_map_size(extent.width(), extent.height(), page_width, page_height, self.margin)
         if map_size is None:
             self.notify(self.tr(u'Margin (%s mm) is too large for the page size - aborting') % self.margin,
                         Qgis.Warning, duration=10)
             return
-        map_width, map_height = map_size
         # Layout name: ask what to do if a layout with the same name exists (may delete it)
         layout_name = self.resolve_layout_name(manager, self.layout_name)
         if layout_name is None:
@@ -534,19 +468,21 @@ class AutoLayoutTool:
             return
         layout.setName(layout_name)
         # Add map
-        map_real_height, map_real_width, x_offset, y_offset, my_map = self.add_map(
-            extent, layout, layout_height, layout_width, map_height, map_width)
-        if self.legend_placement != 4:
-            # Add legend
-            self.add_legend(layout, map_real_height, map_real_width, x_offset, y_offset, self.legend_title,
-                            self.legend_placement)
-        if self.scalebar_placement != 4:
-            # Add scale bar
-            self.add_scalebar(layout, map_real_height, map_real_width, my_map, x_offset, y_offset,
-                              self.scalebar_placement)
-        if self.north_placement != 4:
-            # Add north arrow
-            self.add_north_arrow(layout, map_real_height, map_real_width, x_offset, y_offset, self.north_placement)
+        self.log('Adding map')
+        my_map, map_x, map_y, map_width, map_height = layout_builder.add_map(
+            layout, extent, page_width, page_height, map_size[0], map_size[1])
+        if self.legend_placement != geometry.NO_PLACEMENT:
+            self.log(self.tr(u"Adding legend"))
+            layout_builder.add_legend(layout, map_x, map_y, map_width, map_height, self.legend_title,
+                                      self.legend_placement)
+        if self.scalebar_placement != geometry.NO_PLACEMENT:
+            self.log(self.tr(u'Adding scale bar'))
+            layout_builder.add_scalebar(layout, my_map, map_x, map_y, map_width, map_height,
+                                        self.scalebar_placement)
+        if self.north_placement != geometry.NO_PLACEMENT:
+            self.log(self.tr(u"Adding north arrow"))
+            layout_builder.add_north_arrow(layout, DIR_RESOURCES / "images" / "north-arrow.svg",
+                                           map_x, map_y, map_width, map_height, self.north_placement)
         # Finally add layout to the project via its manager
         manager.addLayout(layout)
         self.iface.openLayoutDesigner(layout)
@@ -589,7 +525,8 @@ class AutoLayoutTool:
         # Cancel was clicked or dialog was closed
         return None
 
-    def get_unique_layout_name(self, manager, base_name):
+    @staticmethod
+    def get_unique_layout_name(manager, base_name):
         """
         Generate a unique layout name by adding an increment suffix if needed
         :param manager: QgsProject.instance().layoutManager()
@@ -598,257 +535,7 @@ class AutoLayoutTool:
         :rtype: str
         """
         # All layouts (print layouts and reports): names must be unique among them
-        existing_names = [layout.name() for layout in manager.layouts()]
-
-        # If base name doesn't exist, use it directly
-        if base_name not in existing_names:
-            return base_name
-
-        # Find the next available increment
-        increment = 1
-        while True:
-            new_name = f"{base_name} ({increment})"
-            if new_name not in existing_names:
-                return new_name
-            increment += 1
-
-    def compute_layout_orientation(self, extent, layout):
-        """
-        Determine and set the best page orientation (landscape if the extent is wider than high)
-        :param extent: QgsRectangle
-        :param layout: QgsLayout
-        :return: landscape, page height, page width (mm)
-        :rtype: bool, float, float
-        """
-
-        self.log('Creating layout')
-        map_width = extent.xMaximum() - extent.xMinimum()
-        map_height = extent.yMaximum() - extent.yMinimum()
-        landscape = map_width > map_height
-        if self.debug: print("Landscape" if landscape else "Portrait")
-        orientation = QgsLayoutItemPage.Orientation.Landscape if landscape \
-            else QgsLayoutItemPage.Orientation.Portrait
-        page = layout.pageCollection().page(0)
-        # Empty page size = keep the size QGIS gives to new layouts (initializeDefaults())
-        use_default = not self.page_size
-        if not use_default and not page.setPageSize(self.page_size, orientation):
-            self.notify(self.tr(u"Unknown page size '%s' - using QGIS default page size") % self.page_size,
-                        Qgis.Warning)
-            use_default = True
-        if use_default:
-            # Apply orientation to the default page size itself, which may have no name in the registry
-            size = page.pageSize()
-            short_side, long_side = sorted((size.width(), size.height()))
-            if landscape:
-                page.setPageSize(QgsLayoutSize(long_side, short_side, size.units()))
-            else:
-                page.setPageSize(QgsLayoutSize(short_side, long_side, size.units()))
-        layout_width = layout.pageCollection().page(0).pageSize().width()
-        layout_height = layout.pageCollection().page(0).pageSize().height()
-        return landscape, layout_height, layout_width
-
-    @staticmethod
-    def fit_map_size(extent_width, extent_height, page_width, page_height, margin):
-        """
-        Largest map size with the proportions of the extent that fits in the page minus the margins.
-        The margin is exact on the limiting axis and larger on the other one (the map is centred).
-        :param extent_width: float, map units
-        :param extent_height: float, map units
-        :param page_width: float, mm
-        :param page_height: float, mm
-        :param margin: float, mm on each side
-        :return: (map_width, map_height) in mm, or None if the margins leave no room for the map
-        :rtype: tuple or None
-        """
-        available_width = page_width - 2 * margin
-        available_height = page_height - 2 * margin
-        if available_width <= 0 or available_height <= 0 or extent_width <= 0 or extent_height <= 0:
-            return None
-        ratio = extent_width / extent_height
-        map_width = available_width
-        map_height = map_width / ratio
-        if map_height > available_height:
-            map_height = available_height
-            map_width = map_height * ratio
-        return map_width, map_height
-
-    def add_map(self, e, layout, layout_height, layout_width, map_height, map_width):
-        """
-        Add map to the layout, centred on the page
-        :param e: QgsRectangle, map extent
-        :param layout: QgsLayout
-        :param layout_height: float, page height (mm)
-        :param layout_width: float, page width (mm)
-        :param map_height: float, map height (mm), margins already removed
-        :param map_width: float, map width (mm), margins already removed
-        :return: map height, map width, x offset, y offset (mm), map item
-        :rtype: float, float, float, float, QgsLayoutItemMap
-        """
-        self.log('Adding map')
-        my_map = QgsLayoutItemMap(layout)
-        # Use attemptResize(), not setRect(): QGIS stores the item size internally and only attemptResize()
-        # updates it. With setRect(), the stored size stays at 0 x 0 and refresh() shrinks the map to nothing
-        # (setExtent() does not resize the map when its proportions already match the extent, as here).
-        my_map.attemptResize(QgsLayoutSize(map_width, map_height, LAYOUT_MM))
-        # setExtent() keeps the width and recomputes the height from the extent proportions
-        my_map.setExtent(e)
-        my_map.refresh()
-        map_real_width = my_map.rect().size().width()
-        map_real_height = my_map.rect().size().height()
-        x_offset = (layout_width - map_real_width) / 2
-        y_offset = (layout_height - map_real_height) / 2
-        if self.debug: print("x_offset: %r / y_offset: %r" % (x_offset, y_offset))
-        if self.debug: print("real_mapw: %r / real_maph: %r" % (map_real_width, map_real_height))
-        my_map.setBackgroundColor(QColor(255, 255, 255, 255))
-        my_map.setFrameEnabled(True)
-        my_map.attemptMove(QgsLayoutPoint(x_offset, y_offset, LAYOUT_MM))
-        layout.addLayoutItem(my_map)
-        return map_real_height, map_real_width, x_offset, y_offset, my_map
-
-    def add_legend(self, layout, map_real_height, map_real_width, x_offset, y_offset, legend_title, legend_placement):
-        """
-        Add legend to the layout, in a corner of the map
-        :param layout: QgsLayout
-        :param map_real_height: float, map height (mm)
-        :param map_real_width: float, map width (mm)
-        :param x_offset: float, map left position (mm)
-        :param y_offset: float, map top position (mm)
-        :param legend_title: str
-        :param legend_placement: int, 0 top left, 1 top right, 2 bottom left, 3 bottom right
-        :return: None
-        """
-        self.log(self.tr(u"Adding legend"))
-        legend = QgsLayoutItemLegend(layout)
-        legend.setTitle(legend_title)
-        legend.setId("legend")
-        legend.setAutoUpdateModel(False)
-        group = legend.model().rootGroup()
-        group.clear()
-        self.fill_legend_group(group, QgsProject.instance().layerTreeRoot())
-        layout.addItem(legend)
-        legend.adjustBoxSize()
-        legend.setFrameEnabled(True)
-
-        # The legend size is often not known yet at this point (sizeWithUnits() returns 0), so it can not be
-        # used to compute the position. Instead, anchor the legend by the corner matching its placement:
-        # attemptMove() places this reference point, and it stays fixed when the legend is resized later.
-        left, top = x_offset, y_offset
-        right, bottom = x_offset + map_real_width, y_offset + map_real_height
-        corners = {
-            0: (REF_UPPER_LEFT, left, top),
-            1: (REF_UPPER_RIGHT, right, top),
-            2: (REF_LOWER_LEFT, left, bottom),
-            3: (REF_LOWER_RIGHT, right, bottom),
-        }
-        reference, x, y = corners.get(legend_placement, corners[0])
-        legend.setReferencePoint(reference)
-        legend.attemptMove(QgsLayoutPoint(x, y, LAYOUT_MM))
-        legend.refresh()
-
-    def fill_legend_group(self, target, source):
-        """
-        Recursively copy visible groups and layers of the project layer tree into the legend tree.
-        Uses QgsLayerTree.isGroup()/isLayer() instead of comparing nodeType() to ints,
-        which does not work with PyQt6 enums (QGIS 4).
-        :param target: QgsLayerTreeGroup, legend group to fill
-        :param source: QgsLayerTreeGroup, project group to read
-        """
-        for node in source.children():
-            if not node.itemVisibilityChecked():
-                continue
-            if QgsLayerTree.isGroup(node):
-                subgroup = target.addGroup(node.name())
-                self.fill_legend_group(subgroup, node)
-                if not subgroup.children():
-                    # No visible layer in this group: do not show an empty group title
-                    target.removeChildNode(subgroup)
-            elif QgsLayerTree.isLayer(node) and node.layer() is not None:
-                target.addLayer(node.layer())
-
-    def add_scalebar(self, layout, map_real_height, map_real_width, my_map, x_offset, y_offset, scalebar_placement):
-        """
-        Add scalebar to the layout
-        :param layout: QgsLayout
-        :param map_real_height: float
-        :param map_real_width: float
-        :param my_map: QgsLayoutItemMap
-        :param x_offset: float
-        :param y_offset: float
-        :return: None
-        """
-        self.log(self.tr(u'Adding scale bar'))
-        # The constructor already calls applyDefaultSettings(). Calling it again after applyDefaultSize()
-        # (as before) resets the units to "unknown", and forcing km by dividing by 1000 assumed metres.
-        scalebar = QgsLayoutItemScaleBar(layout)
-        scalebar.setStyle('Single Box')
-        scalebar.setLinkedMap(my_map)
-        # Let QGIS pick the unit from the map CRS and scale: m / km for metric and geographic CRS
-        # (distances are computed on the ellipsoid), ft / mi for imperial CRS
-        units = scalebar.guessUnits()
-        # Sets units, a rounded segment length (bar = 1/5 of map width) and resizes the item
-        scalebar.applyDefaultSize(units)
-        try:
-            scalebar.setUnitLabel(QgsUnitTypes.toAbbreviatedString(units))
-        except (AttributeError, TypeError):
-            # Keep the label set by applyDefaultSize()
-            pass
-        scalebar.update()
-        layout.addLayoutItem(scalebar)
-        if scalebar_placement == 0:
-            # up left
-            scalebar.attemptMove(QgsLayoutPoint(3 + x_offset,
-                                                y_offset - scalebar.rect().size().height() + 15,
-                                                LAYOUT_MM))
-
-        elif scalebar_placement == 1:
-            #  up right
-            scalebar.attemptMove(QgsLayoutPoint(map_real_width + x_offset - scalebar.rect().size().width() - 2,
-                                                y_offset - scalebar.rect().size().height() + 15,
-                                                LAYOUT_MM))
-        elif scalebar_placement == 2:
-            # bottom left
-            scalebar.attemptMove(QgsLayoutPoint(3 + x_offset,
-                                                map_real_height + y_offset - scalebar.rect().size().height() - 2,
-                                                LAYOUT_MM))
-        elif scalebar_placement == 3:
-            # bottom right
-            scalebar.attemptMove(QgsLayoutPoint(map_real_width + x_offset - scalebar.rect().size().width() - 2,
-                                                map_real_height + y_offset - scalebar.rect().size().height() - 2,
-                                                LAYOUT_MM))
-
-    def add_north_arrow(self, layout, map_real_height, map_real_width, x_offset, y_offset, north_placement):
-        """
-        Adds north arrow to the layout
-        :param layout: QgsLayout
-        :param map_real_height: float
-        :param x_offset: float
-        :param y_offset: float
-        :return: None
-        """
-        self.log(self.tr(u"Adding north arrow"))
-        north = QgsLayoutItemPicture(layout)
-        north.setPicturePath(self.plugin_dir + "/images/north-arrow.svg")
-        layout.addLayoutItem(north)
-        north.attemptResize(QgsLayoutSize(8, 13, LAYOUT_MM))
-        if north_placement == 0:
-            # up left
-            north.attemptMove(QgsLayoutPoint(3 + x_offset,
-                                             3 + y_offset,
-                                             LAYOUT_MM))
-        elif north_placement == 1:
-            # up right
-            north.attemptMove(QgsLayoutPoint(map_real_width + x_offset - north.rect().size().width() - 3,
-                                             3 + y_offset, LAYOUT_MM))
-        elif north_placement == 2:
-            # bottom left
-            north.attemptMove(QgsLayoutPoint(3 + x_offset,
-                                             map_real_height + y_offset - north.rect().size().height() - 2,
-                                             LAYOUT_MM))
-        elif north_placement == 3:
-            # bottom right
-            north.attemptMove(QgsLayoutPoint(map_real_width + x_offset - north.rect().size().width() - 3,
-                                             map_real_height + y_offset - north.rect().size().height() - 2,
-                                             LAYOUT_MM))
+        return geometry.unique_name(base_name, [layout.name() for layout in manager.layouts()])
 
     def apply_toolbar_visibility(self, show_config, show_help):
         """

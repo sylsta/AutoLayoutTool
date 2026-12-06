@@ -1,0 +1,2 @@
+# Files left out of the release zip built by qgis-plugin-ci (git archive)
+AutoLayoutTool/resources/i18n/plugin_translation.pro export-ignore

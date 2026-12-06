@@ -1,0 +1,3 @@
+# Everything a contributor needs
+-r testing.txt
+-r packaging.txt
