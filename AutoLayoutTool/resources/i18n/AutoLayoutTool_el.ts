@@ -148,6 +148,11 @@
         <source>Automatic Layout</source>
         <translation>Αυτόματη διάταξη</translation>
     </message>
+    <message>
+        <location filename="../../plugin_main.py" line="300"/>
+        <source>AutoLayoutTool online help</source>
+        <translation>Διαδικτυακή βοήθεια AutoLayoutTool</translation>
+    </message>
 </context>
 <context>
     <name>AutoLayoutToolDialogConfig</name>

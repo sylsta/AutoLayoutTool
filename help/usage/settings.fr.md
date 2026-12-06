@@ -43,3 +43,8 @@ d'outils** masquent ou affichent ces deux boutons. Les entrées du menu restent 
 Le bouton **aide** ![](../assets/button_help.png){ width=20 } de la barre d'outils, **Extensions → AutoLayoutTool → Aide
 visuelle de AutoLayoutTool** ou ++ctrl+shift+f4++ montre une
 animation de l'extension au travail.
+
+## Aide en ligne
+
+**Extensions → AutoLayoutTool → Aide en ligne d'AutoLayoutTool** ouvre cette documentation dans le
+navigateur web, dans la langue de QGIS si elle est disponible, en anglais sinon.

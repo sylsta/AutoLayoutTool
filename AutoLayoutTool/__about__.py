@@ -73,7 +73,8 @@ __version_info__: tuple = tuple(
 )
 
 # URL of the online documentation (Read the Docs, built from help/ with MkDocs)
-__uri_documentation__: str = "https://autolayouttool.readthedocs.io/"
+# English documentation; the other languages are in sub-folders (toolbelt/documentation.py)
+__uri_documentation__: str = "https://autolayouttool.readthedocs.io/en/latest/"
 
 if __name__ == "__main__":
     print(f"{__title__} {__version__} — {__summary__}")

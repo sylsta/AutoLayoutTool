@@ -44,3 +44,8 @@ barra de herramientas** ocultan o muestran estos dos botones. Las entradas del m
 El botón **ayuda** ![](../assets/button_help.png){ width=20 } de la barra de herramientas,
 **Complementos → AutoLayoutTool → Ayuda visual de AutoLayoutTool** o ++ctrl+shift+f4++ muestra una
 animación del complemento en funcionamiento.
+
+## Ayuda en línea
+
+**Complementos → AutoLayoutTool → Ayuda en línea de AutoLayoutTool** abre esta documentación en el
+navegador web, en el idioma de QGIS si está disponible y, si no, en inglés.

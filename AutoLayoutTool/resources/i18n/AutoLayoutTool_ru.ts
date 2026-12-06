@@ -148,6 +148,11 @@
         <source>Automatic Layout</source>
         <translation>Автоматический макет</translation>
     </message>
+    <message>
+        <location filename="../../plugin_main.py" line="300"/>
+        <source>AutoLayoutTool online help</source>
+        <translation>Онлайн-справка AutoLayoutTool</translation>
+    </message>
 </context>
 <context>
     <name>AutoLayoutToolDialogConfig</name>

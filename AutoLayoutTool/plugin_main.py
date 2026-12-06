@@ -41,12 +41,12 @@ Icon from   https://www.freepik.com/free-icon/layout_14181101.htm
 
 import traceback
 
-from qgis.core import Qgis, QgsMessageLog, QgsPrintLayout, QgsProject, QgsRectangle
-from qgis.PyQt.QtCore import QCoreApplication, QSettings, QTranslator
-from qgis.PyQt.QtGui import QIcon
+from qgis.core import Qgis, QgsApplication, QgsMessageLog, QgsPrintLayout, QgsProject, QgsRectangle
+from qgis.PyQt.QtCore import QCoreApplication, QSettings, QTranslator, QUrl
+from qgis.PyQt.QtGui import QDesktopServices, QIcon
 from qgis.PyQt.QtWidgets import QAction, QMessageBox
 
-from .__about__ import DIR_PLUGIN_ROOT, __title__, __version__
+from .__about__ import DIR_PLUGIN_ROOT, __title__, __uri_documentation__, __version__
 from .core import geometry, layout_builder
 from .core.layers import layer_has_extent, layers_extent
 from .gui.dlg_config import AutoLayoutToolDialogConfig
@@ -54,6 +54,7 @@ from .gui.dlg_layers import AutoLayoutToolDialogLayers
 from .gui.dlg_visual_help import AutoLayoutToolDialogVisualHelp
 from .gui.rectangle_area_tool import RectangleAreaTool
 from .toolbelt import preferences as settings
+from .toolbelt.documentation import documentation_url
 from .toolbelt.qgis_compat import APPLICATION_MODAL, MSGBOX_CANCEL, MSGBOX_ROLE_ACCEPT, MSGBOX_ROLE_DESTRUCTIVE
 
 DIR_RESOURCES = DIR_PLUGIN_ROOT / "resources"
@@ -80,6 +81,8 @@ class AutoLayoutTool:
         QgsMessageLog.logMessage(f"{__title__} {__version__} loaded", self.plugin_name, level=Qgis.Info)
         # initialize locale
         user_locale = QSettings().value("locale/userLocale")
+        # language of the online documentation: the same as the plugin interface
+        self.locale = user_locale or ""
         if user_locale:
             locale_code = user_locale[0:2]
             locale_path = DIR_RESOURCES / "i18n" / f"AutoLayoutTool_{locale_code}.qm"
@@ -293,6 +296,17 @@ class AutoLayoutTool:
         self.actions.append(self.help_action)
         self.toolbar.addAction(self.help_action)
 
+        # Online documentation entry menu (menu only)
+        text = self.tr("AutoLayoutTool online help")
+        self.online_help_action = QAction(
+            QgsApplication.getThemeIcon("mActionHelpContents.svg"), text, self.iface.mainWindow()
+        )
+        self.menu_obj.addAction(self.online_help_action)
+        self.online_help_action.triggered.connect(self.online_help)
+        self.online_help_action.setStatusTip(text)
+        self.online_help_action.setWhatsThis(text)
+        self.actions.append(self.online_help_action)
+
         # Load toolbar visibility preferences
         self.load_toolbar_visibility_preferences()
 
@@ -330,6 +344,12 @@ class AutoLayoutTool:
             self.iface.mapCanvas().setMapTool(self.rectangleAreaTool)
         else:
             self.iface.mapCanvas().unsetMapTool(self.rectangleAreaTool)
+
+    def online_help(self):
+        """
+        Open the online documentation in the web browser, in the language of the interface
+        """
+        QDesktopServices.openUrl(QUrl(documentation_url(__uri_documentation__, self.locale)))
 
     def visual_help(self):
         """
