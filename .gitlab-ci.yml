@@ -140,8 +140,40 @@ release:gitlab:
   before_script:
     - apk add --no-cache git openssh
     - mkdir -p ~/.ssh
-    - echo "$GITHUB_SSH_KEY" > ~/.ssh/id_rsa
+    # GITHUB_SSH_KEY (Settings > CI/CD > Variables) is protected: GitLab only gives it to the
+    # pipelines of protected branches and tags, decided when the pipeline is created
+    - |
+      if [ -z "$GITHUB_SSH_KEY" ]; then
+        echo "GITHUB_SSH_KEY is empty. It is a protected variable: protect this branch or tag"
+        echo "(Settings > Repository), then run a new pipeline (a retried job keeps the old status)."
+        exit 1
+      fi
+    # a variable of type File holds the path of the key, a variable of type Variable the key itself
+    - |
+      if [ -f "$GITHUB_SSH_KEY" ]; then
+        cp "$GITHUB_SSH_KEY" ~/.ssh/id_rsa
+      else
+        printf '%s\n' "$GITHUB_SSH_KEY" > ~/.ssh/id_rsa
+      fi
+    # Windows line ends would make the key unreadable
+    - sed -i 's/\r$//' ~/.ssh/id_rsa
     - chmod 600 ~/.ssh/id_rsa
+    # check the key now, with a clear message: -y reads the private key and writes its public key,
+    # whose fingerprint is shown by GitHub for the deploy key
+    - |
+      if ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub; then
+        ssh-keygen -l -f ~/.ssh/id_rsa.pub
+      else
+        echo "GITHUB_SSH_KEY is not a valid private key: copy the whole file, BEGIN and END lines included."
+        # never print the key itself: the job log of a public project is public
+        if head -n 1 ~/.ssh/id_rsa | grep -q '^-----BEGIN [A-Z ]*PRIVATE KEY-----$'; then
+          echo "The first line (BEGIN) is right: some lines were lost or changed when copying."
+        else
+          echo "The first line is not -----BEGIN OPENSSH PRIVATE KEY-----."
+        fi
+        echo "Lines received: $(wc -l < ~/.ssh/id_rsa)"
+        exit 1
+      fi
     - ssh-keyscan github.com >> ~/.ssh/known_hosts
     - git config --global user.email "ci@gitlab.huma-num.fr"
     - git config --global user.name "GitLab CI"
