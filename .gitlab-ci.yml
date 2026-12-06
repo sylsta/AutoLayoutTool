@@ -169,7 +169,7 @@ release:gitlab:
         if head -n 1 ~/.ssh/id_rsa | grep -q '^-----BEGIN [A-Z ]*PRIVATE KEY-----$'; then
           echo "The first line (BEGIN) is right: some lines were lost or changed when copying."
         else
-          echo "The first line is not -----BEGIN OPENSSH PRIVATE KEY-----."
+          echo "The first line is not the BEGIN line of an OpenSSH private key."
         fi
         echo "Lines received: $(wc -l < ~/.ssh/id_rsa)"
         exit 1
