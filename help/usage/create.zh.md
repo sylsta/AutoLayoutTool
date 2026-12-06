@@ -40,7 +40,7 @@ AutoLayoutTool 会提示单击并拖动。
 
 ## 布局名称
 
-布局使用设置中选择的名称（默认为 *Automatic Layout*）。如果已存在同名的布局或报告，AutoLayoutTool 会
+布局使用设置中选择的名称（默认为 *自动布局*）。如果已存在同名的布局或报告，AutoLayoutTool 会
 询问如何处理：
 
 - **删除现有**：替换之前的布局；

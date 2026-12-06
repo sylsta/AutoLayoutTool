@@ -138,6 +138,16 @@
         <source>There is no layer in the project</source>
         <translation>No hay ninguna capa en el proyecto</translation>
     </message>
+    <message>
+        <location filename="../../toolbelt/preferences.py" line="53"/>
+        <source>Legend</source>
+        <translation>Leyenda</translation>
+    </message>
+    <message>
+        <location filename="../../toolbelt/preferences.py" line="54"/>
+        <source>Automatic Layout</source>
+        <translation>Composición automática</translation>
+    </message>
 </context>
 <context>
     <name>AutoLayoutToolDialogConfig</name>
@@ -268,7 +278,7 @@
     <message>
         <location filename="../../gui/dlg_config.ui" line="242"/>
         <source>Layout name</source>
-        <translation>Nombre del composición de impresión</translation>
+        <translation>Nombre de la composición de impresión</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="255"/>

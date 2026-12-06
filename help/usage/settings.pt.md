@@ -11,10 +11,13 @@ ou ++ctrl+"*"++.
 | Seta norte | Canto superior esquerdo | Canto do mapa onde fica a seta norte, ou *Nenhum* |
 | Barra de escala | Canto superior direito | Canto da barra de escala, ou *Nenhum* |
 | Legenda | Canto inferior esquerdo | Canto da legenda, ou *Nenhum* |
-| Título da legenda | Legend | Título mostrado no topo da legenda |
+| Título da legenda | Legenda | Título mostrado no topo da legenda |
 | Margem (mm) | 10 | Espaço mínimo entre o mapa e a borda da página (de 0 a 200 mm) |
-| Nome do layout | Automatic Layout | Nome dos layouts criados |
+| Nome do layout | Layout automático | Nome dos layouts criados |
 | Tamanho do layout | Padrão do QGIS | Tamanho da página (A4, A3, Letter…); *Padrão do QGIS* usa o tamanho que o QGIS dá aos novos layouts, indicado entre parênteses |
+
+O título da legenda e o nome do layout padrão são exibidos no idioma do QGIS. Depois de alterados,
+são mantidos como foram digitados.
 
 Dois elementos não podem compartilhar um canto: escolher um canto já usado coloca o outro elemento em
 *Nenhum*.

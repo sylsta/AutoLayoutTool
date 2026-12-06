@@ -16,8 +16,8 @@ La composición contiene:
 La página está en horizontal cuando la zona es más ancha que alta, y en vertical en caso contrario.
 
 !!! tip "Ya existe una composición con el mismo nombre"
-    La composición se llama *Automatic Layout* por defecto. Si ya existe una composición con ese
-    nombre, AutoLayoutTool pregunta si debe eliminarla o crear *Automatic Layout (1)*.
+    La composición se llama *Composición automática* por defecto. Si ya existe una composición con ese
+    nombre, AutoLayoutTool pregunta si debe eliminarla o crear *Composición automática (1)*.
 
 Para encuadrar el mapa de otra forma, dibuje un rectángulo o use la extensión de capas: véase
 [Crear una composición](usage/create.md). Para mover los elementos o cambiar el margen, el tamaño de

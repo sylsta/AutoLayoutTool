@@ -49,7 +49,7 @@ Chaque élément peut être placé dans un autre coin de la carte, ou omis : voi
 
 ## Nom de la mise en page
 
-La mise en page reçoit le nom choisi dans les réglages (*Automatic Layout* par défaut). Si une mise en
+La mise en page reçoit le nom choisi dans les réglages (*Mise en page automatique* par défaut). Si une mise en
 page ou un rapport de ce nom existe déjà, AutoLayoutTool demande quoi faire :
 
 - **Supprimer l'existante** : l'ancienne mise en page est remplacée ;

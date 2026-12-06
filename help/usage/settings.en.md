@@ -15,6 +15,9 @@ AutoLayoutTool custom configuration**, or ++ctrl+"*"++.
 | Layout name | Automatic Layout | Name of the created layouts |
 | Layout size | QGIS default | Page size (A4, A3, Letter…); *QGIS default* uses the size QGIS gives to new layouts, shown in brackets |
 
+The default legend title and layout name are shown in the QGIS language. Once changed, they are
+kept as typed.
+
 Two elements cannot share a corner: choosing a corner already used sets the other element to *None*.
 
 When the margin leaves no room for the map on the chosen page, no layout is created and a message says

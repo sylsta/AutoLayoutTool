@@ -11,10 +11,13 @@ AutoLayoutTool**, o ++ctrl+"*"++.
 | Flecha norte | Esquina superior izquierda | Esquina del mapa donde se coloca la flecha norte, o *Ninguno* |
 | Barra de escala | Esquina superior derecha | Esquina de la barra de escala, o *Ninguno* |
 | Leyenda | Esquina inferior izquierda | Esquina de la leyenda, o *Ninguno* |
-| Título de la leyenda | Legend | Título mostrado en la parte superior de la leyenda |
+| Título de la leyenda | Leyenda | Título mostrado en la parte superior de la leyenda |
 | Margen (mm) | 10 | Espacio mínimo entre el mapa y el borde de la página (de 0 a 200 mm) |
-| Nombre del composición de impresión | Automatic Layout | Nombre de las composiciones creadas |
+| Nombre de la composición de impresión | Composición automática | Nombre de las composiciones creadas |
 | Tamaño del composición de impresión | Predeterminado de QGIS | Tamaño de página (A4, A3, Letter…); *Predeterminado de QGIS* usa el tamaño que QGIS da a las nuevas composiciones, indicado entre paréntesis |
+
+El título de la leyenda y el nombre de la composición por defecto se muestran en el idioma de QGIS.
+Una vez modificados, se conservan tal como se escribieron.
 
 Dos elementos no pueden compartir una esquina: elegir una esquina ya usada pone el otro elemento en
 *Ninguno*.
