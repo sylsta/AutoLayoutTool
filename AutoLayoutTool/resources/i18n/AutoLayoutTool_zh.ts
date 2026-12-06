@@ -96,47 +96,47 @@
     <message>
         <location filename="../../plugin_main.py" line="264"/>
         <source>Create a new layout based on the extent of selected layers...</source>
-        <translation type="unfinished"></translation>
+        <translation>基于所选图层的范围创建新布局...</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="388"/>
         <source>Click and drag on the map to draw a rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>在地图上单击并拖动以绘制矩形</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="415"/>
         <source>Could not compute an extent for the selected layers</source>
-        <translation type="unfinished"></translation>
+        <translation>无法计算所选图层的范围</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="413"/>
         <source>Layer &apos;%s&apos; could not be reprojected - ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>图层&apos;%s&apos;无法重投影 - 已忽略</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="428"/>
         <source>Layout creation failed: %s</source>
-        <translation type="unfinished"></translation>
+        <translation>布局创建失败：%s</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="458"/>
         <source>Margin (%s mm) is too large for the page size - aborting</source>
-        <translation type="unfinished"></translation>
+        <translation>边距(%s mm)对于页面大小来说太大 - 中止</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="453"/>
         <source>Unknown page size &apos;%s&apos; - using QGIS default page size</source>
-        <translation type="unfinished"></translation>
+        <translation>未知页面大小&apos;%s&apos; - 使用QGIS默认页面大小</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="404"/>
         <source>There is no layer with a spatial extent in the project</source>
-        <translation type="unfinished"></translation>
+        <translation>项目中没有具有空间范围的图层</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="401"/>
         <source>There is no layer in the project</source>
-        <translation type="unfinished"></translation>
+        <translation>项目中没有图层</translation>
     </message>
 </context>
 <context>
@@ -169,7 +169,7 @@
     <message>
         <location filename="../../gui/dlg_config.py" line="89"/>
         <source>QGIS default</source>
-        <translation type="unfinished"></translation>
+        <translation>QGIS默认</translation>
     </message>
 </context>
 <context>
@@ -177,42 +177,42 @@
     <message>
         <location filename="../../gui/dlg_layers.py" line="65"/>
         <source>Create a layout from layers extent</source>
-        <translation type="unfinished"></translation>
+        <translation>根据图层范围创建布局</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="81"/>
         <source>Check all</source>
-        <translation type="unfinished"></translation>
+        <translation>全选</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="82"/>
         <source>Uncheck all</source>
-        <translation type="unfinished"></translation>
+        <translation>全部取消</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="92"/>
         <source>Buffer (% on each side):</source>
-        <translation type="unfinished"></translation>
+        <translation>缓冲区(每侧 %):</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="97"/>
         <source>Space added around the layers extent, as a percentage of its width and height, on each side</source>
-        <translation type="unfinished"></translation>
+        <translation>在图层范围的每一侧添加的空间，按其宽度和高度的百分比计算</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="152"/>
         <source>This layer has no extent (empty or invalid layer)</source>
-        <translation type="unfinished"></translation>
+        <translation>该图层没有范围(空图层或无效图层)</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="69"/>
         <source>Layers used to compute the layout extent:</source>
-        <translation type="unfinished"></translation>
+        <translation>用于计算布局范围的图层：</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="147"/>
         <source>Online service or tiles: not used for the extent by default</source>
-        <translation type="unfinished"></translation>
+        <translation>在线服务或瓦片：默认不用于计算范围</translation>
     </message>
 </context>
 <context>
@@ -283,22 +283,22 @@
     <message>
         <location filename="../../gui/dlg_config.ui" line="55"/>
         <source>Layout options</source>
-        <translation type="unfinished"></translation>
+        <translation>布局选项</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="306"/>
         <source>User interface options</source>
-        <translation type="unfinished"></translation>
+        <translation>用户界面选项</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="319"/>
         <source>Show configuration icon in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>在工具栏中显示配置图标</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="335"/>
         <source>Show help icon in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>在工具栏中显示帮助图标</translation>
     </message>
 </context>
 </TS>

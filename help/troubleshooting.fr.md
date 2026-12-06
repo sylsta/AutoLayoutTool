@@ -7,13 +7,13 @@ Joindre ce journal à un signalement de bug.
 | Message | Cause et solution |
 |---|---|
 | *Aucune donnée chargée - abandon* | La zone de la carte est vide (aucune couche, ou carte sans emprise). Charger une couche ou zoomer sur les données. |
-| *Click and drag on the map to draw a rectangle* | L'outil rectangle a reçu un simple clic. Appuyer sur le bouton de la souris, faire glisser, puis relâcher. |
-| *Margin (… mm) is too large for the page size - aborting* | Les marges ne laissent pas de place à la carte. Réduire la marge ou choisir un format plus grand dans les [réglages](usage/settings.md). |
-| *Unknown page size '…' - using QGIS default page size* | Le format enregistré n'existe pas dans ce QGIS. Choisir de nouveau un format dans les réglages. |
-| *There is no layer in the project* / *There is no layer with a spatial extent in the project* | Le mode emprise de couches a besoin d'au moins une couche avec des géométries. |
-| *Layer '…' could not be reprojected - ignored* | La couche ne peut pas être convertie dans la projection du projet ; vérifier sa projection. |
-| *Could not compute an extent for the selected layers* | Aucune des couches cochées n'a d'emprise utilisable. |
-| *Layout creation failed: …* | Erreur inattendue. La signaler avec le contenu du journal. |
+| *Cliquez et faites glisser sur la carte pour dessiner un rectangle* | L'outil rectangle a reçu un simple clic. Appuyer sur le bouton de la souris, faire glisser, puis relâcher. |
+| *La marge (… mm) est trop grande pour le format de page - abandon* | Les marges ne laissent pas de place à la carte. Réduire la marge ou choisir un format plus grand dans les [réglages](usage/settings.md). |
+| *Format de page '…' inconnu - utilisation du format par défaut de QGIS* | Le format enregistré n'existe pas dans ce QGIS. Choisir de nouveau un format dans les réglages. |
+| *Le projet ne contient aucune couche* / *Aucune couche du projet n'a d'emprise spatiale* | Le mode emprise de couches a besoin d'au moins une couche avec des géométries. |
+| *La couche '…' n'a pas pu être reprojetée - ignorée* | La couche ne peut pas être convertie dans la projection du projet ; vérifier sa projection. |
+| *Impossible de calculer une emprise pour les couches sélectionnées* | Aucune des couches cochées n'a d'emprise utilisable. |
+| *Échec de la création de la mise en page : …* | Erreur inattendue. La signaler avec le contenu du journal. |
 
 ## Le fond de carte donne une carte du monde
 

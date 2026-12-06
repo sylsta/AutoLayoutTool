@@ -96,47 +96,47 @@
     <message>
         <location filename="../../plugin_main.py" line="264"/>
         <source>Create a new layout based on the extent of selected layers...</source>
-        <translation type="unfinished"></translation>
+        <translation>Δημιουργία νέας διάταξης με βάση την έκταση των επιλεγμένων επιπέδων...</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="388"/>
         <source>Click and drag on the map to draw a rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάντε κλικ και σύρετε στον χάρτη για να σχεδιάσετε ένα ορθογώνιο</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="415"/>
         <source>Could not compute an extent for the selected layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν ήταν δυνατός ο υπολογισμός έκτασης για τα επιλεγμένα επίπεδα</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="413"/>
         <source>Layer &apos;%s&apos; could not be reprojected - ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>Το επίπεδο &apos;%s&apos; δεν μπόρεσε να επαναπροβληθεί - αγνοήθηκε</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="428"/>
         <source>Layout creation failed: %s</source>
-        <translation type="unfinished"></translation>
+        <translation>Η δημιουργία της διάταξης απέτυχε: %s</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="458"/>
         <source>Margin (%s mm) is too large for the page size - aborting</source>
-        <translation type="unfinished"></translation>
+        <translation>Το περιθώριο (%s mm) είναι πολύ μεγάλο για το μέγεθος της σελίδας - ματαίωση</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="453"/>
         <source>Unknown page size &apos;%s&apos; - using QGIS default page size</source>
-        <translation type="unfinished"></translation>
+        <translation>Άγνωστο μέγεθος σελίδας &apos;%s&apos; - χρήση του προεπιλεγμένου μεγέθους σελίδας του QGIS</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="404"/>
         <source>There is no layer with a spatial extent in the project</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν υπάρχει επίπεδο με χωρική έκταση στο έργο</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="401"/>
         <source>There is no layer in the project</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν υπάρχει κανένα επίπεδο στο έργο</translation>
     </message>
 </context>
 <context>
@@ -169,7 +169,7 @@
     <message>
         <location filename="../../gui/dlg_config.py" line="89"/>
         <source>QGIS default</source>
-        <translation type="unfinished"></translation>
+        <translation>Προεπιλογή QGIS</translation>
     </message>
 </context>
 <context>
@@ -177,42 +177,42 @@
     <message>
         <location filename="../../gui/dlg_layers.py" line="65"/>
         <source>Create a layout from layers extent</source>
-        <translation type="unfinished"></translation>
+        <translation>Δημιουργία διάταξης από την έκταση επιπέδων</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="81"/>
         <source>Check all</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή όλων</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="82"/>
         <source>Uncheck all</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποεπιλογή όλων</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="92"/>
         <source>Buffer (% on each side):</source>
-        <translation type="unfinished"></translation>
+        <translation>Χώρος γύρω (% σε κάθε πλευρά):</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="97"/>
         <source>Space added around the layers extent, as a percentage of its width and height, on each side</source>
-        <translation type="unfinished"></translation>
+        <translation>Χώρος που προστίθεται γύρω από την έκταση των επιπέδων, ως ποσοστό του πλάτους και του ύψους της, σε κάθε πλευρά</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="152"/>
         <source>This layer has no extent (empty or invalid layer)</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτό το επίπεδο δεν έχει έκταση (κενό ή μη έγκυρο επίπεδο)</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="69"/>
         <source>Layers used to compute the layout extent:</source>
-        <translation type="unfinished"></translation>
+        <translation>Επίπεδα που χρησιμοποιούνται για τον υπολογισμό της έκτασης της διάταξης:</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="147"/>
         <source>Online service or tiles: not used for the extent by default</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαδικτυακή υπηρεσία ή πλακίδια: δεν χρησιμοποιείται από προεπιλογή για την έκταση</translation>
     </message>
 </context>
 <context>
@@ -283,22 +283,22 @@
     <message>
         <location filename="../../gui/dlg_config.ui" line="55"/>
         <source>Layout options</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογές διάταξης</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="306"/>
         <source>User interface options</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογές διεπαφής χρήστη</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="319"/>
         <source>Show configuration icon in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση εικονιδίου ρυθμίσεων στη γραμμή εργαλείων</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="335"/>
         <source>Show help icon in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση εικονιδίου βοήθειας στη γραμμή εργαλείων</translation>
     </message>
 </context>
 </TS>

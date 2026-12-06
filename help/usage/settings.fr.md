@@ -14,7 +14,7 @@ d'outils, **Extensions → AutoLayoutTool → Configuration personnalisée de Au
 | Titre de la légende | Légende | Titre affiché en haut de la légende |
 | Marge (mm) | 10 | Espace minimal entre la carte et le bord de la page (0 à 200 mm) |
 | Nom de la mise en page | Automatic Layout | Nom des mises en page créées |
-| Taille de la mise en page | QGIS default | Format de page (A4, A3, Letter…) ; *QGIS default* utilise le format que QGIS donne aux nouvelles mises en page, indiqué entre parenthèses |
+| Taille de la mise en page | Format par défaut de QGIS | Format de page (A4, A3, Letter…) ; *Format par défaut de QGIS* utilise le format que QGIS donne aux nouvelles mises en page, indiqué entre parenthèses |
 
 Deux éléments ne peuvent pas partager un coin : choisir un coin déjà utilisé met l'autre élément sur
 *Aucune*.
@@ -24,8 +24,8 @@ et un message l'indique.
 
 ## Options de l'interface
 
-**Show configuration icon in toolbar** et **Show help icon in toolbar** masquent ou affichent ces deux
-boutons. Les entrées du menu restent disponibles.
+**Afficher l'icône de configuration dans la barre d'outils** et **Afficher l'icône d'aide dans la barre
+d'outils** masquent ou affichent ces deux boutons. Les entrées du menu restent disponibles.
 
 ## Enregistrer les réglages
 

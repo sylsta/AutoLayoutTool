@@ -96,47 +96,47 @@
     <message>
         <location filename="../../plugin_main.py" line="264"/>
         <source>Create a new layout based on the extent of selected layers...</source>
-        <translation type="unfinished"></translation>
+        <translation>Création d&apos;une mise en page basée sur l&apos;emprise des couches sélectionnées...</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="388"/>
         <source>Click and drag on the map to draw a rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Cliquez et faites glisser sur la carte pour dessiner un rectangle</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="415"/>
         <source>Could not compute an extent for the selected layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossible de calculer une emprise pour les couches sélectionnées</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="413"/>
         <source>Layer &apos;%s&apos; could not be reprojected - ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>La couche &apos;%s&apos; n&apos;a pas pu être reprojetée - ignorée</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="428"/>
         <source>Layout creation failed: %s</source>
-        <translation type="unfinished"></translation>
+        <translation>Échec de la création de la mise en page : %s</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="458"/>
         <source>Margin (%s mm) is too large for the page size - aborting</source>
-        <translation type="unfinished"></translation>
+        <translation>La marge (%s mm) est trop grande pour le format de page - abandon</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="453"/>
         <source>Unknown page size &apos;%s&apos; - using QGIS default page size</source>
-        <translation type="unfinished"></translation>
+        <translation>Format de page &apos;%s&apos; inconnu - utilisation du format par défaut de QGIS</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="404"/>
         <source>There is no layer with a spatial extent in the project</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucune couche du projet n&apos;a d&apos;emprise spatiale</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="401"/>
         <source>There is no layer in the project</source>
-        <translation type="unfinished"></translation>
+        <translation>Le projet ne contient aucune couche</translation>
     </message>
 </context>
 <context>
@@ -169,7 +169,7 @@
     <message>
         <location filename="../../gui/dlg_config.py" line="89"/>
         <source>QGIS default</source>
-        <translation type="unfinished"></translation>
+        <translation>Format par défaut de QGIS</translation>
     </message>
 </context>
 <context>
@@ -177,42 +177,42 @@
     <message>
         <location filename="../../gui/dlg_layers.py" line="65"/>
         <source>Create a layout from layers extent</source>
-        <translation type="unfinished"></translation>
+        <translation>Créer une mise en page à partir de l&apos;emprise de couches</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="81"/>
         <source>Check all</source>
-        <translation type="unfinished"></translation>
+        <translation>Tout cocher</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="82"/>
         <source>Uncheck all</source>
-        <translation type="unfinished"></translation>
+        <translation>Tout décocher</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="92"/>
         <source>Buffer (% on each side):</source>
-        <translation type="unfinished"></translation>
+        <translation>Zone tampon (% de chaque côté) :</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="97"/>
         <source>Space added around the layers extent, as a percentage of its width and height, on each side</source>
-        <translation type="unfinished"></translation>
+        <translation>Espace ajouté autour de l&apos;emprise des couches, en pourcentage de sa largeur et de sa hauteur, de chaque côté</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="152"/>
         <source>This layer has no extent (empty or invalid layer)</source>
-        <translation type="unfinished"></translation>
+        <translation>Cette couche n&apos;a pas d&apos;emprise (couche vide ou invalide)</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="69"/>
         <source>Layers used to compute the layout extent:</source>
-        <translation type="unfinished"></translation>
+        <translation>Couches utilisées pour calculer l&apos;emprise de la mise en page :</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="147"/>
         <source>Online service or tiles: not used for the extent by default</source>
-        <translation type="unfinished"></translation>
+        <translation>Service en ligne ou tuiles : non utilisé par défaut pour l&apos;emprise</translation>
     </message>
 </context>
 <context>
@@ -283,22 +283,22 @@
     <message>
         <location filename="../../gui/dlg_config.ui" line="55"/>
         <source>Layout options</source>
-        <translation type="unfinished"></translation>
+        <translation>Options de mise en page</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="306"/>
         <source>User interface options</source>
-        <translation type="unfinished"></translation>
+        <translation>Options de l&apos;interface</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="319"/>
         <source>Show configuration icon in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Afficher l&apos;icône de configuration dans la barre d&apos;outils</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="335"/>
         <source>Show help icon in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Afficher l&apos;icône d&apos;aide dans la barre d&apos;outils</translation>
     </message>
 </context>
 </TS>

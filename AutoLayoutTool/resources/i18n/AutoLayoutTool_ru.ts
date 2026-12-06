@@ -96,47 +96,47 @@
     <message>
         <location filename="../../plugin_main.py" line="264"/>
         <source>Create a new layout based on the extent of selected layers...</source>
-        <translation type="unfinished"></translation>
+        <translation>Создать новый макет на основе охвата выбранных слоёв...</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="388"/>
         <source>Click and drag on the map to draw a rectangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Нажмите и перетащите на карте, чтобы нарисовать прямоугольник</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="415"/>
         <source>Could not compute an extent for the selected layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось вычислить охват выбранных слоёв</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="413"/>
         <source>Layer &apos;%s&apos; could not be reprojected - ignored</source>
-        <translation type="unfinished"></translation>
+        <translation>Слой &apos;%s&apos; не удалось перепроецировать - пропущен</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="428"/>
         <source>Layout creation failed: %s</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось создать макет: %s</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="458"/>
         <source>Margin (%s mm) is too large for the page size - aborting</source>
-        <translation type="unfinished"></translation>
+        <translation>Поля (%s мм) слишком велики для размера страницы - отмена</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="453"/>
         <source>Unknown page size &apos;%s&apos; - using QGIS default page size</source>
-        <translation type="unfinished"></translation>
+        <translation>Неизвестный размер страницы &apos;%s&apos; - используется размер страницы QGIS по умолчанию</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="404"/>
         <source>There is no layer with a spatial extent in the project</source>
-        <translation type="unfinished"></translation>
+        <translation>В проекте нет слоя с пространственным охватом</translation>
     </message>
     <message>
         <location filename="../../plugin_main.py" line="401"/>
         <source>There is no layer in the project</source>
-        <translation type="unfinished"></translation>
+        <translation>В проекте нет слоёв</translation>
     </message>
 </context>
 <context>
@@ -169,7 +169,7 @@
     <message>
         <location filename="../../gui/dlg_config.py" line="89"/>
         <source>QGIS default</source>
-        <translation type="unfinished"></translation>
+        <translation>По умолчанию QGIS</translation>
     </message>
 </context>
 <context>
@@ -177,42 +177,42 @@
     <message>
         <location filename="../../gui/dlg_layers.py" line="65"/>
         <source>Create a layout from layers extent</source>
-        <translation type="unfinished"></translation>
+        <translation>Создать макет по охвату слоёв</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="81"/>
         <source>Check all</source>
-        <translation type="unfinished"></translation>
+        <translation>Отметить все</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="82"/>
         <source>Uncheck all</source>
-        <translation type="unfinished"></translation>
+        <translation>Снять все отметки</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="92"/>
         <source>Buffer (% on each side):</source>
-        <translation type="unfinished"></translation>
+        <translation>Отступ вокруг (% с каждой стороны):</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="97"/>
         <source>Space added around the layers extent, as a percentage of its width and height, on each side</source>
-        <translation type="unfinished"></translation>
+        <translation>Пространство, добавляемое вокруг охвата слоёв, в процентах от его ширины и высоты, с каждой стороны</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="152"/>
         <source>This layer has no extent (empty or invalid layer)</source>
-        <translation type="unfinished"></translation>
+        <translation>У этого слоя нет охвата (пустой или недействительный слой)</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="69"/>
         <source>Layers used to compute the layout extent:</source>
-        <translation type="unfinished"></translation>
+        <translation>Слои для вычисления охвата макета:</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_layers.py" line="147"/>
         <source>Online service or tiles: not used for the extent by default</source>
-        <translation type="unfinished"></translation>
+        <translation>Онлайн-сервис или тайлы: по умолчанию не используется для охвата</translation>
     </message>
 </context>
 <context>
@@ -220,7 +220,7 @@
     <message>
         <location filename="../../gui/dlg_visual_help.py" line="49"/>
         <source>AutoLayoutTool visual help</source>
-        <translation type="unfinished">Визуальная помощь AutoLayoutTool</translation>
+        <translation>Визуальная помощь AutoLayoutTool</translation>
     </message>
 </context>
 <context>
@@ -228,77 +228,77 @@
     <message>
         <location filename="../../gui/dlg_config.ui" line="15"/>
         <source>AutoLayoutTool configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Конфигурация AutoLayoutTool</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="55"/>
         <source>Layout options</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметры макета</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="284"/>
         <source>Select placement</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите расположение</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="119"/>
         <source>North arrow</source>
-        <translation type="unfinished"></translation>
+        <translation>Стрелка севера</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="135"/>
         <source>Scale bar</source>
-        <translation type="unfinished"></translation>
+        <translation>Масштабная линейка</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="151"/>
         <source>Legend</source>
-        <translation type="unfinished"></translation>
+        <translation>Легенда</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="167"/>
         <source>Margin (mm)</source>
-        <translation type="unfinished"></translation>
+        <translation>Поля (мм)</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="213"/>
         <source>Restore default values</source>
-        <translation type="unfinished"></translation>
+        <translation>Восстановить значения по умолчанию</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="229"/>
         <source>Legend title</source>
-        <translation type="unfinished"></translation>
+        <translation>Заголовок легенды</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="242"/>
         <source>Layout name</source>
-        <translation type="unfinished"></translation>
+        <translation>Название макета</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="255"/>
         <source>Save values</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить значения</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="271"/>
         <source>Layout size</source>
-        <translation type="unfinished"></translation>
+        <translation>Размер макета</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="306"/>
         <source>User interface options</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметры интерфейса</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="319"/>
         <source>Show configuration icon in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Показывать значок настроек на панели инструментов</translation>
     </message>
     <message>
         <location filename="../../gui/dlg_config.ui" line="335"/>
         <source>Show help icon in toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Показывать значок справки на панели инструментов</translation>
     </message>
 </context>
 </TS>
