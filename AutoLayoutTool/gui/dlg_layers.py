@@ -19,15 +19,25 @@
  ***************************************************************************/
 """
 
-from qgis.PyQt.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel, QTreeWidget, QTreeWidgetItem,
-                                 QSpinBox, QDialogButtonBox, QPushButton)
-from qgis.core import QgsProject, QgsLayerTree, QgsSettings, QgsApplication
+from qgis.core import QgsApplication, QgsLayerTree, QgsProject, QgsSettings
+from qgis.PyQt.QtWidgets import (
+    QDialog,
+    QDialogButtonBox,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QSpinBox,
+    QTreeWidget,
+    QTreeWidgetItem,
+    QVBoxLayout,
+)
 
 from ..core.layers import is_online_or_tiles, layer_has_extent
-from ..toolbelt.qgis_compat import (CHECKED, UNCHECKED, ITEM_USER_CHECKABLE, ITEM_AUTO_TRISTATE, ITEM_ENABLED,
-                                    USER_ROLE, BUTTONBOX_OK as BTN_OK, BUTTONBOX_CANCEL as BTN_CANCEL)
+from ..toolbelt.qgis_compat import BUTTONBOX_CANCEL as BTN_CANCEL
+from ..toolbelt.qgis_compat import BUTTONBOX_OK as BTN_OK
+from ..toolbelt.qgis_compat import CHECKED, ITEM_AUTO_TRISTATE, ITEM_ENABLED, ITEM_USER_CHECKABLE, UNCHECKED, USER_ROLE
 
-BUFFER_SETTINGS_KEY = 'AutoLayoutTool/LAYERS_DIALOG/buffer_percent'
+BUFFER_SETTINGS_KEY = "AutoLayoutTool/LAYERS_DIALOG/buffer_percent"
 DEFAULT_BUFFER_PERCENT = 5
 
 
@@ -37,9 +47,10 @@ def layer_icon(layer):
     """
     try:
         from qgis.core import QgsIconUtils
+
         return QgsIconUtils.iconForLayer(layer)
     except (ImportError, AttributeError):
-        return QgsApplication.getThemeIcon('/mIconLayer.png')
+        return QgsApplication.getThemeIcon("/mIconLayer.png")
 
 
 class AutoLayoutToolDialogLayers(QDialog):
@@ -51,11 +62,11 @@ class AutoLayoutToolDialogLayers(QDialog):
 
     def __init__(self, parent=None):
         super(AutoLayoutToolDialogLayers, self).__init__(parent)
-        self.setWindowTitle(self.tr(u'Create a layout from layers extent'))
+        self.setWindowTitle(self.tr("Create a layout from layers extent"))
         self.resize(420, 520)
 
         main_layout = QVBoxLayout(self)
-        main_layout.addWidget(QLabel(self.tr(u'Layers used to compute the layout extent:')))
+        main_layout.addWidget(QLabel(self.tr("Layers used to compute the layout extent:")))
 
         # Layer tree
         self.tree = QTreeWidget()
@@ -67,8 +78,8 @@ class AutoLayoutToolDialogLayers(QDialog):
 
         # Check / uncheck all
         buttons_row = QHBoxLayout()
-        self.pb_check_all = QPushButton(self.tr(u'Check all'))
-        self.pb_uncheck_all = QPushButton(self.tr(u'Uncheck all'))
+        self.pb_check_all = QPushButton(self.tr("Check all"))
+        self.pb_uncheck_all = QPushButton(self.tr("Uncheck all"))
         self.pb_check_all.clicked.connect(lambda: self._set_all(CHECKED))
         self.pb_uncheck_all.clicked.connect(lambda: self._set_all(UNCHECKED))
         buttons_row.addWidget(self.pb_check_all)
@@ -78,13 +89,14 @@ class AutoLayoutToolDialogLayers(QDialog):
 
         # Buffer
         buffer_row = QHBoxLayout()
-        buffer_row.addWidget(QLabel(self.tr(u'Buffer (% on each side):')))
+        buffer_row.addWidget(QLabel(self.tr("Buffer (% on each side):")))
         self.sb_buffer = QSpinBox()
         self.sb_buffer.setRange(0, 50)
         self.sb_buffer.setSingleStep(1)
-        self.sb_buffer.setSuffix(' %')
-        self.sb_buffer.setToolTip(self.tr(u'Space added around the layers extent, as a percentage of its width '
-                                          u'and height, on each side'))
+        self.sb_buffer.setSuffix(" %")
+        self.sb_buffer.setToolTip(
+            self.tr("Space added around the layers extent, as a percentage of its width and height, on each side")
+        )
         self.sb_buffer.setValue(self._load_buffer())
         buffer_row.addWidget(self.sb_buffer)
         buffer_row.addStretch()
@@ -109,7 +121,7 @@ class AutoLayoutToolDialogLayers(QDialog):
         for node in group.children():
             if QgsLayerTree.isGroup(node):
                 item = QTreeWidgetItem([node.name()])
-                item.setIcon(0, QgsApplication.getThemeIcon('/mActionFolder.svg'))
+                item.setIcon(0, QgsApplication.getThemeIcon("/mActionFolder.svg"))
                 item.setFlags(ITEM_ENABLED | ITEM_USER_CHECKABLE | ITEM_AUTO_TRISTATE)
                 item.setCheckState(0, UNCHECKED)
                 parent_item.addChild(item)
@@ -132,12 +144,12 @@ class AutoLayoutToolDialogLayers(QDialog):
                     online = is_online_or_tiles(layer)
                     item.setCheckState(0, CHECKED if node.isVisible() and not online else UNCHECKED)
                     if online:
-                        item.setToolTip(0, self.tr(u'Online service or tiles: not used for the extent by default'))
+                        item.setToolTip(0, self.tr("Online service or tiles: not used for the extent by default"))
                 else:
                     # Invalid or empty layer: listed for information, not selectable
                     item.setFlags(ITEM_USER_CHECKABLE)
                     item.setCheckState(0, UNCHECKED)
-                    item.setToolTip(0, self.tr(u'This layer has no extent (empty or invalid layer)'))
+                    item.setToolTip(0, self.tr("This layer has no extent (empty or invalid layer)"))
                 parent_item.addChild(item)
                 count += 1
         return count
@@ -167,8 +179,11 @@ class AutoLayoutToolDialogLayers(QDialog):
         """
         :return: ids of checked layers, in layer tree order
         """
-        return [item.data(0, USER_ROLE) for item in self._layer_items()
-                if (item.flags() & ITEM_ENABLED) and item.checkState(0) == CHECKED]
+        return [
+            item.data(0, USER_ROLE)
+            for item in self._layer_items()
+            if (item.flags() & ITEM_ENABLED) and item.checkState(0) == CHECKED
+        ]
 
     def buffer_percent(self):
         return self.sb_buffer.value()

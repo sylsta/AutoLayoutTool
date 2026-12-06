@@ -31,12 +31,12 @@ from qgis.core import QgsSettings
 
 # Root folder of the plugin (this module is in toolbelt/)
 PLUGIN_DIR = os.path.dirname(os.path.dirname(__file__))
-DEFAULT_INI = os.path.join(PLUGIN_DIR, 'resources', 'default.ini')
+DEFAULT_INI = os.path.join(PLUGIN_DIR, "resources", "default.ini")
 # custom values of versions <= 2.3, written in the plugin folder
-LEGACY_CUSTOM_INI = os.path.join(PLUGIN_DIR, 'config', 'custom.ini')
+LEGACY_CUSTOM_INI = os.path.join(PLUGIN_DIR, "config", "custom.ini")
 
-SETTINGS_ROOT = 'AutoLayoutTool'
-SECTIONS = ('ITEMS_PLACEMENT', 'UI_OPTIONS')
+SETTINGS_ROOT = "AutoLayoutTool"
+SECTIONS = ("ITEMS_PLACEMENT", "UI_OPTIONS")
 
 
 def load_defaults():
@@ -45,9 +45,8 @@ def load_defaults():
     :return: dict {section: {key: str}}
     """
     config = ConfigParser()
-    config.read(DEFAULT_INI, encoding='utf-8')
-    return {section: dict(config[section]) if config.has_section(section) else {}
-            for section in SECTIONS}
+    config.read(DEFAULT_INI, encoding="utf-8")
+    return {section: dict(config[section]) if config.has_section(section) else {} for section in SECTIONS}
 
 
 def has_custom():
@@ -72,7 +71,7 @@ def load(use_custom=True):
     if use_custom and has_custom():
         settings = QgsSettings()
         for section in SECTIONS:
-            settings.beginGroup(f'{SETTINGS_ROOT}/{section}')
+            settings.beginGroup(f"{SETTINGS_ROOT}/{section}")
             for key in settings.childKeys():
                 value = settings.value(key)
                 if value is not None:
@@ -89,7 +88,7 @@ def save(values):
     settings = QgsSettings()
     for section, entries in values.items():
         for key, value in entries.items():
-            settings.setValue(f'{SETTINGS_ROOT}/{section}/{key}', str(value))
+            settings.setValue(f"{SETTINGS_ROOT}/{section}/{key}", str(value))
     settings.sync()
 
 
@@ -99,7 +98,7 @@ def clear_custom():
     """
     settings = QgsSettings()
     for section in SECTIONS:
-        settings.remove(f'{SETTINGS_ROOT}/{section}')
+        settings.remove(f"{SETTINGS_ROOT}/{section}")
     settings.sync()
 
 
@@ -111,7 +110,7 @@ def to_bool(value, default=True):
         return default
     if isinstance(value, bool):
         return value
-    return str(value).strip().lower() in ('1', 'true', 'yes', 'on')
+    return str(value).strip().lower() in ("1", "true", "yes", "on")
 
 
 def migrate_legacy_ini():
@@ -119,7 +118,7 @@ def migrate_legacy_ini():
     One-shot migration: versions <= 2.3 stored custom values in config/custom.ini
     inside the plugin directory. Import them into QgsSettings, then try to remove the file.
     """
-    flag = f'{SETTINGS_ROOT}/legacy_ini_migrated'
+    flag = f"{SETTINGS_ROOT}/legacy_ini_migrated"
     if not os.path.isfile(LEGACY_CUSTOM_INI):
         return
     settings = QgsSettings()
@@ -127,10 +126,10 @@ def migrate_legacy_ini():
         return
     if not has_custom():
         config = ConfigParser()
-        config.read(LEGACY_CUSTOM_INI, encoding='utf-8')
+        config.read(LEGACY_CUSTOM_INI, encoding="utf-8")
         save({section: dict(config[section]) for section in SECTIONS if config.has_section(section)})
     # Flag avoids re-importing the file if it cannot be deleted and the user later restores defaults
-    settings.setValue(flag, 'true')
+    settings.setValue(flag, "true")
     try:
         os.remove(LEGACY_CUSTOM_INI)
     except OSError:

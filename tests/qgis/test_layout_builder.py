@@ -59,8 +59,11 @@ class TestLayoutBuilder(unittest.TestCase):
         page_width, page_height, known = layout_builder.set_page_orientation(self.layout, landscape, "")
         self.assertTrue(known)
         size = geometry.fit_map_size(self.extent.width(), self.extent.height(), page_width, page_height, margin)
-        return page_width, page_height, size, layout_builder.add_map(
-            self.layout, self.extent, page_width, page_height, size[0], size[1]
+        return (
+            page_width,
+            page_height,
+            size,
+            layout_builder.add_map(self.layout, self.extent, page_width, page_height, size[0], size[1]),
         )
 
     def test_page_orientation(self):

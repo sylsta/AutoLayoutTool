@@ -24,17 +24,14 @@
 
 import os
 
-from qgis.PyQt import uic
-from qgis.PyQt import QtWidgets
-
 from qgis.core import QgsApplication, QgsPrintLayout, QgsProject
+from qgis.PyQt import QtWidgets, uic
 
 from ..toolbelt import preferences as settings
 from ..toolbelt.qgis_compat import MATCH_FIXED_STRING
 
 # This loads your .ui file so that PyQt can populate your plugin with the elements from Qt Designer
-FORM_CLASS, _ = uic.loadUiType(os.path.join(
-    os.path.dirname(__file__), 'dlg_config.ui'))
+FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "dlg_config.ui"))
 
 
 class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
@@ -49,8 +46,13 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
 
         # North arrow, scale and legend combobox placement management management
         self.comboBox_list = [self.cbb_north, self.cbb_scalebar, self.cbb_legend]
-        self.comboBox_value = [self.tr(u'Top left corner'), self.tr(u'Top right corner'),
-                               self.tr(u'Bottom left corner'), self.tr(u'Bottom right corner'), self.tr('None')]
+        self.comboBox_value = [
+            self.tr("Top left corner"),
+            self.tr("Top right corner"),
+            self.tr("Bottom left corner"),
+            self.tr("Bottom right corner"),
+            self.tr("None"),
+        ]
         for i in range(len(self.comboBox_list)):
             self.comboBox_list[i].addItems(self.comboBox_value)
         self.cbb_north.currentTextChanged.connect(lambda x: self.cbb_state_changed(x, 0))
@@ -60,7 +62,7 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         # Display the (translatable) display name, but keep the registry name as item data:
         # QgsLayoutItemPage.setPageSize() expects the registry name.
         # First entry: QGIS default page size (empty name), showing the actual format
-        self.cbb_page_format_name.addItem(self.qgis_default_page_label(), '')
+        self.cbb_page_format_name.addItem(self.qgis_default_page_label(), "")
         for entry in QgsApplication.pageSizeRegistry().entries():
             self.cbb_page_format_name.addItem(entry.displayName, entry.name)
         self.cbb_page_format_name.currentTextChanged.connect(self.items_changed)
@@ -84,7 +86,7 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         """
         :return: label of the 'QGIS default' entry, e.g. 'QGIS default (A4)'
         """
-        label = self.tr(u'QGIS default')
+        label = self.tr("QGIS default")
         tmp_layout = QgsPrintLayout(QgsProject.instance())
         tmp_layout.initializeDefaults()
         size = tmp_layout.pageCollection().page(0).pageSize()
@@ -92,8 +94,8 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         name = registry.find(size)
         if name:
             matches = registry.find(name)
-            return f'{label} ({matches[0].displayName if matches else name})'
-        return f'{label} ({size.width():g} × {size.height():g})'
+            return f"{label} ({matches[0].displayName if matches else name})"
+        return f"{label} ({size.width():g} × {size.height():g})"
 
     def page_size_name(self):
         """
@@ -107,22 +109,24 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         Save custom values in the QGIS profile if button pressed
         :return:
         """
-        settings.save({
-            "ITEMS_PLACEMENT": {
-                "cbb_north_value": self.cbb_north.currentIndex(),
-                "cbb_scalebar_value": self.cbb_scalebar.currentIndex(),
-                "cbb_legend_value_value": self.cbb_legend.currentIndex(),
-                "le_legend_title_value": self.le_legend_title.text(),
-                "sb_margin_value_value": self.sb_margin_value.value(),
-                "le_layout_name_value": self.le_layout_name.text(),
-                "cbb_page_format_value": self.page_size_name()
-            },
-            # UI_OPTIONS section for interface preferences
-            "UI_OPTIONS": {
-                "cb_show_config_icon": self.cb_show_config_icon.isChecked(),
-                "cb_show_help_icon": self.cb_show_help_icon.isChecked()
+        settings.save(
+            {
+                "ITEMS_PLACEMENT": {
+                    "cbb_north_value": self.cbb_north.currentIndex(),
+                    "cbb_scalebar_value": self.cbb_scalebar.currentIndex(),
+                    "cbb_legend_value_value": self.cbb_legend.currentIndex(),
+                    "le_legend_title_value": self.le_legend_title.text(),
+                    "sb_margin_value_value": self.sb_margin_value.value(),
+                    "le_layout_name_value": self.le_layout_name.text(),
+                    "cbb_page_format_value": self.page_size_name(),
+                },
+                # UI_OPTIONS section for interface preferences
+                "UI_OPTIONS": {
+                    "cb_show_config_icon": self.cb_show_config_icon.isChecked(),
+                    "cb_show_help_icon": self.cb_show_help_icon.isChecked(),
+                },
             }
-        })
+        )
         self.reset_pending = False
         self.pb_save.setEnabled(False)
         self.pb_restore.setEnabled(True)

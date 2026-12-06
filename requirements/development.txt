@@ -1,3 +1,5 @@
 # Everything a contributor needs
 -r testing.txt
 -r packaging.txt
+pre-commit>=3
+ruff>=0.16

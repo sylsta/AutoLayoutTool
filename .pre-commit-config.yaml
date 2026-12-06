@@ -1,0 +1,27 @@
+# Git hooks run on every commit, and in CI (lint job).
+# Install once with:  pip install -r requirements/development.txt && pre-commit install
+# Run on every file:  pre-commit run -a
+exclude: "(\\.qm|\\.ts|\\.svg|\\.png|\\.jpg|\\.gif|\\.ods)$"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=6000"]  # the visual help GIF weighs 5.3 MB
+      - id: check-case-conflict
+      - id: check-toml
+      - id: check-yaml
+        args: ["--unsafe"]  # mkdocs.yml uses !!python/name tags
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: fix-byte-order-marker
+      - id: trailing-whitespace
+        args: ["--markdown-linebreak-ext=md"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.9
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format

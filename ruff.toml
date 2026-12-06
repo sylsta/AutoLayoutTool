@@ -1,0 +1,16 @@
+# Ruff configuration — linter and formatter
+# https://docs.astral.sh/ruff/
+
+line-length = 120
+target-version = "py39"
+
+[lint]
+# pycodestyle errors and warnings, pyflakes, isort
+select = ["E", "F", "W", "I"]
+
+[lint.isort]
+known-first-party = ["AutoLayoutTool"]
+known-third-party = ["qgis"]
+
+[format]
+quote-style = "double"
