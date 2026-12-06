@@ -247,6 +247,8 @@ class AutoLayoutTool:
         # will be set False in run()
         self.first_start = True
         self.toolbar = self.iface.addToolBar("AutoLayoutTool")
+        # Unique objectName: required by QMainWindow::saveState() to store the toolbar position between sessions
+        self.toolbar.setObjectName("AutoLayoutToolToolbar")
 
         # Create menu with icon using pluginMenu().addMenu()
         # This method allows having an icon on the menu name itself
