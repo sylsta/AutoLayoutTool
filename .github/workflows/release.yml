@@ -1,0 +1,103 @@
+# Release a version: GitHub release and plugins.qgis.org.
+#
+# The GitLab Huma-Num runners cannot reach plugins.qgis.org ("Network is
+# unreachable"): the upload runs here, on the GitHub mirror. The tag arrives
+# with the job sync_tag_with_github of the tag pipeline on GitLab, once lint,
+# unit tests and package have passed there.
+#
+# The job publish uses the environment "plugins.qgis.org" (Settings >
+# Environments), which holds the secrets OSGEO_USER_NAME and
+# OSGEO_USER_PASSWORD; with a required reviewer, it waits for an approval.
+# See PUBLISH.md.
+name: Release on plugins.qgis.org
+
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+  # GitHub sends no event when more than three tags are pushed at once:
+  # Actions > Release on plugins.qgis.org > Run workflow, with the tag
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (X.Y.Z)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the zip
+        run: |
+          python -m pip install -U -r requirements/packaging.txt
+          qgis-plugin-ci package "$TAG"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AutoLayoutTool.${{ env.TAG }}
+          path: AutoLayoutTool.${{ env.TAG }}.zip
+          if-no-files-found: error
+
+  # GitHub release of the tag: notes of CHANGELOG.md and the zip.
+  # Run again (re-run, Run workflow), it updates the existing release.
+  github-release:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: AutoLayoutTool.${{ env.TAG }}
+      - name: Create or update the release
+        run: |
+          awk -v tag="$TAG" '$0 ~ "^## " tag "( |$)" {on=1; next} on && /^## / {exit} on' CHANGELOG.md > release_notes.md
+          test -s release_notes.md || echo "See CHANGELOG.md" > release_notes.md
+          zip="AutoLayoutTool.$TAG.zip"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "AutoLayoutTool $TAG" --notes-file release_notes.md
+            gh release upload "$TAG" "$zip" --clobber
+          else
+            gh release create "$TAG" "$zip" --verify-tag --title "AutoLayoutTool $TAG" --notes-file release_notes.md
+          fi
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    environment: plugins.qgis.org
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          name: AutoLayoutTool.${{ env.TAG }}
+      - name: Upload to plugins.qgis.org
+        env:
+          OSGEO_USER_NAME: ${{ secrets.OSGEO_USER_NAME }}
+          OSGEO_USER_PASSWORD: ${{ secrets.OSGEO_USER_PASSWORD }}
+        run: python scripts/upload_plugins_qgis.py "AutoLayoutTool.$TAG.zip"

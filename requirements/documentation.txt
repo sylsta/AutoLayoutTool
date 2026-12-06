@@ -1,0 +1,2 @@
+# Documentation is built with MkDocs from help/ (see mkdocs.yml, .readthedocs.yaml)
+-r ../help/requirements.txt

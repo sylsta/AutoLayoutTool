@@ -3,6 +3,8 @@
 
 Available in the [official Qgis plug-in repository](https://plugins.qgis.org/plugins/AutoLayoutTool/), it is best installed from the Qgis Desktop interface.
 
+Documentation: <https://autolayouttool.readthedocs.io/>. Source code: [GitLab Huma-Num](https://gitlab.huma-num.fr/sthery/AutoLayoutTool), mirrored to [GitHub](https://github.com/sylsta/AutoLayoutTool).
+
 Partially translated into français, english, español, português, русский, العربية , 中文 (see below for credits - work in progress).
 
 See 'help menu' or look at [this animated gif](https://github.com/sylsta/AutoLayoutTool/blob/main/AutoLayoutTool/resources/help/AutoLayoutTool_visual_demo.gif) for visual help :)

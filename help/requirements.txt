@@ -1,0 +1,7 @@
+# Documentation build (Read the Docs and local): see mkdocs.yml
+# MkDocs 2 is a rewrite that does not work with Material for MkDocs: stay on 1.x
+mkdocs>=1.6,<2
+mkdocs-material>=9.7.5,<10
+mkdocs-static-i18n>=1.2,<2
+# Chinese word segmentation for the search of the zh documentation
+jieba
