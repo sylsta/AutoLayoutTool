@@ -35,14 +35,21 @@ FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "dlg_conf
 
 
 class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
-    def __init__(self, parent=None):
-        """Constructor."""
+    def __init__(self, parent=None, current_values=None):
+        """
+        Constructor.
+        :param parent: QWidget
+        :param current_values: dict {section: {key: value}}, parameters in use in the QGIS session
+            (applied with OK without being saved); None to show the saved parameters
+        """
         super(AutoLayoutToolDialogConfig, self).__init__(parent)
         # Set up the user interface from Designer through FORM_CLASS.
         self.setupUi(self)
         self.plugin_dir = os.path.dirname(__file__)
         # True when "restore" was clicked: custom values are only removed if the dialog is accepted
         self.reset_pending = False
+        # True once the values have been saved in the QGIS profile
+        self.saved = False
 
         # North arrow, scale and legend combobox placement management management
         self.comboBox_list = [self.cbb_north, self.cbb_scalebar, self.cbb_legend]
@@ -80,7 +87,7 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         self.cb_show_config_icon.stateChanged.connect(self.items_changed)
         self.cb_show_help_icon.stateChanged.connect(self.items_changed)
 
-        self.set_form_values(False)
+        self.set_form_values(False, current_values)
 
     def qgis_default_page_label(self):
         """
@@ -104,29 +111,35 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         data = self.cbb_page_format_name.currentData()
         return data if data is not None else self.cbb_page_format_name.currentText()
 
+    def form_values(self):
+        """
+        Parameters shown in the form
+        :return: dict {section: {key: value}}, same structure as preferences.load()
+        """
+        return {
+            "ITEMS_PLACEMENT": {
+                "cbb_north_value": self.cbb_north.currentIndex(),
+                "cbb_scalebar_value": self.cbb_scalebar.currentIndex(),
+                "cbb_legend_value_value": self.cbb_legend.currentIndex(),
+                "le_legend_title_value": self.le_legend_title.text(),
+                "sb_margin_value_value": self.sb_margin_value.value(),
+                "le_layout_name_value": self.le_layout_name.text(),
+                "cbb_page_format_value": self.page_size_name(),
+            },
+            # UI_OPTIONS section for interface preferences
+            "UI_OPTIONS": {
+                "cb_show_config_icon": self.cb_show_config_icon.isChecked(),
+                "cb_show_help_icon": self.cb_show_help_icon.isChecked(),
+            },
+        }
+
     def write_custom_values(self):
         """
         Save custom values in the QGIS profile if button pressed
         :return:
         """
-        settings.save(
-            {
-                "ITEMS_PLACEMENT": {
-                    "cbb_north_value": self.cbb_north.currentIndex(),
-                    "cbb_scalebar_value": self.cbb_scalebar.currentIndex(),
-                    "cbb_legend_value_value": self.cbb_legend.currentIndex(),
-                    "le_legend_title_value": self.le_legend_title.text(),
-                    "sb_margin_value_value": self.sb_margin_value.value(),
-                    "le_layout_name_value": self.le_layout_name.text(),
-                    "cbb_page_format_value": self.page_size_name(),
-                },
-                # UI_OPTIONS section for interface preferences
-                "UI_OPTIONS": {
-                    "cb_show_config_icon": self.cb_show_config_icon.isChecked(),
-                    "cb_show_help_icon": self.cb_show_help_icon.isChecked(),
-                },
-            }
-        )
+        settings.save(self.form_values())
+        self.saved = True
         self.reset_pending = False
         self.pb_save.setEnabled(False)
         self.pb_restore.setEnabled(True)
@@ -165,13 +178,14 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
             index = 0  # 'QGIS default' entry
         self.cbb_page_format_name.setCurrentIndex(index)
 
-    def set_form_values(self, default):
+    def set_form_values(self, default, current_values=None):
         """
-        Either load default or custom values and feed form components
+        Feed form components with the parameters in use, the saved ones or the default ones
         :param default: bool, True to load default values
+        :param current_values: dict {section: {key: value}} or None, parameters in use in the session
         :return:
         """
-        values = settings.load(use_custom=not default)
+        values = current_values if current_values is not None else settings.load(use_custom=not default)
         file_values = values["ITEMS_PLACEMENT"]
         self.cbb_north.setCurrentIndex(int(file_values["cbb_north_value"]))
         self.cbb_scalebar.setCurrentIndex(int(file_values["cbb_scalebar_value"]))
@@ -187,9 +201,15 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         self.cb_show_config_icon.setChecked(settings.to_bool(ui_values.get("cb_show_config_icon"), True))
         self.cb_show_help_icon.setChecked(settings.to_bool(ui_values.get("cb_show_help_icon"), True))
 
-        # Restore is available if custom values exist; save only after a change
-        self.pb_restore.setEnabled((not default) and settings.has_custom())
-        self.pb_save.setEnabled(default and settings.has_custom())
+        # Restore is available if custom values exist; save if the form differs from the saved values
+        differs_from_defaults = current_values is not None and not settings.same_values(
+            self.form_values(), settings.load(use_custom=False)
+        )
+        self.pb_restore.setEnabled((not default) and (settings.has_custom() or differs_from_defaults))
+        if current_values is not None:
+            self.pb_save.setEnabled(not settings.same_values(self.form_values(), settings.load()))
+        else:
+            self.pb_save.setEnabled(default and settings.has_custom())
 
     def cbb_state_changed(self, text, i):
         """

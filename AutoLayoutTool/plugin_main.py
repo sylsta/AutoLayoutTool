@@ -319,9 +319,8 @@ class AutoLayoutTool:
         # Load toolbar visibility preferences
         self.load_toolbar_visibility_preferences()
 
-        # Default value for page size in no custom config file exist (in that case, will be overwritten later
-        self.params_from_dialog = False
-        self.page_size = ""
+        # Parameters applied with OK in the configuration dialog without being saved (None: saved parameters)
+        self.session_values = None
 
     def unload(self):
         """Removes the plugin menu item and toolbar from QGIS GUI."""
@@ -336,6 +335,11 @@ class AutoLayoutTool:
         # Unregister keyboard shortcuts
         for action in self.actions:
             self.iface.unregisterMainWindowAction(action)
+
+        # Remove the translator, otherwise each reload of the plugin installs one more
+        if getattr(self, "translator", None):
+            QCoreApplication.removeTranslator(self.translator)
+            self.translator = None
 
         # Remove menu created with pluginMenu().addMenu()
         if hasattr(self, "menu_obj") and self.menu_obj:
@@ -383,28 +387,27 @@ class AutoLayoutTool:
         Open Qt window to set parameters
         :return:
         """
-        dlg_config = AutoLayoutToolDialogConfig()
+        # The dialog shows the parameters in use: those applied with OK in this session, or the saved ones
+        dlg_config = AutoLayoutToolDialogConfig(current_values=self.session_values)
         dlg_config.setWindowModality(APPLICATION_MODAL)
         # show the dialog
         dlg_config.show()
         # Run the dialog event loop
         result = dlg_config.exec()
-        # See if OK was pressed
         if result:
-            self.params_from_dialog = True
-            self.north_placement = int(dlg_config.cbb_north.currentIndex())
-            self.scalebar_placement = int(dlg_config.cbb_scalebar.currentIndex())
-            self.legend_placement = int(dlg_config.cbb_legend.currentIndex())
-            self.legend_title = dlg_config.le_legend_title.text()
-            self.margin = int(dlg_config.sb_margin_value.value())
-            self.layout_name = dlg_config.le_layout_name.text()
-            self.page_size = dlg_config.page_size_name()
-            # Apply visibility immediately according to checkboxes
-            self.apply_toolbar_visibility(
-                dlg_config.cb_show_config_icon.isChecked(), dlg_config.cb_show_help_icon.isChecked()
-            )
+            # OK: the form values are used until QGIS is closed (saved or not)
+            self.session_values = dlg_config.form_values()
+        elif dlg_config.saved:
+            # Cancel after Save: use the values just saved
+            self.session_values = None
         else:
-            self.params_from_dialog = False
+            # Cancel: nothing changes
+            return
+        ui_values = self.current_values()["UI_OPTIONS"]
+        self.apply_toolbar_visibility(
+            settings.to_bool(ui_values.get("cb_show_config_icon"), True),
+            settings.to_bool(ui_values.get("cb_show_help_icon"), True),
+        )
 
     def run_from_mapCanvas(self):
         """
@@ -467,8 +470,7 @@ class AutoLayoutTool:
         """
         :param extent: QgsRectangle
         """
-        if not self.params_from_dialog:
-            self.param_from_file()
+        self.apply_params()
         self.log(self.tr("AutoLayoutTool starts"))
         if extent.width() == 0 or extent.height() == 0:
             self.notify(self.tr("No loaded data - aborting"), Qgis.Warning)
@@ -616,12 +618,20 @@ class AutoLayoutTool:
             settings.to_bool(ui_values.get("cb_show_help_icon"), True),
         )
 
-    def param_from_file(self):
+    def current_values(self):
         """
-        Load default or custom params (custom params are stored in the QGIS profile)
+        Parameters in use: applied with OK in the configuration dialog during this session,
+        otherwise the saved ones (QGIS profile) or the default ones
+        :return: dict {section: {key: value}}
+        """
+        return self.session_values if self.session_values is not None else settings.load()
+
+    def apply_params(self):
+        """
+        Set the layout parameters from the parameters in use
         :return:
         """
-        file_values = settings.load()["ITEMS_PLACEMENT"]
+        file_values = self.current_values()["ITEMS_PLACEMENT"]
         self.north_placement = int(file_values["cbb_north_value"])
         self.scalebar_placement = int(file_values["cbb_scalebar_value"])
         self.legend_placement = int(file_values["cbb_legend_value_value"])

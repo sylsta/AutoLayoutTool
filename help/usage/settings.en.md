@@ -36,6 +36,9 @@ The menu entries stay available.
 - **Restore default values** puts the default values back in the window; the saved values are removed
   when you click **OK**, and kept if you click **Cancel**.
 
+The window opens with the settings in use, including those applied with **OK** without saving;
+**Cancel** leaves them unchanged.
+
 ## Visual help
 
 The **help** button ![](../assets/button_help.png){ width=20 } of the toolbar, **Plugins → AutoLayoutTool → AutoLayoutTool

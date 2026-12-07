@@ -38,6 +38,9 @@ ferramentas** ocultam ou mostram estes dois botões. As entradas do menu continu
 - **Restaurar valores padrão** coloca de volta os valores padrão na janela; os valores salvos são removidos
   ao clicar em **OK**, e mantidos se clicar em **Cancelar**.
 
+A janela abre com as configurações em uso, incluindo as aplicadas com **OK** sem salvar;
+**Cancelar** não as altera.
+
 ## Ajuda visual
 
 O botão **ajuda** ![](../assets/button_help.png){ width=20 } da barra de ferramentas, **Complementos →

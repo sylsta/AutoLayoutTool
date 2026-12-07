@@ -152,6 +152,22 @@ class TestPreferences(unittest.TestCase):
         self.assertEqual(items["le_legend_title_value"], "Occupation du sol")
         self.assertEqual(items["le_layout_name_value"], "Carte")
 
+    def test_same_values(self):
+        saved = {
+            "ITEMS_PLACEMENT": {"sb_margin_value_value": "10", "cbb_north_value": "0"},
+            "UI_OPTIONS": {"cb_show_help_icon": "true"},
+        }
+        form = {
+            "ITEMS_PLACEMENT": {"sb_margin_value_value": 10, "cbb_north_value": 0},
+            "UI_OPTIONS": {"cb_show_help_icon": True},
+        }
+        self.assertTrue(self.prefs.same_values(form, saved))
+        form["ITEMS_PLACEMENT"]["sb_margin_value_value"] = 20
+        self.assertFalse(self.prefs.same_values(form, saved))
+        form["ITEMS_PLACEMENT"]["sb_margin_value_value"] = 10
+        form["UI_OPTIONS"]["cb_show_help_icon"] = False
+        self.assertFalse(self.prefs.same_values(form, saved))
+
     def test_to_bool(self):
         for value in (True, "true", "True", "1", "yes", "on"):
             self.assertTrue(self.prefs.to_bool(value))
