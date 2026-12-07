@@ -38,6 +38,9 @@ d'outils** masquent ou affichent ces deux boutons. Les entrées du menu restent 
 - **Restaurer les valeurs par défaut** remet les valeurs par défaut dans la fenêtre ; les valeurs
   enregistrées sont supprimées au clic sur **OK**, et conservées si l'on clique sur **Annuler**.
 
+La fenêtre s'ouvre sur les réglages en cours, y compris ceux appliqués avec **OK** sans être
+enregistrés ; **Annuler** n'y change rien.
+
 ## Aide visuelle
 
 Le bouton **aide** ![](../assets/button_help.png){ width=20 } de la barre d'outils, **Extensions → AutoLayoutTool → Aide

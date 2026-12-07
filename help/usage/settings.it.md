@@ -38,6 +38,9 @@ degli strumenti** nascondono o mostrano questi due pulsanti. Le voci del menu re
 - **Ripristina valori predefiniti** rimette i valori predefiniti nella finestra; i valori salvati
   vengono eliminati facendo clic su **OK**, e conservati se fai clic su **Annulla**.
 
+La finestra si apre con le impostazioni in uso, comprese quelle applicate con **OK** senza salvarle;
+**Annulla** non le modifica.
+
 ## Guida visiva
 
 Il pulsante **aiuto** ![](../assets/button_help.png){ width=20 } della barra degli strumenti, **Plugin →

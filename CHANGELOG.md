@@ -20,6 +20,8 @@ Fixed:
 
 - Margins could be smaller than requested on landscape pages: the map now fits in the page minus the margins
 - The map could collapse to an empty frame ("invalid scale" in the scale bar)
+- The settings window showed the saved settings instead of those applied with OK, and Cancel dropped the settings applied with OK during the session
+- The translation was installed again at each reload of the plugin
 - The legend is anchored by its corner on the map corner, whatever its final size
 - An existing layout with the same name is no longer deleted when the margin is too large for the page
 - The toolbar position is saved between sessions (Qt warning "QMainWindow::saveState(): 'objectName' not set")

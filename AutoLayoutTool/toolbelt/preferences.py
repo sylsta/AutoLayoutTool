@@ -149,6 +149,27 @@ def clear_custom():
     settings.sync()
 
 
+def same_values(first, second):
+    """
+    Compare two sets of parameters whatever the type of the values
+    (QgsSettings may return '10' or 'true' where the dialog gives 10 or True)
+    :param first: dict {section: {key: value}}
+    :param second: dict {section: {key: value}}
+    :return: bool, True if every key of first has the same value in second
+    """
+
+    def normalized(value):
+        if isinstance(value, bool) or str(value).lower() in ("true", "false"):
+            return str(to_bool(value)).lower()
+        return str(value)
+
+    return all(
+        normalized(value) == normalized(second.get(section, {}).get(key))
+        for section, entries in first.items()
+        for key, value in entries.items()
+    )
+
+
 def to_bool(value, default=True):
     """
     Convert a stored value to bool

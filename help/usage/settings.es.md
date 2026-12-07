@@ -39,6 +39,9 @@ barra de herramientas** ocultan o muestran estos dos botones. Las entradas del m
   valores guardados se eliminan al hacer clic en **Aceptar**, y se conservan si hace clic en
   **Cancelar**.
 
+La ventana se abre con la configuración en uso, incluida la aplicada con **Aceptar** sin guardar;
+**Cancelar** no la modifica.
+
 ## Ayuda visual
 
 El botón **ayuda** ![](../assets/button_help.png){ width=20 } de la barra de herramientas,
