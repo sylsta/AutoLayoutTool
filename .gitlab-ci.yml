@@ -66,7 +66,7 @@ test:qgis:
     # replace them: pytest is installed with apt if the image does not have it, and the coverage
     # options of setup.cfg (pytest-cov) are disabled for this job.
     - python3 -m pytest --version || (apt-get update -qq && apt-get install -y -qq python3-pytest)
-    - python3 -c "import qgis.core; print('QGIS', qgis.core.Qgis.version())"
+    - python3 -c "import qgis.core; print('QGIS', qgis.core.Qgis.QGIS_VERSION)"
     - python3 -m pytest tests/qgis -o addopts="" -p no:cacheprovider --junitxml=junit/test-results.xml -v
   artifacts:
     when: always
