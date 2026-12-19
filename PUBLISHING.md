@@ -9,7 +9,7 @@ CI : on ne pousse jamais dessus.
 Qui fait quoi :
 
 - **GitLab** teste, fabrique le zip et crée la release GitLab. Le job `sync_with_github` recopie
-  les branches sur GitHub à chaque push sur `main`, une fois `lint` et `test:unit` passés ; le job
+  `main` et `dev` sur GitHub à chaque push, une fois `lint` et `test:unit` passés ; le job
   `sync_tag_with_github` y recopie le tag, seulement une fois `lint`, `test:unit` et `package` passés.
 - **GitHub** reçoit le tag, ce qui lance le workflow `.github/workflows/release.yml` : il crée la
   release GitHub (notes du CHANGELOG et zip) et publie sur plugins.qgis.org, car les runners de
@@ -23,8 +23,10 @@ attend qu'on ait testé le zip (étape 5).
 
 - `main` : la version sur le point d'être publiée. Corrections de bugs seulement ; les tags se posent
   ici.
-- `dev` : la version suivante. La CI la teste, mais ne publie rien. Elle est recopiée sur GitHub, comme
-  toutes les branches, au prochain push sur `main`.
+- `dev` : la version suivante. La CI la teste et la recopie sur GitHub, mais ne publie rien.
+
+Sur GitLab, les deux branches doivent être protégées (*Settings → Repository → Protected branches*) :
+`GITHUB_TOKEN` n'est transmis qu'aux branches protégées. Les autres branches ne sont pas recopiées.
 
 Créer `dev` (une seule fois) :
 
@@ -95,7 +97,7 @@ référence, en gardant tout l'historique ; GitHub devient le miroir.
    - GitLab → *Settings → CI/CD → Variables* : variable `GITHUB_TOKEN`, valeur du jeton.
      *Type* : **Variable** ; *Visibility* : **Masked** ; **Protect variable** coché ; *Expand variable
      reference* décoché ;
-   - GitLab → *Settings → Repository → Protected branches* : protéger `main` (*Allowed to merge* et
+   - GitLab → *Settings → Repository → Protected branches* : protéger `main` et `dev` (*Allowed to merge* et
      *Allowed to push and merge* : *Maintainers*, *Allowed to force push* désactivé). Sans cela, la
      variable protégée n'est pas transmise et le job échoue (« GITHUB_TOKEN is empty ») ;
    - noter la date d'expiration du jeton : une fois expiré, la recopie échoue (« Authentication
@@ -124,8 +126,8 @@ référence, en gardant tout l'historique ; GitHub devient le miroir.
      (*Versions → stable → Configurer → Active*) : elle est construite depuis le dernier tag, et les
      anciens tags n'ont pas de documentation.
 
-5. À partir de là, **ne plus jamais pousser sur GitHub** : à chaque push sur `main`, le job
-   `sync_with_github` y remplace les branches par celles de GitLab. Les issues restent sur GitHub.
+5. À partir de là, **ne plus jamais pousser sur GitHub** : à chaque push sur `main` ou
+   `dev`, le job `sync_with_github` y remplace la branche par celle de GitLab. Les issues restent sur GitHub.
 
 Puis faire les réglages de l'étape 0.
 
