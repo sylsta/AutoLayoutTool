@@ -30,14 +30,15 @@ from qgis.PyQt.QtWidgets import QDialogButtonBox, QLabel, QVBoxLayout, QWidget
 from ..__about__ import DIR_PLUGIN_ROOT
 from ..toolbelt.qgis_compat import ALIGN_CENTER, BUTTONBOX_CLOSE, MOVIE_CACHE_ALL, SIZE_POLICY_EXPANDING
 
-# This loads your .ui file so that PyQt can populate your plugin with the elements from Qt Designer
-# FORM_CLASS, _ = uic.loadUiType(os.path.join(
-#     os.path.dirname(__file__), 'AutoLayoutTool_visual_help.ui'))
-#
-
 
 class AutoLayoutToolDialogVisualHelp(QtWidgets.QDialog):
+    """Window that plays the animated GIF showing how to use the plugin."""
+
     def __init__(self, parent=None):
+        """
+        Build the window and start the animation
+        :param parent: QWidget
+        """
         QWidget.__init__(self, parent)
 
         # Load the file into a QMovie
@@ -60,13 +61,13 @@ class AutoLayoutToolDialogVisualHelp(QtWidgets.QDialog):
         self.button_box = QDialogButtonBox(close_button)
 
         self.button_box.rejected.connect(self.close)
-        main_layout.addStretch()  # Ajoute un espace flexible
-        main_layout.addWidget(self.button_box)  # Ajoute le QDialogButtonBox en bas
+        main_layout.addStretch()  # Flexible space
+        main_layout.addWidget(self.button_box)  # Close button
         main_layout.addWidget(self.movie_screen)
         self.button_box2 = QDialogButtonBox(close_button)
         self.button_box2.rejected.connect(self.close)
-        main_layout.addStretch()  # Ajoute un espace flexible
-        main_layout.addWidget(self.button_box2)  # Ajoute le QDialogButtonBox en bas
+        main_layout.addStretch()  # Flexible space
+        main_layout.addWidget(self.button_box2)  # Close button
         self.setLayout(main_layout)
 
         # Add the QMovie object to the label

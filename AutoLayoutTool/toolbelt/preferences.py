@@ -5,7 +5,7 @@
                                  A QGIS plugin
  Persistence of user parameters.
 
- Default values are read from config/default.ini (shipped with the plugin,
+ Default values are read from resources/default.ini (shipped with the plugin,
  read-only). Custom values are stored in the QGIS user profile through
  QgsSettings, so they survive plugin updates and do not require write access
  to the plugin directory.
@@ -159,6 +159,7 @@ def same_values(first, second):
     """
 
     def normalized(value):
+        """Text of a value, the same for True, 'true' and 'True'."""
         if isinstance(value, bool) or str(value).lower() in ("true", "false"):
             return str(to_bool(value)).lower()
         return str(value)

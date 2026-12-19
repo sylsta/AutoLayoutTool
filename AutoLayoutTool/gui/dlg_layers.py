@@ -49,6 +49,10 @@ class AutoLayoutToolDialogLayers(QDialog):
     """
 
     def __init__(self, parent=None):
+        """
+        Build the dialog and fill the tree with the layers of the current project
+        :param parent: QWidget
+        """
         super(AutoLayoutToolDialogLayers, self).__init__(parent)
         self.setWindowTitle(self.tr("Create a layout from layers extent"))
         self.resize(420, 520)
@@ -157,11 +161,19 @@ class AutoLayoutToolDialogLayers(QDialog):
                 yield from self._layer_items(child)
 
     def _set_all(self, state):
+        """
+        Check or uncheck every selectable layer (layers without extent are disabled and left as is)
+        :param state: CHECKED or UNCHECKED
+        """
         for item in self._layer_items():
             if item.flags() & ITEM_ENABLED:
                 item.setCheckState(0, state)
 
     def _update_ok_button(self, *args):
+        """
+        OK is only available if at least one layer is checked
+        :param args: arguments of the itemChanged signal, unused
+        """
         self.button_box.button(BTN_OK).setEnabled(len(self.selected_layer_ids()) > 0)
 
     def selected_layer_ids(self):
@@ -175,16 +187,22 @@ class AutoLayoutToolDialogLayers(QDialog):
         ]
 
     def buffer_percent(self):
+        """
+        :return: int, buffer added on each side, as a % of the extent width and height
+        """
         return self.sb_buffer.value()
 
     @staticmethod
     def _load_buffer():
+        """
+        :return: int, last buffer used (QGIS profile), the default one if missing or not a number
+        """
         try:
             return int(QgsSettings().value(BUFFER_SETTINGS_KEY, DEFAULT_BUFFER_PERCENT))
         except (TypeError, ValueError):
             return DEFAULT_BUFFER_PERCENT
 
     def accept(self):
-        # Remember buffer for next time
+        """Remember the buffer for next time, then close the dialog."""
         QgsSettings().setValue(BUFFER_SETTINGS_KEY, self.sb_buffer.value())
         super(AutoLayoutToolDialogLayers, self).accept()

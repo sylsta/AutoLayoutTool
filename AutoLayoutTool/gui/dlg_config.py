@@ -35,6 +35,12 @@ FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "dlg_conf
 
 
 class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
+    """
+    Settings window: placement of the legend, scale bar and north arrow, legend title, margin,
+    layout name, page format and toolbar icons.
+    OK uses the values until QGIS is closed; Save also writes them in the QGIS profile.
+    """
+
     def __init__(self, parent=None, current_values=None):
         """
         Constructor.
