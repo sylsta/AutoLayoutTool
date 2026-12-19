@@ -49,10 +49,11 @@ test:unit:
 
 test:qgis:
   stage: test
-  # Oldest supported version (qgisMinimumVersion of metadata.txt) and latest one
+  # Oldest supported version (qgisMinimumVersion of metadata.txt) and latest one.
+  # Tags of https://hub.docker.com/r/qgis/qgis: the one of QGIS 3.0 is "release-3_0", not "3.00"
   parallel:
     matrix:
-      - QGIS_TAG: ["3.22", "latest"]
+      - QGIS_TAG: ["release-3_0", "latest"]
   image: "qgis/qgis:$QGIS_TAG"
   <<: *rules_mr_main_tags
   needs: []
@@ -163,11 +164,11 @@ release:gitlab:
       git config credential.https://github.com.helper \
         '!f() { echo "username=x-access-token"; echo "password=$GITHUB_TOKEN"; }; f'
 
-# Branches: at each push on main, independent from lint and tests. No tag
+# Branches: at each push on main, only once lint and unit tests have passed. No tag
 # here: a tag reaching GitHub publishes the plugin (.github/workflows/release.yml).
 sync_with_github:
   <<: *github_mirror
-  needs: []
+  needs: ["lint", "test:unit"]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:

@@ -9,7 +9,7 @@ CI : on ne pousse jamais dessus.
 Qui fait quoi :
 
 - **GitLab** teste, fabrique le zip et crée la release GitLab. Le job `sync_with_github` recopie
-  les branches sur GitHub à chaque push sur `main` ; le job `sync_tag_with_github` y recopie le
+  les branches sur GitHub à chaque push sur `main`, une fois `lint` et `test:unit` passés ; le job `sync_tag_with_github` y recopie le
   tag, seulement une fois `lint`, `test:unit` et `package` passés.
 - **GitHub** reçoit le tag, ce qui lance le workflow `.github/workflows/release.yml` : il crée la
   release GitHub (notes du CHANGELOG et zip) et publie sur plugins.qgis.org, car les runners de
@@ -68,7 +68,7 @@ référence, en gardant tout l'historique ; GitHub devient le miroir.
    `GITHUB_SSH_KEY` sur GitLab et la clé de déploiement sur GitHub (*Settings → Deploy keys*).
 
 4. **Read the Docs**, branché sur le **miroir GitHub** (Read the Docs ne sait pas se connecter au GitLab
-   de Huma-Num ; le miroir est à jour quelques secondes après chaque push sur `main`) :
+   de Huma-Num ; le miroir est à jour une fois `lint` et `test:unit` passés) :
 
    - [readthedocs.org](https://readthedocs.org) → *Add project* → `sylsta/AutoLayoutTool` ; adresse
      du projet : `autolayouttool` (celle de `__about__.py` et de `mkdocs.yml`) ;
