@@ -38,8 +38,9 @@ class TestPluginMetadata(unittest.TestCase):
         self.assertTrue(Path(__about__.__icon_path__).is_file(), __about__.__icon_path__)
 
     def test_version_semver(self):
-        """Version is made of 2 or 3 numbers."""
-        self.assertIn(len(__about__.__version_info__), (2, 3))
+        """Version is made of 3 numbers (2.5 is the last one with 2 numbers)."""
+        if __about__.__version__ != "2.5":
+            self.assertEqual(len(__about__.__version_info__), 3)
         for part in __about__.__version_info__:
             self.assertIsInstance(part, int)
 
@@ -48,6 +49,17 @@ class TestPluginMetadata(unittest.TestCase):
         general = __about__.__plugin_md__["general"]
         self.assertEqual(general["qgisminimumversion"], "3.22")
         self.assertEqual(general["qgismaximumversion"], "4.99")
+
+    def test_urls(self):
+        """Homepage: Read the Docs; repository and tracker: GitHub."""
+        self.assertEqual(__about__.__uri_homepage__, "https://autolayouttool.readthedocs.io/")
+        self.assertEqual(__about__.__uri_repository__, "https://github.com/sylsta/AutoLayoutTool")
+        self.assertEqual(__about__.__uri_tracker__, "https://github.com/sylsta/AutoLayoutTool/issues")
+
+    def test_no_comment(self):
+        """metadata.txt only holds keys and values: explanations go to CONTRIBUTING.md or PUBLISHING.md."""
+        for line in __about__.PLG_METADATA_FILE.read_text(encoding="utf-8").splitlines():
+            self.assertFalse(line.lstrip().startswith(("#", ";")), line)
 
 
 if __name__ == "__main__":

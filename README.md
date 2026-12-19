@@ -1,24 +1,21 @@
 # AutoLayoutTool
 ## One-click print layout creator : a QGIS 3/4 awesome plugin :)
 
+[![Pipeline](https://img.shields.io/gitlab/pipeline-status/sthery%2FAutoLayoutTool?gitlab_url=https%3A%2F%2Fgitlab.huma-num.fr&branch=main&logo=gitlab&label=pipeline)](https://gitlab.huma-num.fr/sthery/AutoLayoutTool/-/pipelines?ref=main)
+[![Documentation](https://img.shields.io/readthedocs/autolayouttool?label=docs&logo=readthedocs&logoColor=white)](https://autolayouttool.readthedocs.io/)
 [![QGIS.org](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.latest_version&label=QGIS.org%20version&color=4c1&logo=qgis&logoColor=white)](https://plugins.qgis.org/plugins/AutoLayoutTool/)
-[![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.downloads&label=Downloads&color=4c1)](https://plugins.qgis.org/plugins/AutoLayoutTool/#plugin-versions)
-[![QGIS minimum version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.versions%5B0%5D.qgis_min&label=QGIS&prefix=%E2%89%A5%20&color=589632)](https://plugins.qgis.org/plugins/AutoLayoutTool/#plugin-versions)
-[![QGIS 3 and 4](https://img.shields.io/badge/QGIS-3%20%7C%204-589632?logo=qgis&logoColor=white)](https://qgis.org/)
-[![Status: experimental](https://img.shields.io/badge/status-experimental-orange)](https://plugins.qgis.org/plugins/AutoLayoutTool/)
-![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey)
+[![QGIS 3.22 to 4.99](https://img.shields.io/badge/QGIS-3.22%20%E2%86%92%204.99-589632?logo=qgis&logoColor=white)](https://qgis.org/)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
-[![CI](https://img.shields.io/gitlab/pipeline-status/sthery%2Ftelepilote_fr?gitlab_url=https%3A%2F%2Fgitlab.huma-num.fr&branch=main&logo=gitlab&label=CI)](https://gitlab.huma-num.fr/sthery/telepilote_fr/-/pipelines?ref=main)
-[![Online services](https://img.shields.io/github/actions/workflow/status/sylsta/telepilote_fr/services.yml?branch=main&label=online%20services&logo=github)](https://github.com/sylsta/telepilote_fr/actions/workflows/services.yml)
-[![Documentation](https://img.shields.io/readthedocs/telepilote-fr?label=docs&logo=readthedocs&logoColor=white)](https://telepilote-fr.readthedocs.io/)
-[![Last commit](https://img.shields.io/github/last-commit/sylsta/telepilote_fr/main)](https://github.com/sylsta/telepilote_fr/commits/main)
-
+[![Code style: pre-commit](https://img.shields.io/badge/code%20style-pre--commit-FAB040?logo=pre-commit&logoColor=white)](.pre-commit-config.yaml)
+[![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.downloads&label=Downloads&color=4c1)](https://plugins.qgis.org/plugins/AutoLayoutTool/#plugin-versions)
+![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey)
+[![Last commit](https://img.shields.io/github/last-commit/sylsta/AutoLayoutTool/main)](https://github.com/sylsta/AutoLayoutTool/commits/main)
 
 Available in the [official Qgis plug-in repository](https://plugins.qgis.org/plugins/AutoLayoutTool/), it is best installed from the Qgis Desktop interface.
 
 Documentation: <https://autolayouttool.readthedocs.io/>. Source code: [GitLab Huma-Num](https://gitlab.huma-num.fr/sthery/AutoLayoutTool), mirrored to [GitHub](https://github.com/sylsta/AutoLayoutTool).
 
-Partially translated into français, english, español, português, русский, العربية , 中文 (see below for credits - work in progress).
+Available in English, français, español, italiano, português, ελληνικά, русский, العربية and 中文 (see below for credits).
 
 See 'help menu' or look at [this animated gif](https://github.com/sylsta/AutoLayoutTool/blob/main/AutoLayoutTool/resources/help/AutoLayoutTool_visual_demo.gif) for visual help :)
 

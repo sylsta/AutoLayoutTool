@@ -2,7 +2,7 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/) since version 2.6.0 (versions before are numbered `X.Y`).
 
-Before tagging a release, rename the `## Unreleased` section into `## X.Y.Z - YYYY-MM-DD`, then run `make changelog`: it copies this file, with the dates, into the `changelog` of `metadata.txt`. Inside a section, write `Added:`, `Changed:`, `Fixed:`… lines, not `###` headings.
+Before tagging a release, rename the `## Unreleased` section into `## X.Y.Z - YYYY-MM-DD`, then run `make changelog`: it copies this file, with the dates, into the `changelog` of `metadata.txt`. Keep it short: one line for each change that users can see. Inside a section, write `Added:`, `Changed:`, `Fixed:`… lines, not `###` headings.
 
 <!-- the documentation (help/changelog.*.md) includes this file between the two markers -->
 <!-- --8<-- [start:changelog] -->
@@ -10,27 +10,26 @@ Before tagging a release, rename the `## Unreleased` section into `## X.Y.Z - YY
 
 Added:
 
-- Create a layout from the extent of layers chosen in a dialog (layer tree with groups, buffer in % on each side, remembered). Visible layers are pre-checked, except online services and tiles (basemaps); checked hidden layers frame the map without being shown
-- New "QGIS default" page format, used by default (A4 was forced before)
-- The default legend title and layout name follow the QGIS language ("Légende", "Mise en page automatique" in French…); custom texts are kept as typed
-- Menu entry "AutoLayoutTool online help": opens the online documentation in the language of QGIS (English if not translated); also in the QGIS menu Help > Plugins
-- `CITATION.cff` (citation metadata, DOI 10.13140/RG.2.2.25576.55047/1) and a "How to cite" section in the README and the documentation
+- Create a layout from the extent of chosen layers, with a buffer
+- "QGIS default" page format, now the default one
+- Default legend title and layout name in the language of QGIS
+- Online documentation in 9 languages, opened from the plugin menu or Help > Plugins
+- Citation metadata (`CITATION.cff`)
 
 Fixed:
 
-- Margins could be smaller than requested on landscape pages: the map now fits in the page minus the margins
-- The map could collapse to an empty frame ("invalid scale" in the scale bar)
-- The settings window showed the saved settings instead of those applied with OK, and Cancel dropped the settings applied with OK during the session
-- The translation was installed again at each reload of the plugin
-- The legend is anchored by its corner on the map corner, whatever its final size
-- An existing layout with the same name is no longer deleted when the margin is too large for the page
-- The toolbar position is saved between sessions (Qt warning "QMainWindow::saveState(): 'objectName' not set")
+- Margins too small on landscape pages
+- Map collapsed to an empty frame
+- Legend not aligned with the corner of the map
+- Existing layout deleted when the margin was too large
+- Settings applied with OK lost when the settings window was opened again
+- Toolbar position not saved between sessions
 
 Changed:
 
-- Code reorganised as a Python package (`AutoLayoutTool/`: `core`, `gui`, `toolbelt`, `resources`), with unit tests; icons are read from files (no more compiled Qt resources)
-- Greek translation files renamed from `gr` to `el`, the language code used by QGIS
-- Licence declared as GPL-3.0-or-later everywhere (the source headers said GPL v2 or later; the `LICENSE` file was already the GPL v3)
+- QGIS 3.22 or later is required
+- Greek translation now loaded by QGIS (`el` instead of `gr`)
+- Licence declared as GPL-3.0-or-later everywhere
 
 ## 2.5 - 2026-10-30
 

@@ -7,7 +7,7 @@ version=2.5
 author=Sylvain Théry - CNRS - UMR 5281 ART-Dev
 email=sylvain.thery@cnrs.fr
 
-about=See help menu or this animated gif for visual help ('https://github.com/sylsta/AutoLayoutTool/blob/main/AutoLayoutTool/resources/help/AutoLayoutTool_visual_demo.gif) :)
+about=See help menu or this animated gif for visual help (https://github.com/sylsta/AutoLayoutTool/blob/main/AutoLayoutTool/resources/help/AutoLayoutTool_visual_demo.gif) :)
 
     This plugin creates in one click a map layout based on the extent of a QGIS project main window. It also adds a legend, a scale bar and a north arrow to the layout. The size of the map is calculated to occupy the maximum space on the page and the orientation of the page is determined by the extent of the map.
 
@@ -15,7 +15,7 @@ about=See help menu or this animated gif for visual help ('https://github.com/sy
 
     该插件基于QGIS项目主窗口范围一键创建布局，同时它还为创建的布局添加了一个图例，比例尺和指北针。地图的尺寸以占据页面上的最大空间来计算的，而页面的方向由地图的范围所决定。
 
-    Partially translated into français, english, español, português, русский, العربية , 中文 (see below for credits - work in progress).
+    Available in English, français, español, italiano, português, ελληνικά, русский, العربية and 中文 (see below for credits).
 
     Translators: 闫兴成 yansuyang@hotmail.com (zh), Mohamed Saadi mosaadi7641@gmail.com (ar),  Sandrine Fréguin-Gresh (es), Ludivine Eloy (pt). Thanks guys !
 
@@ -23,7 +23,7 @@ tags=layout, print manager, automation, mise en page, composeur d'impression, au
 
 tracker=https://github.com/sylsta/AutoLayoutTool/issues
 repository=https://github.com/sylsta/AutoLayoutTool
-homepage=https://github.com/sylsta/AutoLayoutTool
+homepage=https://autolayouttool.readthedocs.io/
 category=Plugins
 icon=resources/images/layout.png
 experimental=False
