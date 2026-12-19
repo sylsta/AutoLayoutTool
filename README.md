@@ -1,5 +1,17 @@
 # AutoLayoutTool
-## QGIS3 plugin : One-click print layout creator
+## One-click print layout creator : a QGIS 3/4 awesome plugin :)
+
+[![QGIS.org](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.latest_version&label=QGIS.org%20version&color=4c1&logo=qgis&logoColor=white)](https://plugins.qgis.org/plugins/AutoLayoutTool/)
+[![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.downloads&label=Downloads&color=4c1)](https://plugins.qgis.org/plugins/AutoLayoutTool/#plugin-versions)
+[![QGIS minimum version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.versions%5B0%5D.qgis_min&label=QGIS&prefix=%E2%89%A5%20&color=589632)](https://plugins.qgis.org/plugins/AutoLayoutTool/#plugin-versions)
+[![QGIS 3 and 4](https://img.shields.io/badge/QGIS-3%20%7C%204-589632?logo=qgis&logoColor=white)](https://qgis.org/)
+[![Status: experimental](https://img.shields.io/badge/status-experimental-orange)](https://plugins.qgis.org/plugins/AutoLayoutTool/)
+![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+[![CI](https://img.shields.io/gitlab/pipeline-status/sthery%2Ftelepilote_fr?gitlab_url=https%3A%2F%2Fgitlab.huma-num.fr&branch=main&logo=gitlab&label=CI)](https://gitlab.huma-num.fr/sthery/telepilote_fr/-/pipelines?ref=main)
+[![Online services](https://img.shields.io/github/actions/workflow/status/sylsta/telepilote_fr/services.yml?branch=main&label=online%20services&logo=github)](https://github.com/sylsta/telepilote_fr/actions/workflows/services.yml)
+[![Documentation](https://img.shields.io/readthedocs/telepilote-fr?label=docs&logo=readthedocs&logoColor=white)](https://telepilote-fr.readthedocs.io/)
+[![Last commit](https://img.shields.io/github/last-commit/sylsta/telepilote_fr/main)](https://github.com/sylsta/telepilote_fr/commits/main)
 
 Available in the [official Qgis plug-in repository](https://plugins.qgis.org/plugins/AutoLayoutTool/), it is best installed from the Qgis Desktop interface.
 
@@ -17,19 +29,6 @@ Cette extension permet de créer en un clic une mise en page basée sur l'étend
 
 
 Translators: 闫兴成 yansuyang@hotmail.com (zh), Mohamed Saadi mosaadi7641@gmail.com (ar),  Sandrine Fréguin-Gresh (es), Ludivine Eloy (pt). Thanks guys !
-
-## How to cite
-
-If you use AutoLayoutTool in your work, please cite it:
-
-> Théry, S. *AutoLayoutTool: one-click print layout creator for QGIS* [QGIS plugin]. CNRS, UMR 5281
-> ART-Dev. <https://doi.org/10.13140/RG.2.2.25576.55047/1>
-
-Add the version you used. The [CITATION.cff](CITATION.cff) file holds the full citation metadata; on
-GitHub, the *Cite this repository* button gives the reference in APA and BibTeX.
-
-Author: Sylvain Théry ([ORCID](https://orcid.org/0000-0001-5511-7343), [HAL](https://cv.hal.science/sylvain-thery),
-[Google Scholar](https://scholar.google.fr/citations?user=n4aZu84AAAAJ)).
 
 ## Development
 
