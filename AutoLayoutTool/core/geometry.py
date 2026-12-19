@@ -1,14 +1,20 @@
 #! python3  # noqa: E265
 
 """
-Layout geometry: page orientation, map size, extent enlargement, element positions.
+Layout geometry: page orientation, map size and scale, extent enlargement, element positions.
 
 Pure Python, without QGIS: every function works on numbers (millimetres on the page,
 map units for extents), so that it can be unit tested without QGIS.
 """
 
+import math
+
 # Corners of the map, as numbered in the settings (0 to 3); 4 means "none"
 TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT, NO_PLACEMENT = range(5)
+
+# First figures of round scales, e.g. 2.5 for 1:25 000 and 1:250 000. Two neighbours are never more
+# than 1.5 times apart, so that rounding never shrinks the content of the map too much.
+ROUND_SCALE_STEPS = (1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10)
 
 
 def is_landscape(extent_width: float, extent_height: float) -> bool:
@@ -20,6 +26,23 @@ def oriented_page_size(width: float, height: float, landscape: bool) -> tuple:
     """Page size (width, height) with the long side horizontal for a landscape page."""
     short_side, long_side = sorted((width, height))
     return (long_side, short_side) if landscape else (short_side, long_side)
+
+
+def rounded_scale(scale: float) -> float:
+    """
+    Round a map scale to the next round one: 23847 gives 25000 (1:25 000).
+    The denominator is never reduced (apart from the tiny errors of floating point
+    numbers): the map shows the whole extent, plus a little more around it.
+    :param scale: float, scale denominator
+    :return: float, round denominator; scale itself if it is not a usable number
+    """
+    if not math.isfinite(scale) or scale <= 0:
+        return scale
+    power = 10.0 ** math.floor(math.log10(scale))
+    for step in ROUND_SCALE_STEPS:
+        if step * power >= scale * (1 - 1e-6):
+            return step * power
+    return 10 * power
 
 
 def fit_map_size(extent_width, extent_height, page_width, page_height, margin):

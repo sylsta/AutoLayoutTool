@@ -133,5 +133,37 @@ class TestPositions(unittest.TestCase):
                     self.assertLessEqual(position[1] + eh, y + h)
 
 
+class TestRoundedScale(unittest.TestCase):
+    def test_next_round_scale(self):
+        for scale, expected in (
+            (23847, 25000),
+            (25001, 30000),
+            (51000, 75000),
+            (76000, 100000),
+            (812, 1000),
+            (1.2, 1.5),
+            (12345678, 15000000),
+        ):
+            with self.subTest(scale=scale):
+                self.assertAlmostEqual(geometry.rounded_scale(scale), expected)
+
+    def test_round_scale_is_kept(self):
+        """A round scale stays the same, also with a tiny floating point error."""
+        for scale in (1000, 25000, 100000, 25000.0001, 99999.9999):
+            with self.subTest(scale=scale):
+                self.assertAlmostEqual(geometry.rounded_scale(scale), round(scale))
+
+    def test_never_cuts_nor_shrinks_too_much(self):
+        for exponent in range(0, 900):
+            scale = 10 ** (exponent / 100)
+            ratio = geometry.rounded_scale(scale) / scale
+            self.assertGreaterEqual(ratio, 1 - 1e-6)
+            self.assertLessEqual(ratio, 1.5 + 1e-3)
+
+    def test_unusable_scale(self):
+        self.assertEqual(geometry.rounded_scale(0), 0)
+        self.assertEqual(geometry.rounded_scale(float("inf")), float("inf"))
+
+
 if __name__ == "__main__":
     unittest.main()

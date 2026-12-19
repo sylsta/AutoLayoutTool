@@ -36,6 +36,8 @@ Voir [Créer une mise en page](usage/create.md) et [Emprise de couches](usage/la
   flèche du nord.
 - Coin de la carte de chaque élément, titre de la légende, marge, nom de la mise en page et format de
   page réglables dans les [réglages](usage/settings.md).
+- Échelle arrondie (1:25 000, 1:50 000…) et légende limitée à ce que montre la carte ; les deux sont
+  désactivables.
 - QGIS 3.0 à 4.99, interface en anglais, arabe, chinois, espagnol, français, grec, italien, portugais
   et russe.
 

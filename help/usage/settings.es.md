@@ -15,6 +15,8 @@ AutoLayoutTool**, o ++ctrl+"*"++.
 | Margen (mm) | 10 | Espacio mínimo entre el mapa y el borde de la página (de 0 a 200 mm) |
 | Nombre de la composición de impresión | Composición automática | Nombre de las composiciones creadas |
 | Tamaño del composición de impresión | Predeterminado de QGIS | Tamaño de página (A4, A3, Letter…); *Predeterminado de QGIS* usa el tamaño que QGIS da a las nuevas composiciones, indicado entre paréntesis |
+| Escala del mapa redondeada | sí | Redondea la escala al valor superior: 1:25 000, 1:50 000… El mapa conserva su tamaño y muestra un poco más que la zona elegida |
+| Leyenda limitada a lo que muestra el mapa | sí | Oculta los símbolos y las capas que no son visibles en el mapa |
 
 El título de la leyenda y el nombre de la composición por defecto se muestran en el idioma de QGIS.
 Una vez modificados, se conservan tal como se escribieron.

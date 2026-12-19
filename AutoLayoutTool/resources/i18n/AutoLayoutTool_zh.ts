@@ -315,5 +315,25 @@
         <source>Show help icon in toolbar</source>
         <translation>在工具栏中显示帮助图标</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="303"/>
+        <source>Round map scale</source>
+        <translation>地图比例尺取整</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="322"/>
+        <source>Legend limited to what the map shows</source>
+        <translation>图例仅包含地图上显示的内容</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="300"/>
+        <source>For example 1:25000 instead of 1:23847. The map shows a little more than the chosen area.</source>
+        <translation>例如使用 1:25000 而不是 1:23847。地图显示的范围会略大于所选区域。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="319"/>
+        <source>Hide the symbols and layers that are not visible on the map.</source>
+        <translation>隐藏地图上不可见的符号和图层。</translation>
+    </message>
 </context>
 </TS>

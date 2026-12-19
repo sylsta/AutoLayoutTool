@@ -315,5 +315,25 @@
         <source>Show help icon in toolbar</source>
         <translation>Показывать значок справки на панели инструментов</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="303"/>
+        <source>Round map scale</source>
+        <translation>Округлённый масштаб карты</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="322"/>
+        <source>Legend limited to what the map shows</source>
+        <translation>Легенда только с тем, что видно на карте</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="300"/>
+        <source>For example 1:25000 instead of 1:23847. The map shows a little more than the chosen area.</source>
+        <translation>Например, 1:25000 вместо 1:23847. Карта показывает немного больше выбранной области.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="319"/>
+        <source>Hide the symbols and layers that are not visible on the map.</source>
+        <translation>Скрывает символы и слои, которых не видно на карте.</translation>
+    </message>
 </context>
 </TS>

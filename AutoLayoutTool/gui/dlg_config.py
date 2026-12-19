@@ -37,7 +37,7 @@ FORM_CLASS, _ = uic.loadUiType(os.path.join(os.path.dirname(__file__), "dlg_conf
 class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
     """
     Settings window: placement of the legend, scale bar and north arrow, legend title, margin,
-    layout name, page format and toolbar icons.
+    layout name, page format, round scale, legend filter and toolbar icons.
     OK uses the values until QGIS is closed; Save also writes them in the QGIS profile.
     """
 
@@ -90,6 +90,8 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         self.sb_margin_value.editingFinished.connect(self.items_changed)
 
         # Connect checkbox signals
+        self.cb_round_scale.stateChanged.connect(self.items_changed)
+        self.cb_legend_filter.stateChanged.connect(self.items_changed)
         self.cb_show_config_icon.stateChanged.connect(self.items_changed)
         self.cb_show_help_icon.stateChanged.connect(self.items_changed)
 
@@ -131,6 +133,8 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
                 "sb_margin_value_value": self.sb_margin_value.value(),
                 "le_layout_name_value": self.le_layout_name.text(),
                 "cbb_page_format_value": self.page_size_name(),
+                "cb_round_scale_value": self.cb_round_scale.isChecked(),
+                "cb_legend_filter_value": self.cb_legend_filter.isChecked(),
             },
             # UI_OPTIONS section for interface preferences
             "UI_OPTIONS": {
@@ -201,6 +205,8 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         self.sb_margin_value.setValue(int(file_values["sb_margin_value_value"]))
         self.le_layout_name.setText(file_values["le_layout_name_value"])
         self.set_page_format(file_values.get("cbb_page_format_value", ""))
+        self.cb_round_scale.setChecked(settings.to_bool(file_values.get("cb_round_scale_value"), True))
+        self.cb_legend_filter.setChecked(settings.to_bool(file_values.get("cb_legend_filter_value"), True))
 
         # Checkbox states from UI_OPTIONS section
         ui_values = values["UI_OPTIONS"]

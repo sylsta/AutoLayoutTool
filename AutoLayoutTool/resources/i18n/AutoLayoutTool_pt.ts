@@ -315,5 +315,25 @@
         <source>Show help icon in toolbar</source>
         <translation>Mostrar o ícone de ajuda na barra de ferramentas</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="303"/>
+        <source>Round map scale</source>
+        <translation>Escala do mapa arredondada</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="322"/>
+        <source>Legend limited to what the map shows</source>
+        <translation>Legenda limitada ao que o mapa mostra</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="300"/>
+        <source>For example 1:25000 instead of 1:23847. The map shows a little more than the chosen area.</source>
+        <translation>Por exemplo, 1:25000 em vez de 1:23847. O mapa mostra um pouco mais do que a área escolhida.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="319"/>
+        <source>Hide the symbols and layers that are not visible on the map.</source>
+        <translation>Oculta os símbolos e as camadas que não são visíveis no mapa.</translation>
+    </message>
 </context>
 </TS>

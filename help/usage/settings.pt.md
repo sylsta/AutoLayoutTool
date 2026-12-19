@@ -15,6 +15,8 @@ ou ++ctrl+"*"++.
 | Margem (mm) | 10 | Espaço mínimo entre o mapa e a borda da página (de 0 a 200 mm) |
 | Nome do layout | Layout automático | Nome dos layouts criados |
 | Tamanho do layout | Padrão do QGIS | Tamanho da página (A4, A3, Letter…); *Padrão do QGIS* usa o tamanho que o QGIS dá aos novos layouts, indicado entre parênteses |
+| Escala do mapa arredondada | sim | Arredonda a escala para o valor superior: 1:25 000, 1:50 000… O mapa mantém o seu tamanho e mostra um pouco mais do que a área escolhida |
+| Legenda limitada ao que o mapa mostra | sim | Oculta os símbolos e as camadas que não são visíveis no mapa |
 
 O título da legenda e o nome do layout padrão são exibidos no idioma do QGIS. Depois de alterados,
 são mantidos como foram digitados.

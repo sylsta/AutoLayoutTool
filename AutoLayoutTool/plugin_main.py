@@ -513,12 +513,19 @@ class AutoLayoutTool:
         # Add map
         self.log("Adding map")
         my_map, map_x, map_y, map_width, map_height = layout_builder.add_map(
-            layout, extent, page_width, page_height, map_size[0], map_size[1]
+            layout, extent, page_width, page_height, map_size[0], map_size[1], self.round_scale
         )
         if self.legend_placement != geometry.NO_PLACEMENT:
             self.log(self.tr("Adding legend"))
             layout_builder.add_legend(
-                layout, map_x, map_y, map_width, map_height, self.legend_title, self.legend_placement
+                layout,
+                map_x,
+                map_y,
+                map_width,
+                map_height,
+                self.legend_title,
+                self.legend_placement,
+                my_map if self.legend_filter else None,
             )
         if self.scalebar_placement != geometry.NO_PLACEMENT:
             self.log(self.tr("Adding scale bar"))
@@ -645,3 +652,6 @@ class AutoLayoutTool:
         self.layout_name = file_values["le_layout_name_value"]
         # page size registry name; empty string means QGIS default page size
         self.page_size = file_values.get("cbb_page_format_value", "")
+        # round map scale, legend limited to what the map shows
+        self.round_scale = settings.to_bool(file_values.get("cb_round_scale_value"), True)
+        self.legend_filter = settings.to_bool(file_values.get("cb_legend_filter_value"), True)

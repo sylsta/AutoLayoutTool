@@ -6,6 +6,13 @@ Before tagging a release, replace `Unreleased` by the date in the title of its s
 
 <!-- the documentation (help/changelog.*.md) includes this file between the two markers -->
 <!-- --8<-- [start:changelog] -->
+## 2.7.0 - Unreleased
+
+Added:
+
+- Round map scale (1:25 000 instead of 1:23 847), can be turned off in the settings
+- Legend limited to what the map shows, can be turned off in the settings
+
 ## 2.6.0 - Unreleased
 
 Added:

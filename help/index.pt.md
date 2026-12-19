@@ -36,6 +36,8 @@ Veja [Criar um layout](usage/create.md) e [Extensão das camadas](usage/layers.m
   norte.
 - Canto do mapa de cada elemento, título da legenda, margem, nome do layout e tamanho da página
   ajustáveis nas [configurações](usage/settings.md).
+- Escala arredondada (1:25 000, 1:50 000…) e legenda limitada ao que o mapa mostra; as duas opções podem
+  ser desativadas.
 - QGIS 3.0 a 4.99, interface em árabe, chinês, espanhol, francês, grego, inglês, italiano, português e
   russo.
 

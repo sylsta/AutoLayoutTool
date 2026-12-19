@@ -36,6 +36,8 @@ Vedi [Creare un layout](usage/create.md) e [Estensione dei layer](usage/layers.m
   nord.
 - Angolo della mappa di ogni elemento, titolo della legenda, margine, nome del layout e formato della
   pagina regolabili nelle [impostazioni](usage/settings.md).
+- Scala arrotondata (1:25 000, 1:50 000…) e legenda limitata a ciò che mostra la mappa; entrambe le opzioni
+  si possono disattivare.
 - QGIS da 3.0 a 4.99, interfaccia in arabo, cinese, francese, greco, inglese, italiano, portoghese, russo e
   spagnolo.
 

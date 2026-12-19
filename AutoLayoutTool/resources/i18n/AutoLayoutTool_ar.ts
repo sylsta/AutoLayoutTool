@@ -315,5 +315,25 @@
         <source>Show help icon in toolbar</source>
         <translation>إظهار أيقونة المساعدة في شريط الأدوات</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="303"/>
+        <source>Round map scale</source>
+        <translation>مقياس خريطة مُقرَّب</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="322"/>
+        <source>Legend limited to what the map shows</source>
+        <translation>مفتاح الخريطة مقتصر على ما تعرضه الخريطة</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="300"/>
+        <source>For example 1:25000 instead of 1:23847. The map shows a little more than the chosen area.</source>
+        <translation>مثلًا 1:25000 بدلًا من 1:23847. تعرض الخريطة مساحة أكبر قليلًا من المنطقة المختارة.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="319"/>
+        <source>Hide the symbols and layers that are not visible on the map.</source>
+        <translation>إخفاء الرموز والطبقات غير المرئية على الخريطة.</translation>
+    </message>
 </context>
 </TS>

@@ -15,6 +15,8 @@ oppure ++ctrl+"*"++.
 | Margine (mm) | 10 | Spazio minimo tra la mappa e il bordo della pagina (da 0 a 200 mm) |
 | Nome del layout | Layout automatico | Nome dei layout creati |
 | Dimensione del layout | Predefinito di QGIS | Formato della pagina (A4, A3, Letter…); *Predefinito di QGIS* usa il formato che QGIS assegna ai nuovi layout, indicato tra parentesi |
+| Scala della mappa arrotondata | sì | Arrotonda la scala al valore superiore: 1:25 000, 1:50 000… La mappa mantiene le sue dimensioni e mostra un po' più dell'area scelta |
+| Legenda limitata a ciò che mostra la mappa | sì | Nasconde i simboli e i layer non visibili sulla mappa |
 
 Il titolo della legenda e il nome del layout predefiniti sono mostrati nella lingua di QGIS. Una
 volta modificati, vengono mantenuti così come sono stati scritti.

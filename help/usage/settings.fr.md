@@ -15,6 +15,8 @@ d'outils, **Extensions → AutoLayoutTool → Configuration personnalisée de Au
 | Marge (mm) | 10 | Espace minimal entre la carte et le bord de la page (0 à 200 mm) |
 | Nom de la mise en page | Mise en page automatique | Nom des mises en page créées |
 | Taille de la mise en page | Format par défaut de QGIS | Format de page (A4, A3, Letter…) ; *Format par défaut de QGIS* utilise le format que QGIS donne aux nouvelles mises en page, indiqué entre parenthèses |
+| Échelle de la carte arrondie | oui | Arrondit l'échelle à la valeur supérieure : 1:25 000, 1:50 000… La carte garde sa taille et montre un peu plus que la zone choisie |
+| Légende limitée à ce que montre la carte | oui | Masque les symboles et les couches qui ne sont pas visibles sur la carte |
 
 Le titre de légende et le nom de mise en page par défaut s'affichent dans la langue de QGIS. Une fois
 modifiés, ils sont conservés tels quels.

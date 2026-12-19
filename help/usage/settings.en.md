@@ -14,6 +14,8 @@ AutoLayoutTool custom configuration**, or ++ctrl+"*"++.
 | Margin (mm) | 10 | Minimum space between the map and the edge of the page (0 to 200 mm) |
 | Layout name | Automatic Layout | Name of the created layouts |
 | Layout size | QGIS default | Page size (A4, A3, Letter…); *QGIS default* uses the size QGIS gives to new layouts, shown in brackets |
+| Round map scale | yes | Rounds the scale up to 1:25 000, 1:50 000… The map keeps its size and shows a little more than the chosen area |
+| Legend limited to what the map shows | yes | Hides the symbols and layers that are not visible on the map |
 
 The default legend title and layout name are shown in the QGIS language. Once changed, they are
 kept as typed.

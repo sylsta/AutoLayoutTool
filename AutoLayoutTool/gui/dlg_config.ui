@@ -8,7 +8,7 @@
     <x>0</x>
     <y>0</y>
     <width>452</width>
-    <height>530</height>
+    <height>590</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -24,7 +24,7 @@
    <property name="geometry">
     <rect>
      <x>180</x>
-     <y>490</y>
+     <y>550</y>
      <width>181</width>
      <height>32</height>
     </rect>
@@ -204,7 +204,7 @@
    <property name="geometry">
     <rect>
      <x>170</x>
-     <y>410</y>
+     <y>470</y>
      <width>221</width>
      <height>34</height>
     </rect>
@@ -246,7 +246,7 @@
    <property name="geometry">
     <rect>
      <x>170</x>
-     <y>450</y>
+     <y>510</y>
      <width>221</width>
      <height>34</height>
     </rect>
@@ -287,11 +287,49 @@
     <locale language="English" country="UnitedStates"/>
    </property>
   </widget>
+  <widget class="QCheckBox" name="cb_round_scale">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>322</y>
+     <width>391</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>For example 1:25000 instead of 1:23847. The map shows a little more than the chosen area.</string>
+   </property>
+   <property name="text">
+    <string>Round map scale</string>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+  </widget>
+  <widget class="QCheckBox" name="cb_legend_filter">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>347</y>
+     <width>391</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="toolTip">
+    <string>Hide the symbols and layers that are not visible on the map.</string>
+   </property>
+   <property name="text">
+    <string>Legend limited to what the map shows</string>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+  </widget>
   <widget class="QLabel" name="label_ui_options">
    <property name="geometry">
     <rect>
      <x>10</x>
-     <y>320</y>
+     <y>380</y>
      <width>431</width>
      <height>25</height>
     </rect>
@@ -310,7 +348,7 @@
    <property name="geometry">
     <rect>
      <x>50</x>
-     <y>350</y>
+     <y>410</y>
      <width>341</width>
      <height>20</height>
     </rect>
@@ -326,7 +364,7 @@
    <property name="geometry">
     <rect>
      <x>50</x>
-     <y>375</y>
+     <y>435</y>
      <width>341</width>
      <height>20</height>
     </rect>

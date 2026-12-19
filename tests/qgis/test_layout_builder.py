@@ -93,6 +93,24 @@ class TestLayoutBuilder(unittest.TestCase):
         self.assertAlmostEqual(x, (page_width - width) / 2)
         self.assertGreaterEqual(min(x, y), 10 - 1e-6)
 
+    def test_round_scale(self):
+        """Round scale: same size on the page, the whole extent is still visible."""
+        for crs, extent in (
+            ("EPSG:4326", self.extent),
+            ("EPSG:2154", QgsRectangle(700000, 6600000, 712345, 6607000)),
+        ):
+            with self.subTest(crs=crs):
+                self.project.setCrs(QgsCoordinateReferenceSystem(crs))
+                page_width, page_height, _ = layout_builder.set_page_orientation(self.layout, True, "A4")
+                size = geometry.fit_map_size(extent.width(), extent.height(), page_width, page_height, 10)
+                my_map, _, _, width, height = layout_builder.add_map(
+                    self.layout, extent, page_width, page_height, size[0], size[1], round_scale=True
+                )
+                self.assertAlmostEqual(my_map.scale() / geometry.rounded_scale(my_map.scale()), 1, places=5)
+                self.assertAlmostEqual(width, size[0], places=3)
+                self.assertAlmostEqual(height, size[1], places=3)
+                self.assertTrue(my_map.extent().contains(extent))
+
     def test_scalebar_is_valid(self):
         _, _, _, (my_map, x, y, width, height) = self.build_map()
         scalebar = layout_builder.add_scalebar(self.layout, my_map, x, y, width, height, geometry.BOTTOM_LEFT)
@@ -105,6 +123,16 @@ class TestLayoutBuilder(unittest.TestCase):
         position = legend.positionWithUnits()
         self.assertAlmostEqual(position.x(), x + width, places=3)
         self.assertAlmostEqual(position.y(), y + height, places=3)
+
+    def test_legend_filter(self):
+        """The legend is only linked to the map and filtered when asked."""
+        _, _, _, (my_map, x, y, width, height) = self.build_map()
+        corner = geometry.BOTTOM_LEFT
+        legend = layout_builder.add_legend(self.layout, x, y, width, height, "Legend", corner, my_map)
+        self.assertTrue(legend.legendFilterByMapEnabled())
+        self.assertIsNotNone(legend.linkedMap())
+        legend = layout_builder.add_legend(self.layout, x, y, width, height, "Legend", corner)
+        self.assertFalse(legend.legendFilterByMapEnabled())
 
     def test_north_arrow(self):
         from AutoLayoutTool.__about__ import DIR_PLUGIN_ROOT

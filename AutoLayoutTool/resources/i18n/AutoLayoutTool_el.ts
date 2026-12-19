@@ -315,5 +315,25 @@
         <source>Show help icon in toolbar</source>
         <translation>Εμφάνιση εικονιδίου βοήθειας στη γραμμή εργαλείων</translation>
     </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="303"/>
+        <source>Round map scale</source>
+        <translation>Στρογγυλοποιημένη κλίμακα χάρτη</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="322"/>
+        <source>Legend limited to what the map shows</source>
+        <translation>Υπόμνημα μόνο με όσα δείχνει ο χάρτης</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="300"/>
+        <source>For example 1:25000 instead of 1:23847. The map shows a little more than the chosen area.</source>
+        <translation>Για παράδειγμα 1:25000 αντί για 1:23847. Ο χάρτης δείχνει λίγο περισσότερο από την επιλεγμένη περιοχή.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dlg_config.ui" line="319"/>
+        <source>Hide the symbols and layers that are not visible on the map.</source>
+        <translation>Κρύβει τα σύμβολα και τα επίπεδα που δεν είναι ορατά στον χάρτη.</translation>
+    </message>
 </context>
 </TS>

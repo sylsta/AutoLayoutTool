@@ -7,6 +7,9 @@ These functions show no message to the user: they return what the caller needs t
 report (see plugin_main.py), so that translations stay in one place.
 """
 
+# standard library
+import math
+
 # PyQGIS
 from qgis.core import (
     QgsLayerTree,
@@ -68,7 +71,23 @@ def set_page_orientation(layout, landscape, page_size_name):
     return page_size.width(), page_size.height(), known
 
 
-def add_map(layout, extent, page_width, page_height, map_width, map_height):
+def round_map_scale(my_map):
+    """
+    Give the map a round scale (1:25 000 instead of 1:23 847), without changing its size on the page:
+    the extent grows around its centre, nothing is cut.
+    :param my_map: QgsLayoutItemMap, with its size and extent already set
+    """
+    target = geometry.rounded_scale(my_map.scale())
+    # setScale() resizes the extent by a ratio. With a geographic CRS, the length of a degree depends
+    # on the latitude, so one call may not give the exact scale: repeat, 2 or 3 times are enough.
+    for _ in range(5):
+        current = my_map.scale()
+        if not math.isfinite(current) or current <= 0 or abs(current / target - 1) < 1e-7:
+            break
+        my_map.setScale(target)
+
+
+def add_map(layout, extent, page_width, page_height, map_width, map_height, round_scale=False):
     """
     Add the map to the layout, centred on the page
     :param layout: QgsLayout
@@ -77,6 +96,7 @@ def add_map(layout, extent, page_width, page_height, map_width, map_height):
     :param page_height: float, mm
     :param map_width: float, mm, margins already removed
     :param map_height: float, mm, margins already removed
+    :param round_scale: bool, True to use a round scale, see round_map_scale()
     :return: map item, x and y position, width and height (mm) of the map on the page
     :rtype: QgsLayoutItemMap, float, float, float, float
     """
@@ -87,6 +107,8 @@ def add_map(layout, extent, page_width, page_height, map_width, map_height):
     my_map.attemptResize(QgsLayoutSize(map_width, map_height, LAYOUT_MM))
     # setExtent() keeps the width and recomputes the height from the extent proportions
     my_map.setExtent(extent)
+    if round_scale:
+        round_map_scale(my_map)
     my_map.refresh()
     real_width = my_map.rect().size().width()
     real_height = my_map.rect().size().height()
@@ -120,7 +142,7 @@ def fill_legend_group(target, source):
             target.addLayer(node.layer())
 
 
-def add_legend(layout, map_x, map_y, map_width, map_height, title, placement):
+def add_legend(layout, map_x, map_y, map_width, map_height, title, placement, filter_map=None):
     """
     Add the legend to the layout, in a corner of the map
     :param layout: QgsLayout
@@ -130,6 +152,7 @@ def add_legend(layout, map_x, map_y, map_width, map_height, title, placement):
     :param map_height: float, mm
     :param title: str
     :param placement: int, 0 top left, 1 top right, 2 bottom left, 3 bottom right
+    :param filter_map: QgsLayoutItemMap or None, only show the symbols visible on this map
     :return: QgsLayoutItemLegend
     """
     legend = QgsLayoutItemLegend(layout)
@@ -139,6 +162,11 @@ def add_legend(layout, map_x, map_y, map_width, map_height, title, placement):
     group = legend.model().rootGroup()
     group.clear()
     fill_legend_group(group, QgsProject.instance().layerTreeRoot())
+    if filter_map is not None:
+        # Option "Only show items inside linked maps" of QGIS. The filter is applied when the legend is
+        # drawn, and QGIS then adapts the size of the legend to what is left.
+        legend.setLinkedMap(filter_map)
+        legend.setLegendFilterByMapEnabled(True)
     layout.addItem(legend)
     legend.adjustBoxSize()
     legend.setFrameEnabled(True)
