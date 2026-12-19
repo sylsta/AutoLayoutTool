@@ -7,6 +7,8 @@ Usage from the repo root folder:
     python -m pytest tests/unit
 """
 
+import os
+import re
 import unittest
 from pathlib import Path
 
@@ -38,11 +40,15 @@ class TestPluginMetadata(unittest.TestCase):
         self.assertTrue(Path(__about__.__icon_path__).is_file(), __about__.__icon_path__)
 
     def test_version_semver(self):
-        """Version is made of 3 numbers (2.5 is the last one with 2 numbers)."""
-        if __about__.__version__ != "2.5":
-            self.assertEqual(len(__about__.__version_info__), 3)
-        for part in __about__.__version_info__:
-            self.assertIsInstance(part, int)
+        """Released version: 3 numbers (2.5 is the last one with 2 numbers); branch dev: X.Y.dev."""
+        self.assertRegex(__about__.__version__, r"^(2\.5|\d+\.\d+\.\d+|\d+\.\d+\.dev)$")
+
+    @unittest.skipUnless(os.environ.get("CI_COMMIT_TAG"), "only in the pipeline of a tag")
+    def test_version_is_the_tag(self):
+        """A tag is never released with another version, such as X.Y.dev, in metadata.txt."""
+        tag = os.environ["CI_COMMIT_TAG"]
+        if re.match(r"^\d+\.\d+\.\d+$", tag):
+            self.assertEqual(__about__.__version__, tag)
 
     def test_qgis_versions(self):
         """The supported QGIS versions are 3.0 to 4.99."""

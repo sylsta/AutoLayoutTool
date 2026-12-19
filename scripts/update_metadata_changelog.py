@@ -11,7 +11,8 @@ in setup.cfg) and this script writes it instead, before a release:
 
 The unit tests run the check: CI fails when CHANGELOG.md was changed without
 updating metadata.txt, or when the version of metadata.txt is not the last one
-of CHANGELOG.md.
+of CHANGELOG.md. A development version (X.Y.dev, branch dev) is not in
+CHANGELOG.md yet: only the changelog is checked.
 """
 
 import argparse
@@ -90,10 +91,10 @@ def main() -> int:
     if not releases:
         print("No '## X.Y.Z - YYYY-MM-DD' section in CHANGELOG.md", file=sys.stderr)
         return 1
-    if metadata_version(metadata) != releases[0][0]:
+    version = metadata_version(metadata)
+    if not version.endswith(".dev") and version != releases[0][0]:
         print(
-            f"version={metadata_version(metadata)} in metadata.txt, but the last release of "
-            f"CHANGELOG.md is {releases[0][0]}",
+            f"version={version} in metadata.txt, but the last release of CHANGELOG.md is {releases[0][0]}",
             file=sys.stderr,
         )
         return 1

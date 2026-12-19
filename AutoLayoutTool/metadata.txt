@@ -3,7 +3,7 @@ name=AutoLayoutTool
 qgisMinimumVersion=3.00
 qgisMaximumVersion=4.99
 description=One-click print layout creator
-version=2.5
+version=2.7.dev
 author=Sylvain Théry - CNRS - UMR 5281 ART-Dev
 email=sylvain.thery@cnrs.fr
 

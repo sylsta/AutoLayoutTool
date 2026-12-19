@@ -25,6 +25,10 @@ attend qu'on ait testé le zip (étape 5).
   ici.
 - `dev` : la version suivante. La CI la teste et la recopie sur GitHub, mais ne publie rien.
 
+Sur `dev`, la version de `metadata.txt` est `X.Y.dev` (par exemple `2.7.dev`), pour reconnaître dans QGIS
+une version en développement. Elle devient `X.Y.0` à l'étape 1, au moment de publier : un test bloque
+la publication si le tag et la version de `metadata.txt` diffèrent.
+
 Sur GitLab, les deux branches doivent être protégées (*Settings → Repository → Protected branches*) :
 `GITHUB_TOKEN` n'est transmis qu'aux branches protégées. Les autres branches ne sont pas recopiées.
 
@@ -46,9 +50,12 @@ git merge main
 git push
 ```
 
-Si `git merge` signale un conflit dans `CHANGELOG.md` (titre daté sur `main`, nouvelle section sur
-`dev`) : garder la section de la version suivante et le titre daté, puis `git add CHANGELOG.md` et
-`git commit` avant le `git push`.
+Après une publication, `git merge` signale deux conflits :
+
+- `CHANGELOG.md` : garder la section de la version suivante et le titre daté ;
+- `AutoLayoutTool/metadata.txt` : garder `version=X.Y.dev` et le nouveau `changelog`.
+
+Puis `git add -A`, `git commit` et `git push`.
 
 Quand la version de `main` est publiée et que la suivante est prête :
 
@@ -59,7 +66,8 @@ git merge dev
 git push
 ```
 
-puis suivre la procédure à partir de l'étape 1. **Ne pas fusionner `dev` dans `main` avant la
+passer aussitôt `dev` à la version suivante (`version=X.Y.dev`), puis suivre la procédure sur `main` à
+partir de l'étape 1. **Ne pas fusionner `dev` dans `main` avant la
 publication de la version de `main`** : les nouveautés partiraient avec elle.
 
 ## Mise en place initiale (une seule fois)

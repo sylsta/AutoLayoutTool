@@ -20,6 +20,10 @@ class TestCitation(unittest.TestCase):
         self.cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
         metadata = (ROOT / "AutoLayoutTool" / "metadata.txt").read_text(encoding="utf-8")
         self.version = re.search(r"^version=(.+?)\s*$", metadata, re.M).group(1)
+        if self.version.endswith(".dev"):
+            # Branch dev: the version to cite is still the last released one
+            changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+            self.version = re.search(r"^## (\S+) - \d{4}-\d{2}-\d{2}\s*$", changelog, re.M).group(1)
 
     def test_version_matches_metadata(self):
         self.assertEqual(
