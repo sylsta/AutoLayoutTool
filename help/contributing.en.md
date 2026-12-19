@@ -59,7 +59,7 @@ run by [pre-commit](https://pre-commit.com/) on every commit:
 make lint
 ```
 
-- Supported versions: QGIS 3.22 (Qt5, Python 3.8) to 4.99 (Qt6). Check the QGIS API in its source code.
+- Supported versions: QGIS 3.0 (Qt5, Python 3.6) to 4.99 (Qt6). Check the QGIS API in its source code.
 - Keep Qt5 and Qt6 compatibility: add the constants that differ to
   `toolbelt/qgis_compat.py`, which tries the Qt6 scoped enum (or the current QGIS enum) first, then
   falls back to the former one.
@@ -73,7 +73,7 @@ make test-qgis   # tests that need QGIS, from a QGIS Python environment
 ```
 
 The GitLab CI runs the unit tests, and the QGIS tests in the `qgis/qgis` Docker images of the oldest
-supported version (3.22) and of the latest one.
+supported version (3.0) and of the latest one.
 
 ## Translations
 

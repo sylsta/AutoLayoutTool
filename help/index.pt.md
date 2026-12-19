@@ -36,7 +36,7 @@ Veja [Criar um layout](usage/create.md) e [Extensão das camadas](usage/layers.m
   norte.
 - Canto do mapa de cada elemento, título da legenda, margem, nome do layout e tamanho da página
   ajustáveis nas [configurações](usage/settings.md).
-- QGIS 3.22 a 4.99, interface em árabe, chinês, espanhol, francês, grego, inglês, italiano, português e
+- QGIS 3.0 a 4.99, interface em árabe, chinês, espanhol, francês, grego, inglês, italiano, português e
   russo.
 
 ## Como citar

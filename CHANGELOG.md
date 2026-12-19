@@ -27,7 +27,6 @@ Fixed:
 
 Changed:
 
-- QGIS 3.22 or later is required
 - Greek translation now loaded by QGIS (`el` instead of `gr`)
 - Licence declared as GPL-3.0-or-later everywhere
 

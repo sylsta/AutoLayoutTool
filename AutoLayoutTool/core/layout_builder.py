@@ -12,7 +12,6 @@ from qgis.core import (
     QgsLayerTree,
     QgsLayoutItemLegend,
     QgsLayoutItemMap,
-    QgsLayoutItemPage,
     QgsLayoutItemPicture,
     QgsLayoutItemScaleBar,
     QgsLayoutPoint,
@@ -23,7 +22,15 @@ from qgis.core import (
 from qgis.PyQt.QtGui import QColor
 
 # project
-from ..toolbelt.qgis_compat import LAYOUT_MM, REF_LOWER_LEFT, REF_LOWER_RIGHT, REF_UPPER_LEFT, REF_UPPER_RIGHT
+from ..toolbelt.qgis_compat import (
+    LAYOUT_MM,
+    PAGE_LANDSCAPE,
+    PAGE_PORTRAIT,
+    REF_LOWER_LEFT,
+    REF_LOWER_RIGHT,
+    REF_UPPER_LEFT,
+    REF_UPPER_RIGHT,
+)
 from . import geometry
 
 # Reference point of the legend for each corner: the legend is anchored by this corner
@@ -44,7 +51,7 @@ def set_page_orientation(layout, landscape, page_size_name):
     :return: page width, page height (mm), and False if page_size_name is unknown (default size used)
     :rtype: float, float, bool
     """
-    orientation = QgsLayoutItemPage.Orientation.Landscape if landscape else QgsLayoutItemPage.Orientation.Portrait
+    orientation = PAGE_LANDSCAPE if landscape else PAGE_PORTRAIT
     page = layout.pageCollection().page(0)
     # Empty page size = keep the size QGIS gives to new layouts (initializeDefaults())
     use_default = not page_size_name

@@ -2,8 +2,8 @@
 # https://docs.astral.sh/ruff/
 
 line-length = 120
-# QGIS 3.22, the oldest supported version, runs with Python 3.8 on Ubuntu 20.04
-target-version = "py38"
+# The oldest supported version, QGIS 3.0, runs with Python 3.6: "py37" is the lowest value of ruff
+target-version = "py37"
 
 [lint]
 # pycodestyle errors and warnings, pyflakes, isort

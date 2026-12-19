@@ -8,7 +8,7 @@
  PyQt6 only accepts scoped enums (Qt.AlignmentFlag.AlignCenter), PyQt5 also
  accepts (and older versions only accept) unscoped ones (Qt.AlignCenter).
  QGIS 3.30 moved many enums to the Qgis class (Qgis.LayoutUnit...): the former
- names are still needed for QGIS 3.22 to 3.28. Each constant is resolved once
+ names are still needed for QGIS 3.0 to 3.28. Each constant is resolved once
  here, so the rest of the plugin has a single code path.
                              -------------------
         copyright            : (c) 2021-2026 by Sylvain Théry
@@ -26,7 +26,7 @@
 """
 
 from qgis import core as qgis_core  # former enums, only read if the new ones do not exist
-from qgis.core import Qgis, QgsLayoutItem
+from qgis.core import Qgis, QgsLayoutItem, QgsLayoutItemPage
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QMovie
 from qgis.PyQt.QtWidgets import QDialogButtonBox, QMessageBox, QSizePolicy
@@ -79,6 +79,10 @@ MSGBOX_CANCEL = _first(lambda: QMessageBox.StandardButton.Cancel, lambda: QMessa
 LAYOUT_MM = _first(lambda: Qgis.LayoutUnit.Millimeters, lambda: qgis_core.QgsUnitTypes.LayoutMillimeters)
 DISTANCE_M = _first(lambda: Qgis.DistanceUnit.Meters, lambda: qgis_core.QgsUnitTypes.DistanceMeters)
 POLYGON_GEOMETRY = _first(lambda: Qgis.GeometryType.Polygon, lambda: qgis_core.QgsWkbTypes.PolygonGeometry)
+
+# Page orientation (the scoped name needs PyQt 5.11, more recent than the first QGIS 3 versions)
+PAGE_LANDSCAPE = _first(lambda: QgsLayoutItemPage.Orientation.Landscape, lambda: QgsLayoutItemPage.Landscape)
+PAGE_PORTRAIT = _first(lambda: QgsLayoutItemPage.Orientation.Portrait, lambda: QgsLayoutItemPage.Portrait)
 
 # Layout item reference points (used to anchor the legend by one of its corners)
 REF_UPPER_LEFT = _first(lambda: QgsLayoutItem.ReferencePoint.UpperLeft, lambda: QgsLayoutItem.UpperLeft)

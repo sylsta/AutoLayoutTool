@@ -4,7 +4,7 @@
 [![Pipeline](https://img.shields.io/gitlab/pipeline-status/sthery%2FAutoLayoutTool?gitlab_url=https%3A%2F%2Fgitlab.huma-num.fr&branch=main&logo=gitlab&label=pipeline)](https://gitlab.huma-num.fr/sthery/AutoLayoutTool/-/pipelines?ref=main)
 [![Documentation](https://img.shields.io/readthedocs/autolayouttool?label=docs&logo=readthedocs&logoColor=white)](https://autolayouttool.readthedocs.io/)
 [![QGIS.org](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.latest_version&label=QGIS.org%20version&color=4c1&logo=qgis&logoColor=white)](https://plugins.qgis.org/plugins/AutoLayoutTool/)
-[![QGIS 3.22 to 4.99](https://img.shields.io/badge/QGIS-3.22%20%E2%86%92%204.99-589632?logo=qgis&logoColor=white)](https://qgis.org/)
+[![QGIS 3.0 to 4.99](https://img.shields.io/badge/QGIS-3.0%20%E2%86%92%204.99-589632?logo=qgis&logoColor=white)](https://qgis.org/)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![Code style: pre-commit](https://img.shields.io/badge/code%20style-pre--commit-FAB040?logo=pre-commit&logoColor=white)](.pre-commit-config.yaml)
 [![Downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fplugins.qgis.org%2Fplugins%2FAutoLayoutTool%2Fjson&query=%24.downloads&label=Downloads&color=4c1)](https://plugins.qgis.org/plugins/AutoLayoutTool/#plugin-versions)

@@ -36,7 +36,7 @@ Véase [Crear una composición](usage/create.md) y [Extensión de capas](usage/l
   flecha norte.
 - Esquina del mapa de cada elemento, título de la leyenda, margen, nombre de la composición y tamaño de
   página ajustables en la [configuración](usage/settings.md).
-- QGIS 3.22 a 4.99, interfaz en árabe, chino, español, francés, griego, inglés, italiano, portugués y
+- QGIS 3.0 a 4.99, interfaz en árabe, chino, español, francés, griego, inglés, italiano, portugués y
   ruso.
 
 ## Cómo citar

@@ -303,10 +303,13 @@ class AutoLayoutTool:
 
         # Same documentation in the QGIS menu Help > Plugins,
         # with the plugin icon (metadata.txt), like the other entries of this menu
-        self.help_menu_action = QAction(QIcon(str(__icon_path__)), __title__, self.iface.mainWindow())
-        self.help_menu_action.triggered.connect(self.online_help)
-        self.help_menu_action.setStatusTip(text)
-        self.iface.pluginHelpMenu().addAction(self.help_menu_action)
+        self.help_menu_action = None
+        # This menu does not exist in the oldest QGIS 3 versions
+        if hasattr(self.iface, "pluginHelpMenu"):
+            self.help_menu_action = QAction(QIcon(str(__icon_path__)), __title__, self.iface.mainWindow())
+            self.help_menu_action.triggered.connect(self.online_help)
+            self.help_menu_action.setStatusTip(text)
+            self.iface.pluginHelpMenu().addAction(self.help_menu_action)
 
         # Load toolbar visibility preferences
         self.load_toolbar_visibility_preferences()

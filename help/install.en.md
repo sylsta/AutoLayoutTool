@@ -16,7 +16,7 @@ Your [settings](usage/settings.md) are kept in your QGIS profile: they survive t
 
 ## Requirements
 
-QGIS 3.22 to 4.99. The plugin needs no other software.
+QGIS 3.0 to 4.99. The plugin needs no other software.
 
 ## Install from a zip file
 

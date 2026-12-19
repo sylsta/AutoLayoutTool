@@ -5,7 +5,7 @@ Released changes are in [CHANGELOG.md](CHANGELOG.md). Suggestions are welcome on
 
 ## Next release: 2.6.0
 
-- Check the plugin by hand in QGIS 3.22 and in the latest QGIS 4
+- Check the plugin by hand in QGIS 3.0 and in the latest QGIS 4
 - Publish it on plugins.qgis.org
 
 ## Later

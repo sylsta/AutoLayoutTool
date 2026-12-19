@@ -36,7 +36,7 @@ Vedi [Creare un layout](usage/create.md) e [Estensione dei layer](usage/layers.m
   nord.
 - Angolo della mappa di ogni elemento, titolo della legenda, margine, nome del layout e formato della
   pagina regolabili nelle [impostazioni](usage/settings.md).
-- QGIS da 3.22 a 4.99, interfaccia in arabo, cinese, francese, greco, inglese, italiano, portoghese, russo e
+- QGIS da 3.0 a 4.99, interfaccia in arabo, cinese, francese, greco, inglese, italiano, portoghese, russo e
   spagnolo.
 
 ## Come citare
