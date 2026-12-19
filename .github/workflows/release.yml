@@ -8,7 +8,7 @@
 # The job publish uses the environment "plugins.qgis.org" (Settings >
 # Environments), which holds the secrets OSGEO_USER_NAME and
 # OSGEO_USER_PASSWORD; with a required reviewer, it waits for an approval.
-# See PUBLISH.md.
+# See PUBLISHING.md.
 name: Release on plugins.qgis.org
 
 on:

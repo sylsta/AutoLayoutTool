@@ -82,7 +82,7 @@ def main(argv=None) -> int:
     if not username or not password:
         print(
             "OSGEO_USER_NAME and OSGEO_USER_PASSWORD are empty. On GitHub, they are secrets of the "
-            "environment plugins.qgis.org (Settings > Environments): see PUBLISH.md.",
+            "environment plugins.qgis.org (Settings > Environments): see PUBLISHING.md.",
             file=sys.stderr,
         )
         return 2

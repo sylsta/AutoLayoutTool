@@ -1,5 +1,5 @@
 # Citation metadata (https://citation-file-format.github.io/)
-# At each release, update "version" and "date-released" (see PUBLISH.md):
+# At each release, update "version" and "date-released" (see PUBLISHING.md):
 # tests/unit/test_citation.py checks them against metadata.txt and CHANGELOG.md.
 cff-version: 1.2.0
 message: "If you use AutoLayoutTool, please cite it using these metadata."

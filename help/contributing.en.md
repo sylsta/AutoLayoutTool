@@ -127,7 +127,7 @@ MkDocs is pinned below version 2, which does not work with Material.
    (`package` job) and creates the GitLab release of the tag (`release:gitlab` job). Once lint, unit
    tests and package have passed, the `sync_tag_with_github` job copies the tag to the GitHub mirror,
    where the `Release on plugins.qgis.org` workflow creates the GitHub release and publishes the
-   plugin (the runners of Huma-Num cannot reach plugins.qgis.org). Details in `PUBLISH.md`.
+   plugin (the runners of Huma-Num cannot reach plugins.qgis.org). Details in `PUBLISHING.md`.
 
 Locally: `make zip` builds a zip from the working tree, `make package` builds it with qgis-plugin-ci,
 `make deploy` unzips it into a QGIS plugins folder.

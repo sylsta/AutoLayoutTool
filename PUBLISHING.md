@@ -45,29 +45,27 @@ référence, en gardant tout l'historique ; GitHub devient le miroir.
    git branch -u origin/main main
    ```
 
-3. **Clé SSH de recopie vers GitHub**, propre à ce dépôt (une clé de déploiement GitHub ne sert qu'à
-   un seul dépôt) :
+3. **Jeton de recopie vers GitHub** (`GITHUB_TOKEN`) :
 
-   ```
-   ssh-keygen -t ed25519 -N "" -C "gitlab-ci AutoLayoutTool" -f autolayouttool_mirror
-   ```
-
-   - GitHub, `sylsta/AutoLayoutTool` → *Settings → Deploy keys → Add deploy key* : coller le
-     contenu de `autolayouttool_mirror.pub`, cocher **Allow write access** ;
-   - GitLab → *Settings → CI/CD → Variables* : variable `GITHUB_SSH_KEY`, contenu de
-     `autolayouttool_mirror` (la clé privée entière, lignes `BEGIN` et `END` comprises ; la copier
-     avec `xclip -selection clipboard < autolayouttool_mirror` plutôt que depuis le terminal).
-     *Type* : **Variable** ; *Visibility* : **Visible** (GitLab ne sait pas masquer une valeur de
-     plusieurs lignes) ; **Protect variable** coché ; *Expand variable reference* décoché ;
+   - GitHub, réglages du compte → *Developer settings → Personal access tokens → Fine-grained
+     tokens → Generate new token* : *Repository access* : **Only select repositories**,
+     `sylsta/AutoLayoutTool` ; *Permissions* : **Contents** et **Workflows** en *Read and write*
+     (sans *Workflows*, GitHub refuse un push qui modifie `.github/workflows/`) ;
+   - GitLab → *Settings → CI/CD → Variables* : variable `GITHUB_TOKEN`, valeur du jeton.
+     *Type* : **Variable** ; *Visibility* : **Masked** ; **Protect variable** coché ; *Expand variable
+     reference* décoché ;
    - GitLab → *Settings → Repository → Protected branches* : protéger `main` (*Allowed to merge* et
      *Allowed to push and merge* : *Maintainers*, *Allowed to force push* désactivé). Sans cela, la
-     variable protégée n'est pas transmise et le job échoue (« GITHUB_SSH_KEY is empty ») ;
-   - supprimer ensuite les deux fichiers de la clé.
+     variable protégée n'est pas transmise et le job échoue (« GITHUB_TOKEN is empty ») ;
+   - noter la date d'expiration du jeton : une fois expiré, la recopie échoue (« Authentication
+     failed »). Créer alors un nouveau jeton et remplacer la valeur de la variable.
 
    Pour tester : *Build → Pipelines → Run pipeline* sur `main`. Un nouveau pipeline, pas *Retry* :
    GitLab décide à la création d'un pipeline s'il reçoit les variables protégées, et un job relancé
-   garde la décision d'origine. Le job `sync_with_github` affiche l'empreinte de la clé
-   (`SHA256:…`), la même que celle de la clé de déploiement sur GitHub.
+   garde la décision d'origine.
+
+   Si la recopie se faisait avec l'ancienne clé SSH : une fois le test réussi, supprimer la variable
+   `GITHUB_SSH_KEY` sur GitLab et la clé de déploiement sur GitHub (*Settings → Deploy keys*).
 
 4. **Read the Docs**, branché sur le **miroir GitHub** (Read the Docs ne sait pas se connecter au GitLab
    de Huma-Num ; le miroir est à jour quelques secondes après chaque push sur `main`) :
@@ -95,7 +93,7 @@ Puis faire les réglages de l'étape 0.
 Dans le projet GitLab Huma-Num :
 
 1. *Settings → Repository → Protected tags* : protéger le motif `[0-9]*`. La variable
-   `GITHUB_SSH_KEY` (miroir) est *Protected* : elle n'est transmise qu'aux branches et tags protégés.
+   `GITHUB_TOKEN` (miroir) est *Protected* : elle n'est transmise qu'aux branches et tags protégés.
 
 Sur GitHub, dans `sylsta/AutoLayoutTool` :
 
@@ -131,6 +129,7 @@ Sur GitHub, dans `sylsta/AutoLayoutTool` :
    - ...
    ```
 
+   Rester concis : une ligne courte par changement visible par l'utilisateur.
    Des lignes `Added:`, `Changed:`, `Fixed:`, jamais de titres `###`. Ne pas toucher aux deux balises
    `<!-- --8<-- ... -->` : la documentation en a besoin.
 
@@ -184,7 +183,8 @@ git tag -a X.Y.Z -m "Version X.Y.Z"
 git push origin X.Y.Z
 ```
 
-Le tag s'appelle `X.Y.Z`, **sans `v`** : la CI passe son nom tel quel à qgis-plugin-ci.
+Le tag s'appelle `X.Y.Z`, **sans `v`** : les jobs de publication ne partent que pour un tag de cette
+forme, et la CI passe son nom tel quel à qgis-plugin-ci.
 
 ## 5. Vérifier ce que produit la CI
 

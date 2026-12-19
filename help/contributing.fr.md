@@ -119,7 +119,7 @@ MkDocs est limité aux versions antérieures à la 2, qui ne fonctionne pas avec
 
 ## Publication
 
-La procédure complète est dans `PUBLISH.md` (en français). En résumé :
+La procédure complète est dans `PUBLISHING.md` (en français). En résumé :
 
 1. Renommer la section `## Unreleased` du `CHANGELOG.md` en `## X.Y.Z - AAAA-MM-JJ`, mettre
    `version=X.Y.Z` dans `metadata.txt`, puis lancer `make changelog`.
