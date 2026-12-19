@@ -13,6 +13,7 @@
 [![Documentation](https://img.shields.io/readthedocs/telepilote-fr?label=docs&logo=readthedocs&logoColor=white)](https://telepilote-fr.readthedocs.io/)
 [![Last commit](https://img.shields.io/github/last-commit/sylsta/telepilote_fr/main)](https://github.com/sylsta/telepilote_fr/commits/main)
 
+
 Available in the [official Qgis plug-in repository](https://plugins.qgis.org/plugins/AutoLayoutTool/), it is best installed from the Qgis Desktop interface.
 
 Documentation: <https://autolayouttool.readthedocs.io/>. Source code: [GitLab Huma-Num](https://gitlab.huma-num.fr/sthery/AutoLayoutTool), mirrored to [GitHub](https://github.com/sylsta/AutoLayoutTool).
