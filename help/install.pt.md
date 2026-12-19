@@ -16,7 +16,7 @@ salvas no seu perfil do QGIS: são mantidas após as atualizações.
 
 ## Requisitos
 
-QGIS 3 ou QGIS 4. O complemento não precisa de nenhum outro programa.
+QGIS 3.22 a 4.99. O complemento não precisa de nenhum outro programa.
 
 ## Instalar a partir de um arquivo zip
 

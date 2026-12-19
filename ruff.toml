@@ -2,7 +2,8 @@
 # https://docs.astral.sh/ruff/
 
 line-length = 120
-target-version = "py39"
+# QGIS 3.22, the oldest supported version, runs with Python 3.8 on Ubuntu 20.04
+target-version = "py38"
 
 [lint]
 # pycodestyle errors and warnings, pyflakes, isort

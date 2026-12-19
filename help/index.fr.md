@@ -36,7 +36,7 @@ Voir [Créer une mise en page](usage/create.md) et [Emprise de couches](usage/la
   flèche du nord.
 - Coin de la carte de chaque élément, titre de la légende, marge, nom de la mise en page et format de
   page réglables dans les [réglages](usage/settings.md).
-- QGIS 3 et QGIS 4, interface en anglais, arabe, chinois, espagnol, français, grec, italien, portugais
+- QGIS 3.22 à 4.99, interface en anglais, arabe, chinois, espagnol, français, grec, italien, portugais
   et russe.
 
 ## Citer AutoLayoutTool

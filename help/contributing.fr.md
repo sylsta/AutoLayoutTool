@@ -60,7 +60,9 @@ Le code est vérifié et formaté par [ruff](https://docs.astral.sh/ruff/) (conf
 make lint
 ```
 
-- Garder la compatibilité Qt5 (QGIS 3) et Qt6 (QGIS 4) : ajouter les constantes qui diffèrent dans
+- Versions prises en charge : QGIS 3.22 (Qt5, Python 3.8) à 4.99 (Qt6). Vérifier l'API de QGIS dans ses
+  sources.
+- Garder la compatibilité Qt5 et Qt6 : ajouter les constantes qui diffèrent dans
   `toolbelt/qgis_compat.py`, qui essaie d'abord l'énumération Qt6 (ou l'énumération QGIS actuelle),
   puis l'ancienne.
 - Garder la logique qui n'a pas besoin de QGIS dans `core/geometry.py`, pour pouvoir la tester sans
@@ -73,7 +75,8 @@ make test        # tests unitaires, sans QGIS
 make test-qgis   # tests qui ont besoin de QGIS, depuis un environnement Python de QGIS
 ```
 
-La CI GitLab lance les tests unitaires, et les tests QGIS dans l'image Docker `qgis/qgis`.
+La CI GitLab lance les tests unitaires, et les tests QGIS dans les images
+Docker `qgis/qgis` de la plus ancienne version prise en charge (3.22) et de la dernière.
 
 ## Traductions
 

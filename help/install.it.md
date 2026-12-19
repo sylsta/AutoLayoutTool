@@ -17,7 +17,7 @@ tuo profilo QGIS: restano dopo gli aggiornamenti.
 
 ## Requisiti
 
-QGIS 3 o QGIS 4. Il plugin non ha bisogno di nessun altro programma.
+QGIS da 3.22 a 4.99. Il plugin non ha bisogno di nessun altro programma.
 
 ## Installare da un file zip
 

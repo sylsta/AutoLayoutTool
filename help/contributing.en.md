@@ -59,7 +59,8 @@ run by [pre-commit](https://pre-commit.com/) on every commit:
 make lint
 ```
 
-- Keep Qt5 (QGIS 3) and Qt6 (QGIS 4) compatibility: add the constants that differ to
+- Supported versions: QGIS 3.22 (Qt5, Python 3.8) to 4.99 (Qt6). Check the QGIS API in its source code.
+- Keep Qt5 and Qt6 compatibility: add the constants that differ to
   `toolbelt/qgis_compat.py`, which tries the Qt6 scoped enum (or the current QGIS enum) first, then
   falls back to the former one.
 - Keep the logic that does not need QGIS in `core/geometry.py`, so that it can be unit tested.
@@ -71,7 +72,8 @@ make test        # unit tests, no QGIS needed
 make test-qgis   # tests that need QGIS, from a QGIS Python environment
 ```
 
-The GitLab CI runs the unit tests, and the QGIS tests in the `qgis/qgis` Docker image.
+The GitLab CI runs the unit tests, and the QGIS tests in the `qgis/qgis` Docker images of the oldest
+supported version (3.22) and of the latest one.
 
 ## Translations
 

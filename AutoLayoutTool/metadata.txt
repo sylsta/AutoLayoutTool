@@ -1,6 +1,6 @@
 [general]
 name=AutoLayoutTool
-qgisMinimumVersion=3.0
+qgisMinimumVersion=3.22
 qgisMaximumVersion=4.99
 description=One-click print layout creator
 version=2.5

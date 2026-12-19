@@ -6,7 +6,14 @@ and the combined extent of a set of layers in the project CRS.
 """
 
 # PyQGIS
-from qgis.core import QgsCoordinateTransform, QgsCsException, QgsProject, QgsRectangle, QgsUnitTypes
+from qgis.core import (
+    QgsCoordinateTransform,
+    QgsCsException,
+    QgsProject,
+    QgsRectangle,
+    QgsUnitTypes,
+    QgsVectorTileLayer,
+)
 
 # project
 from ..toolbelt.qgis_compat import DISTANCE_M
@@ -42,17 +49,7 @@ def is_online_or_tiles(layer):
     :return: True for online services and tiled layers (basemaps), which usually cover a much larger area
              than the data and should not drive the layout extent by default
     """
-    try:
-        if layer.providerType() in ONLINE_PROVIDERS:
-            return True
-    except AttributeError:
-        pass
-    try:
-        from qgis.core import QgsVectorTileLayer  # QGIS >= 3.14
-
-        return isinstance(layer, QgsVectorTileLayer)
-    except ImportError:
-        return False
+    return layer.providerType() in ONLINE_PROVIDERS or isinstance(layer, QgsVectorTileLayer)
 
 
 def layers_extent(layers, buffer_percent, project=None):

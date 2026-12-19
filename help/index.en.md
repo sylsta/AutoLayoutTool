@@ -34,7 +34,7 @@ See [Creating a layout](usage/create.md) and [Layers extent](usage/layers.md).
 - Legend with the visible layers and groups, scale bar in a suitable unit (m, km, ft, mi), north arrow.
 - Placement of each element in a corner of the map, legend title, margin, layout name and page size
   set in the [settings](usage/settings.md).
-- QGIS 3 and QGIS 4, interface in English, Arabic, Chinese, French, Greek, Italian, Portuguese, Russian
+- QGIS 3.22 to 4.99, interface in English, Arabic, Chinese, French, Greek, Italian, Portuguese, Russian
   and Spanish.
 
 ## How to cite

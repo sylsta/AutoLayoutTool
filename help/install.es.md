@@ -16,7 +16,7 @@ su perfil de QGIS: se conserva tras las actualizaciones.
 
 ## Requisitos
 
-QGIS 3 o QGIS 4. El complemento no necesita ningún otro programa.
+QGIS 3.22 a 4.99. El complemento no necesita ningún otro programa.
 
 ## Instalar desde un archivo zip
 

@@ -7,9 +7,9 @@
 
  PyQt6 only accepts scoped enums (Qt.AlignmentFlag.AlignCenter), PyQt5 also
  accepts (and older versions only accept) unscoped ones (Qt.AlignCenter).
- QGIS 3.30 moved many enums to the Qgis class (Qgis.LayoutUnit...), and
- QGIS 4 removed the old ones. Each constant is resolved once here, so the
- rest of the plugin has a single code path.
+ QGIS 3.30 moved many enums to the Qgis class (Qgis.LayoutUnit...): the former
+ names are still needed for QGIS 3.22 to 3.28. Each constant is resolved once
+ here, so the rest of the plugin has a single code path.
                              -------------------
         copyright            : (c) 2021-2026 by Sylvain Théry
         email                : sylvain.thery@cnrs.fr
@@ -25,7 +25,7 @@
  ***************************************************************************/
 """
 
-from qgis import core as qgis_core  # old classes accessed through the module: they may not exist in QGIS 4
+from qgis import core as qgis_core  # former enums, only read if the new ones do not exist
 from qgis.core import Qgis, QgsLayoutItem
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QMovie
@@ -74,7 +74,7 @@ MSGBOX_ROLE_DESTRUCTIVE = _first(lambda: QMessageBox.ButtonRole.DestructiveRole,
 MSGBOX_ROLE_ACCEPT = _first(lambda: QMessageBox.ButtonRole.AcceptRole, lambda: QMessageBox.AcceptRole)
 MSGBOX_CANCEL = _first(lambda: QMessageBox.StandardButton.Cancel, lambda: QMessageBox.Cancel)
 
-# --- QGIS (Qgis.* enums since QGIS 3.30, required for QGIS 4; QgsUnitTypes / QgsWkbTypes before)
+# --- QGIS (Qgis.* enums since QGIS 3.30; QgsUnitTypes / QgsWkbTypes before)
 
 LAYOUT_MM = _first(lambda: Qgis.LayoutUnit.Millimeters, lambda: qgis_core.QgsUnitTypes.LayoutMillimeters)
 DISTANCE_M = _first(lambda: Qgis.DistanceUnit.Meters, lambda: qgis_core.QgsUnitTypes.DistanceMeters)

@@ -44,10 +44,10 @@ class TestPluginMetadata(unittest.TestCase):
             self.assertIsInstance(part, int)
 
     def test_qgis_versions(self):
-        """QGIS 3 and 4 compatibility is declared."""
+        """The supported QGIS versions are 3.22 to 4.99."""
         general = __about__.__plugin_md__["general"]
-        self.assertTrue(general["qgisminimumversion"].startswith("3."))
-        self.assertGreaterEqual(float(general["qgismaximumversion"]), 4.0)
+        self.assertEqual(general["qgisminimumversion"], "3.22")
+        self.assertEqual(general["qgismaximumversion"], "4.99")
 
 
 if __name__ == "__main__":

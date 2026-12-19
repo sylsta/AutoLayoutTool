@@ -19,7 +19,7 @@
  ***************************************************************************/
 """
 
-from qgis.core import QgsApplication, QgsLayerTree, QgsProject, QgsSettings
+from qgis.core import QgsApplication, QgsIconUtils, QgsLayerTree, QgsProject, QgsSettings
 from qgis.PyQt.QtWidgets import (
     QDialog,
     QDialogButtonBox,
@@ -39,18 +39,6 @@ from ..toolbelt.qgis_compat import CHECKED, ITEM_AUTO_TRISTATE, ITEM_ENABLED, IT
 
 BUFFER_SETTINGS_KEY = "AutoLayoutTool/LAYERS_DIALOG/buffer_percent"
 DEFAULT_BUFFER_PERCENT = 5
-
-
-def layer_icon(layer):
-    """
-    Icon of a layer, as in the QGIS Layers panel (QgsIconUtils exists since QGIS 3.20)
-    """
-    try:
-        from qgis.core import QgsIconUtils
-
-        return QgsIconUtils.iconForLayer(layer)
-    except (ImportError, AttributeError):
-        return QgsApplication.getThemeIcon("/mIconLayer.png")
 
 
 class AutoLayoutToolDialogLayers(QDialog):
@@ -135,7 +123,8 @@ class AutoLayoutToolDialogLayers(QDialog):
                 if layer is None or not layer.isSpatial():
                     continue
                 item = QTreeWidgetItem([layer.name()])
-                item.setIcon(0, layer_icon(layer))
+                # Same icon as in the QGIS Layers panel
+                item.setIcon(0, QgsIconUtils.iconForLayer(layer))
                 item.setData(0, USER_ROLE, layer.id())
                 if layer_has_extent(layer):
                     item.setFlags(ITEM_ENABLED | ITEM_USER_CHECKABLE)

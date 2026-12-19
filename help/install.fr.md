@@ -17,7 +17,7 @@ résistent aux mises à jour.
 
 ## Prérequis
 
-QGIS 3 ou QGIS 4. L'extension n'a besoin d'aucun autre logiciel.
+QGIS 3.22 à 4.99. L'extension n'a besoin d'aucun autre logiciel.
 
 ## Installer depuis un fichier zip
 
