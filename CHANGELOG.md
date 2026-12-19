@@ -13,6 +13,10 @@ Added:
 - Round map scale (1:25 000 instead of 1:23 847), can be turned off in the settings
 - Legend limited to what the map shows, can be turned off in the settings
 
+Fixed:
+
+- Texts cut in the settings window, depending on the language
+
 ## 2.6.0 - Unreleased
 
 Added:
