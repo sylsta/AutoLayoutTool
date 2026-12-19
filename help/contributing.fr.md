@@ -10,6 +10,15 @@ Le dépôt de référence est sur [GitLab Huma-Num](https://gitlab.huma-num.fr/s
 CI recopie `main` sur [GitHub](https://github.com/sylsta/AutoLayoutTool) : commiter sur GitLab, pas
 sur GitHub.
 
+## Branches
+
+- `main` : la version sur le point d'être publiée, puis la version publiée. Corrections de bugs seulement.
+- `dev` : la version suivante, avec les nouvelles fonctionnalités.
+
+Une correction se fait sur `main`, puis `main` est fusionnée dans `dev`. `dev` n'est fusionnée dans
+`main` qu'une fois la version de `main` publiée. De nouvelles fonctionnalités augmentent le deuxième
+nombre (2.7.0), des corrections le troisième (2.6.1).
+
 ## Organisation du dépôt
 
 L'organisation est celle d'[OsmAnd bridge](https://gitlab.huma-num.fr/sthery/OsmAnd_bridge), elle-même
@@ -121,7 +130,7 @@ MkDocs est limité aux versions antérieures à la 2, qui ne fonctionne pas avec
 
 La procédure complète est dans `PUBLISHING.md` (en français). En résumé :
 
-1. Renommer la section `## Unreleased` du `CHANGELOG.md` en `## X.Y.Z - AAAA-MM-JJ`, mettre
+1. Dans `CHANGELOG.md`, remplacer le titre `## X.Y.Z - Unreleased` par `## X.Y.Z - AAAA-MM-JJ`, mettre
    `version=X.Y.Z` dans `metadata.txt`, puis lancer `make changelog`.
 2. Commiter et pousser, attendre un pipeline vert, puis poser le tag `X.Y.Z` (trois nombres, sans `v`)
    et le pousser sur GitLab Huma-Num.

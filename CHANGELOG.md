@@ -2,11 +2,11 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/) since version 2.6.0 (versions before are numbered `X.Y`).
 
-Before tagging a release, rename the `## Unreleased` section into `## X.Y.Z - YYYY-MM-DD`, then run `make changelog`: it copies this file, with the dates, into the `changelog` of `metadata.txt`. Keep it short: one line for each change that users can see. Inside a section, write `Added:`, `Changed:`, `Fixed:`… lines, not `###` headings.
+Before tagging a release, replace `Unreleased` by the date in the title of its section (`## X.Y.Z - Unreleased` becomes `## X.Y.Z - YYYY-MM-DD`), then run `make changelog`: it copies this file, with the dates, into the `changelog` of `metadata.txt`. Keep it short: one line for each change that users can see. Inside a section, write `Added:`, `Changed:`, `Fixed:`… lines, not `###` headings.
 
 <!-- the documentation (help/changelog.*.md) includes this file between the two markers -->
 <!-- --8<-- [start:changelog] -->
-## Unreleased
+## 2.6.0 - Unreleased
 
 Added:
 

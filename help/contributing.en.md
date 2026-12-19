@@ -9,6 +9,15 @@ Bug reports, ideas and merge requests are welcome. Report bugs on the
 The main repository is on [GitLab Huma-Num](https://gitlab.huma-num.fr/sthery/AutoLayoutTool). Its CI
 mirrors `main` to [GitHub](https://github.com/sylsta/AutoLayoutTool): commit to GitLab, not to GitHub.
 
+## Branches
+
+- `main`: the version about to be released, then the released one. Bug fixes only.
+- `dev`: the next version, with the new features.
+
+A bug fix goes to `main`, then `main` is merged into `dev`. `dev` is merged into `main` only once the
+version of `main` is released. New features increase the second number (2.7.0), bug fixes the third
+one (2.6.1).
+
 ## Repository layout
 
 The layout is the one of [OsmAnd bridge](https://gitlab.huma-num.fr/sthery/OsmAnd_bridge), itself
@@ -116,7 +125,7 @@ MkDocs is pinned below version 2, which does not work with Material.
 
 ## Release
 
-1. Rename the `## Unreleased` section of `CHANGELOG.md` into `## X.Y.Z - YYYY-MM-DD` and set
+1. In `CHANGELOG.md`, change the title `## X.Y.Z - Unreleased` into `## X.Y.Z - YYYY-MM-DD` and set
    `version=X.Y.Z` in `metadata.txt`. Inside the section, use `Added:`, `Changed:`, `Fixed:`… lines,
    not `###` headings. Then run `make changelog`: it writes the `changelog` of `metadata.txt` from
    `CHANGELOG.md`, with the release dates (a unit test fails when they differ, or when the version of

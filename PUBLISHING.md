@@ -9,8 +9,8 @@ CI : on ne pousse jamais dessus.
 Qui fait quoi :
 
 - **GitLab** teste, fabrique le zip et crée la release GitLab. Le job `sync_with_github` recopie
-  les branches sur GitHub à chaque push sur `main`, une fois `lint` et `test:unit` passés ; le job `sync_tag_with_github` y recopie le
-  tag, seulement une fois `lint`, `test:unit` et `package` passés.
+  les branches sur GitHub à chaque push sur `main`, une fois `lint` et `test:unit` passés ; le job
+  `sync_tag_with_github` y recopie le tag, seulement une fois `lint`, `test:unit` et `package` passés.
 - **GitHub** reçoit le tag, ce qui lance le workflow `.github/workflows/release.yml` : il crée la
   release GitHub (notes du CHANGELOG et zip) et publie sur plugins.qgis.org, car les runners de
   Huma-Num n'ont pas d'accès Internet (`Network is unreachable`).
@@ -18,6 +18,47 @@ Qui fait quoi :
 Sans approbation demandée sur GitHub (étape 0), tout est automatique après `git push origin X.Y.Z` :
 le zip part sur plugins.qgis.org sans avoir été testé à la main. Avec approbation, la publication
 attend qu'on ait testé le zip (étape 5).
+
+## Branches : `main` et `dev`
+
+- `main` : la version sur le point d'être publiée. Corrections de bugs seulement ; les tags se posent
+  ici.
+- `dev` : la version suivante. La CI la teste, mais ne publie rien. Elle est recopiée sur GitHub, comme
+  toutes les branches, au prochain push sur `main`.
+
+Créer `dev` (une seule fois) :
+
+```
+git checkout main
+git pull
+git checkout -b dev
+git push -u origin dev
+```
+
+Reporter dans `dev` ce qui a changé sur `main` (correction, version publiée) :
+
+```
+git checkout dev
+git pull
+git merge main
+git push
+```
+
+Si `git merge` signale un conflit dans `CHANGELOG.md` (titre daté sur `main`, nouvelle section sur
+`dev`) : garder la section de la version suivante et le titre daté, puis `git add CHANGELOG.md` et
+`git commit` avant le `git push`.
+
+Quand la version de `main` est publiée et que la suivante est prête :
+
+```
+git checkout main
+git pull
+git merge dev
+git push
+```
+
+puis suivre la procédure à partir de l'étape 1. **Ne pas fusionner `dev` dans `main` avant la
+publication de la version de `main`** : les nouveautés partiraient avec elle.
 
 ## Mise en place initiale (une seule fois)
 
@@ -114,7 +155,7 @@ Sur GitHub, dans `sylsta/AutoLayoutTool` :
    git pull
    ```
 
-2. Dans `CHANGELOG.md`, renommer la section `## Unreleased` en section de la version (ou l'ajouter
+2. Dans `CHANGELOG.md`, remplacer le titre `## X.Y.Z - Unreleased` par celui-ci (ou ajouter la section
    juste après la ligne `<!-- --8<-- [start:changelog] -->`) :
 
    ```

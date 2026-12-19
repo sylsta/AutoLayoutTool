@@ -9,11 +9,12 @@ variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   PRE_COMMIT_HOME: "$CI_PROJECT_DIR/.cache/pre-commit"
 
-# Lint, tests and packaging run on merge requests, on main and on tags
+# Lint, tests and docs run on merge requests, on main, on dev (next version) and on tags
 .rules_mr_main_tags: &rules_mr_main_tags
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "dev"
     - if: $CI_COMMIT_TAG
 
 # -- Lint -------------------------------------------------------------------
