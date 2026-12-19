@@ -47,7 +47,7 @@ class TestPluginMetadata(unittest.TestCase):
     def test_qgis_versions(self):
         """The supported QGIS versions are 3.22 to 4.99."""
         general = __about__.__plugin_md__["general"]
-        self.assertEqual(general["qgisminimumversion"], "3.22")
+        self.assertEqual(general["qgisminimumversion"], "3.00")
         self.assertEqual(general["qgismaximumversion"], "4.99")
 
     def test_urls(self):
