@@ -24,8 +24,11 @@ def packaged(metadata_text):
 
 class TestCheckPackage(unittest.TestCase):
     def setUp(self):
-        self.metadata = __about__.PLG_METADATA_FILE.read_text(encoding="utf-8")
-        self.version = __about__.__version__
+        metadata = __about__.PLG_METADATA_FILE.read_text(encoding="utf-8")
+        # Only released versions are packaged. On the branch dev, the version (X.Y.dev) is not in the
+        # changelog yet: test with the last released one.
+        self.version = re.search(r"^changelog =\n\s+(\S+) \(", metadata, re.M).group(1)
+        self.metadata = re.sub(r"^version=.*$", f"version={self.version}", metadata, flags=re.M)
 
     def test_repository_metadata_survives_packaging(self):
         """Regression: the changelog was lost and its text added to the key "server"."""
