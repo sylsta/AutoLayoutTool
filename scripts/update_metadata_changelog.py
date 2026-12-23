@@ -12,6 +12,10 @@ in setup.cfg) and this script writes it instead, before a release:
 The unit tests run the check: CI fails when CHANGELOG.md was changed without
 updating metadata.txt, or when the version of metadata.txt is not the last one
 of CHANGELOG.md.
+
+The entry is written "changelog =", with a space: qgis-plugin-ci deletes the line "changelog="
+when changelog_include is false, but not the lines below it. The whole text would then be read as
+the end of the previous key, and the published version would have no changelog.
 """
 
 import argparse
@@ -23,6 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CHANGELOG = ROOT / "CHANGELOG.md"
 METADATA = ROOT / "AutoLayoutTool" / "metadata.txt"
 
+# The changelog entry of metadata.txt, with or without a space before the equals sign
+_CHANGELOG_KEY = re.compile(r"^changelog[ \t]*=", re.M)
 # "## 2.6.0 - 2026-12-05" (as qgis-plugin-ci reads it); versions before 2.6.0 are numbered "X.Y"
 _HEADING = re.compile(r"^## \[?(\d+\.\d+(?:\.\d+)?)\]?\s*-\s*(\d{4}-\d{2}-\d{2})\s*$")
 
@@ -51,8 +57,8 @@ def _plain(line: str) -> str:
 
 
 def changelog_block(releases: list) -> str:
-    """The "changelog=" entry of metadata.txt, continuation lines indented."""
-    lines = ["changelog="]
+    """The "changelog =" entry of metadata.txt, continuation lines indented."""
+    lines = ["changelog ="]  # the space matters: see the top of this file
     for version, date, text in releases:
         lines.append(f"    {version} ({date})")
         lines.extend(f"        {_plain(line)}" for line in text)
@@ -61,12 +67,12 @@ def changelog_block(releases: list) -> str:
 
 def updated_metadata(metadata_text: str, releases: list) -> str:
     """metadata.txt with its changelog entry (the last entry of the file) replaced."""
-    index = metadata_text.find("\nchangelog=")
-    if index == -1:
-        raise ValueError("no changelog= entry in metadata.txt")
-    head = metadata_text[: index + 1]
+    match = _CHANGELOG_KEY.search(metadata_text)
+    if match is None:
+        raise ValueError("no changelog entry in metadata.txt")
+    head = metadata_text[: match.start()]
     # the entry ends at the next line that is neither indented nor empty
-    rest = metadata_text[index + 1 :].splitlines(keepends=True)
+    rest = metadata_text[match.start() :].splitlines(keepends=True)
     tail_start = next(
         (i for i, line in enumerate(rest[1:], 1) if line.strip() and not line[0].isspace()),
         len(rest),

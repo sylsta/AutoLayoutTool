@@ -30,7 +30,7 @@ experimental=False
 deprecated=False
 server=False
 
-changelog=
+changelog =
     2.5 (2026-10-30)
         - Fix scale bar units
     2.4 (2026-10-30)

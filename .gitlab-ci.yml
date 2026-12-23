@@ -103,6 +103,8 @@ package:
   script:
     - python -m pip install -U -r requirements/packaging.txt
     - qgis-plugin-ci package ${CI_COMMIT_TAG}
+    # qgis-plugin-ci rewrites metadata.txt in the zip: check the result before anything is released
+    - python scripts/check_package.py "AutoLayoutTool.${CI_COMMIT_TAG}.zip" "${CI_COMMIT_TAG}"
   artifacts:
     name: "AutoLayoutTool_${CI_COMMIT_TAG}"
     paths:
