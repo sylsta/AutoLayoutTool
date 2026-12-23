@@ -18,8 +18,8 @@ authors:
     affiliation: "CNRS, UMR 5281 ART-Dev"
     orcid: "https://orcid.org/0000-0001-5511-7343"
     website: "https://cv.hal.science/sylvain-thery"
-version: "2.5"
-date-released: "2026-10-30"
+version: "2.6.0"
+date-released: "2026-12-23"
 doi: "10.13140/RG.2.2.25576.55047/1"
 license: GPL-3.0-or-later
 repository-code: "https://gitlab.huma-num.fr/sthery/AutoLayoutTool"
