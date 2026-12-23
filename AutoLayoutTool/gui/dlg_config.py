@@ -85,9 +85,11 @@ class AutoLayoutToolDialogConfig(QtWidgets.QDialog, FORM_CLASS):
         self.pb_save.clicked.connect(self.write_custom_values)
 
         # other staff signals
-        self.le_layout_name.editingFinished.connect(self.items_changed)
-        self.le_legend_title.editingFinished.connect(self.items_changed)
-        self.sb_margin_value.editingFinished.connect(self.items_changed)
+        # At each change, not with editingFinished: this signal is only sent when the field loses the focus,
+        # and clicking on the Save button does not take the focus while the button is disabled
+        self.le_layout_name.textEdited.connect(self.items_changed)
+        self.le_legend_title.textEdited.connect(self.items_changed)
+        self.sb_margin_value.valueChanged.connect(self.items_changed)
 
         # Connect checkbox signals
         self.cb_show_config_icon.stateChanged.connect(self.items_changed)

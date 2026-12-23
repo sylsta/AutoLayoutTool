@@ -24,6 +24,7 @@ Fixed:
 - Legend not aligned with the corner of the map
 - Existing layout deleted when the margin was too large
 - Settings applied with OK lost when the settings window was opened again
+- Save button of the settings window disabled while typing
 - Toolbar position not saved between sessions
 
 Changed:
