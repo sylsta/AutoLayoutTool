@@ -17,7 +17,7 @@ Fixed:
 
 - Texts cut in the settings window, depending on the language
 
-## 2.6.0 - Unreleased
+## 2.6.0 - 2026-12-23
 
 Added:
 
