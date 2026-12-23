@@ -78,6 +78,16 @@ class TestCreateLayout(unittest.TestCase):
         message_box.return_value.clickedButton.return_value = buttons[button]
         return mock.patch.object(plugin_main, "QMessageBox", message_box)
 
+    def test_no_extent(self):
+        """Regression: an empty project gave the message about a margin too large."""
+        nan = float("nan")
+        for extent in (QgsRectangle(), QgsRectangle(0, 0, 0, 0), QgsRectangle(nan, nan, nan, nan)):
+            with self.subTest(extent=extent.toString()), mock.patch.object(self.plugin, "notify") as notify:
+                self.plugin.draw_layout_from_extent(extent)
+                self.assertEqual(notify.call_count, 1)
+                self.assertEqual(notify.call_args[0][0], self.plugin.tr("No loaded data - aborting"))
+                self.assertEqual(self.names(), [])
+
     def test_existing_layout(self):
         """Delete, create another one or cancel."""
         self.plugin.draw_layout_from_extent(self.extent)

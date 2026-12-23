@@ -23,6 +23,7 @@ Fixed:
 - Map larger than the page with the screen page sizes (1920x1080, 1280x800, 1024x768)
 - Legend not aligned with the corner of the map
 - Existing layout deleted although the new one could not be created
+- Message about the margin instead of "No loaded data" in an empty project
 - Settings applied with OK lost when the settings window was opened again
 - Save button of the settings window disabled while typing
 - Toolbar position not saved between sessions

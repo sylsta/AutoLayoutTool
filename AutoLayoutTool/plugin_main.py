@@ -477,7 +477,9 @@ class AutoLayoutTool:
         """
         self.apply_params()
         self.log(self.tr("AutoLayoutTool starts"))
-        if extent.width() == 0 or extent.height() == 0:
+        # Not width() == 0: since QGIS 3.34 at least, the canvas of an empty project has a null extent,
+        # whose width is -inf
+        if extent.isEmpty() or not extent.isFinite():
             self.notify(self.tr("No loaded data - aborting"), Qgis.Warning)
             return
         # Create layout (not added to the project yet)
