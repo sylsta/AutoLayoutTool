@@ -135,8 +135,9 @@ Puis faire les réglages de l'étape 0.
 
 Dans le projet GitLab Huma-Num :
 
-1. *Settings → Repository → Protected tags* : protéger le motif `[0-9]*`. La variable
-   `GITHUB_TOKEN` (miroir) est *Protected* : elle n'est transmise qu'aux branches et tags protégés.
+1. *Settings → Repository → Protected tags* : protéger le motif `*.*.*` (*Create wildcard*). GitLab ne
+   connaît que le joker `*` : `[0-9]*` n'y protège aucun tag. La variable `GITHUB_TOKEN` (miroir) est
+   *Protected* : elle n'est transmise qu'aux branches et tags protégés.
 
 Sur GitHub, dans `sylsta/AutoLayoutTool` :
 
@@ -284,6 +285,14 @@ plugins.qgis.org, puis `Uploaded: plugin …, version …`. En cas d'échec :
 
 Selon le statut du compte sur plugins.qgis.org, la version est visible tout de suite ou après
 validation par un modérateur.
+
+### `GITHUB_TOKEN is empty` dans `sync_tag_with_github`
+
+Le tag n'est pas protégé : rien n'a été publié, et le tag reste bon. Corriger le motif (étape 0), puis :
+
+1. supprimer la release GitLab, si elle a été créée (*Deploy → Releases → X.Y.Z → Edit → Delete*) : le
+   nouveau pipeline la recrée ;
+2. *Build → Pipelines → New pipeline*, avec le tag `X.Y.Z`. Pas *Retry* : le job garderait l'ancien statut.
 
 ## Revenir en arrière
 
