@@ -241,7 +241,8 @@ forme, et la CI passe son nom tel quel à qgis-plugin-ci.
 
 Dans *Build → Pipelines*, le pipeline du tag lance `lint`, les tests, puis :
 
-- `package` : fabrique `AutoLayoutTool.X.Y.Z.zip` ;
+- `package` : fabrique `AutoLayoutTool.X.Y.Z.zip` et contrôle le `metadata.txt` qu'il contient
+  (version, changelog) ;
 - `release:gitlab` : crée la release GitLab, avec les notes de la version et un lien direct vers le
   zip ;
 - `sync_tag_with_github` : recopie le tag sur GitHub, si `lint`, `test:unit` et `package` sont

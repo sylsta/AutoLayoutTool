@@ -15,4 +15,4 @@ Released changes are in [CHANGELOG.md](CHANGELOG.md). Suggestions are welcome on
 ## Later
 
 - Make the CI jobs `test:qgis` and `docs` blocking, once they are stable
-- Test the dialogs and the map tool in QGIS (only the layout and the layers are tested now)
+- Test the layers window and the map tool in QGIS (the layout, the layers and the settings window are tested now)

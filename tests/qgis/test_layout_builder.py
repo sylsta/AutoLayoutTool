@@ -16,6 +16,7 @@ start_app()
 
 # PyQGIS (after start_app)
 from qgis.core import (  # noqa: E402
+    QgsApplication,
     QgsCoordinateReferenceSystem,
     QgsFeature,
     QgsGeometry,
@@ -74,6 +75,22 @@ class TestLayoutBuilder(unittest.TestCase):
         self.assertTrue(known)
         self.assertAlmostEqual(width, 297)
         self.assertAlmostEqual(height, 420)
+
+    def test_map_fits_every_page_size(self):
+        """Regression: screen sizes (1920x1080...) are in pixels and were read as millimetres."""
+        for entry in QgsApplication.pageSizeRegistry().entries():
+            with self.subTest(page_size=entry.name):
+                layout = QgsPrintLayout(self.project)
+                layout.initializeDefaults()
+                width, height, known = layout_builder.set_page_orientation(layout, True, entry.name)
+                self.assertTrue(known)
+                size = geometry.fit_map_size(self.extent.width(), self.extent.height(), width, height, 10)
+                my_map = layout_builder.add_map(layout, self.extent, width, height, size[0], size[1])[0]
+                page = layout.pageCollection().page(0).rect()
+                frame = my_map.mapRectToScene(my_map.rect())
+                self.assertGreaterEqual(min(frame.left(), frame.top()), 10 - 1e-3)
+                self.assertLessEqual(frame.right(), page.width() - 10 + 1e-3)
+                self.assertLessEqual(frame.bottom(), page.height() - 10 + 1e-3)
 
     def test_unknown_page_size(self):
         width, height, known = layout_builder.set_page_orientation(self.layout, True, "no such size")
