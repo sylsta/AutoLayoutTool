@@ -64,7 +64,9 @@ def set_page_orientation(layout, landscape, page_size_name):
         size = page.pageSize()
         width, height = geometry.oriented_page_size(size.width(), size.height(), landscape)
         page.setPageSize(QgsLayoutSize(width, height, size.units()))
-    page_size = layout.pageCollection().page(0).pageSize()
+    # pageSize() keeps the unit of the page size, which is pixels for the screen sizes (1920x1080...):
+    # read the real size of the page item instead, and convert it to millimetres
+    page_size = layout.convertFromLayoutUnits(page.rect().size(), LAYOUT_MM)
     return page_size.width(), page_size.height(), known
 
 

@@ -20,6 +20,7 @@ Fixed:
 
 - Margins too small on landscape pages
 - Map collapsed to an empty frame
+- Map larger than the page with the screen page sizes (1920x1080, 1280x800, 1024x768)
 - Legend not aligned with the corner of the map
 - Existing layout deleted when the margin was too large
 - Settings applied with OK lost when the settings window was opened again
