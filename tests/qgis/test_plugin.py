@@ -3,15 +3,18 @@
 """Settings window and creation of a layout by the plugin (run in the QGIS Docker image of the CI)."""
 
 import unittest
+from unittest import mock
 
 from qgis.testing import start_app
 
 start_app()
 
 # PyQGIS (after start_app)
+from qgis.core import QgsCoordinateReferenceSystem, QgsProject, QgsRectangle  # noqa: E402
 from qgis.PyQt.QtTest import QTest  # noqa: E402
 
 # project
+from AutoLayoutTool import plugin_main  # noqa: E402
 from AutoLayoutTool.gui.dlg_config import AutoLayoutToolDialogConfig  # noqa: E402
 from AutoLayoutTool.toolbelt import preferences  # noqa: E402
 
@@ -44,6 +47,64 @@ class TestConfigDialog(unittest.TestCase):
         dialog = AutoLayoutToolDialogConfig()
         self.assertEqual(dialog.sb_margin_value.value(), 15)
         self.assertFalse(dialog.pb_save.isEnabled())
+
+
+class TestCreateLayout(unittest.TestCase):
+    """The plugin with a fake QGIS interface: it only records the messages and the opened layouts."""
+
+    def setUp(self):
+        preferences.clear_custom()
+        self.project = QgsProject.instance()
+        self.project.clear()
+        self.project.setCrs(QgsCoordinateReferenceSystem("EPSG:2154"))
+        self.manager = self.project.layoutManager()
+        self.iface = mock.MagicMock()
+        self.plugin = plugin_main.AutoLayoutTool(self.iface)
+        self.plugin.session_values = None  # set by initGui() in QGIS
+        self.extent = QgsRectangle(700000, 6600000, 720000, 6608000)
+
+    def names(self):
+        """Names of the layouts of the project."""
+        return [layout.name() for layout in self.manager.layouts()]
+
+    def answer(self, button):
+        """
+        Answer the question about an existing layout without showing it
+        :param button: int, 0 delete existing, 1 create another one, 2 cancel (order of creation)
+        """
+        buttons = [mock.sentinel.delete, mock.sentinel.create, mock.sentinel.cancel]
+        message_box = mock.MagicMock()
+        message_box.return_value.addButton.side_effect = buttons
+        message_box.return_value.clickedButton.return_value = buttons[button]
+        return mock.patch.object(plugin_main, "QMessageBox", message_box)
+
+    def test_existing_layout(self):
+        """Delete, create another one or cancel."""
+        self.plugin.draw_layout_from_extent(self.extent)
+        name = self.names()[0]
+        self.manager.layouts()[0].setCustomProperty("test", "former")
+        with self.answer(2):
+            self.plugin.draw_layout_from_extent(self.extent)
+        self.assertEqual(self.names(), [name])
+        with self.answer(1):
+            self.plugin.draw_layout_from_extent(self.extent)
+        self.assertEqual(self.names(), [name, f"{name} (1)"])
+        self.assertEqual(self.manager.layoutByName(name).customProperty("test"), "former")
+        with self.answer(0):
+            self.plugin.draw_layout_from_extent(self.extent)
+        self.assertEqual(sorted(self.names()), [name, f"{name} (1)"])
+        self.assertIsNone(self.manager.layoutByName(name).customProperty("test"))
+
+    def test_existing_layout_kept_on_error(self):
+        """Regression: the layout to replace was deleted before the new one was built."""
+        self.plugin.draw_layout_from_extent(self.extent)
+        name = self.names()[0]
+        self.manager.layouts()[0].setCustomProperty("test", "former")
+        failure = mock.patch.object(plugin_main.layout_builder, "add_legend", side_effect=RuntimeError("test"))
+        with self.answer(0), failure:
+            self.plugin.draw_layout_from_extent(self.extent)
+        self.assertEqual(self.names(), [name])
+        self.assertEqual(self.manager.layoutByName(name).customProperty("test"), "former")
 
 
 if __name__ == "__main__":

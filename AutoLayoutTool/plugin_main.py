@@ -503,8 +503,8 @@ class AutoLayoutTool:
                 duration=10,
             )
             return
-        # Layout name: ask what to do if a layout with the same name exists (may delete it)
-        layout_name = self.resolve_layout_name(manager, self.layout_name)
+        # Layout name: ask what to do if a layout with the same name exists
+        layout_name, layout_to_replace = self.resolve_layout_name(manager, self.layout_name)
         if layout_name is None:
             # User cancelled the operation
             self.log(self.tr("Cancelled by user"))
@@ -534,6 +534,11 @@ class AutoLayoutTool:
                 map_height,
                 self.north_placement,
             )
+        # The new layout is complete: only now delete the one it replaces, so that nothing is lost if an error
+        # occurs above. It has to be done before addLayout(), which refuses a name already used.
+        if layout_to_replace is not None:
+            manager.removeLayout(layout_to_replace)
+            self.log(self.tr("Previous layout named '%s' removed... ") % layout_name)
         # Finally add layout to the project via its manager
         manager.addLayout(layout)
         self.iface.openLayoutDesigner(layout)
@@ -542,15 +547,17 @@ class AutoLayoutTool:
     def resolve_layout_name(self, manager, layout_name):
         """
         Name of the new layout. If a layout with this name exists, ask the user to delete it
-        or to use an incremented name.
+        or to use an incremented name. Nothing is deleted here: the caller does it once the new
+        layout is ready.
         :param manager: QgsLayoutManager
         :param layout_name: str
-        :return: name to use, or None if the user cancelled
-        :rtype: str or None
+        :return: name to use (None if the user cancelled), and the existing layout to delete
+                 (None if there is nothing to delete)
+        :rtype: str or None, QgsMasterLayoutInterface or None
         """
         existing = manager.layoutByName(layout_name)
         if existing is None:
-            return layout_name
+            return layout_name, None
 
         # Next available incremented name, shown on the button
         next_name = self.get_unique_layout_name(manager, layout_name)
@@ -567,14 +574,12 @@ class AutoLayoutTool:
 
         clicked = msg_box.clickedButton()
         if clicked == delete_btn:
-            manager.removeLayout(existing)
-            self.log(self.tr("Previous layout named '%s' removed... ") % layout_name)
-            return layout_name
+            return layout_name, existing
         if clicked == new_btn:
             self.log(self.tr("Creating new layout '%s'") % next_name)
-            return next_name
+            return next_name, None
         # Cancel was clicked or dialog was closed
-        return None
+        return None, None
 
     @staticmethod
     def get_unique_layout_name(manager, base_name):
